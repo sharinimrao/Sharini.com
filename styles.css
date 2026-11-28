@@ -332,6 +332,219 @@ h1, h2, h3, p { margin: 0; }
   .footer__made { white-space: normal; }
 }
 
+/* ===== Play ===== */
+.play-hero { padding-bottom: 72px; border-bottom: 1px solid var(--line); }
+.filters {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill {
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.pill:hover { background: var(--card); }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.play { border-bottom: 1px solid var(--line); padding-bottom: 40px; }
+.play-section { padding: 72px 0 32px; }
+.play-section[hidden] { display: none; }
+
+.play-head { margin-bottom: 28px; }
+.play-head__title {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 36px;
+}
+.play-head .card__tag { margin-top: 6px; }
+.play-head__desc {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--muted);
+}
+.play-head--split {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.play-head__link {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+.play-head__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+figure { margin: 0; }
+
+/* Placeholder box: the label shows until a photo at the <img> path loads on top */
+.ph {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f0f0f0;
+}
+.ph::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.ph img.is-loaded { opacity: 1; }
+
+.play-caption {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+/* Art: masonry */
+.masonry { columns: 3; column-gap: 24px; }
+.masonry__item { break-inside: avoid; margin-bottom: 28px; }
+
+/* Rows of photos (swipe on mobile) */
+.photo-row {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.photo-row::-webkit-scrollbar { display: none; }
+.photo-row--kitchen .ph { flex: 0 0 260px; height: 320px; }
+
+.photo-row--sports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.photo-row--sports .ph { aspect-ratio: 4 / 5; }
+
+/* Travel: polaroids */
+.photo-row--polaroids {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 16px 8px 24px;
+  overflow: visible;
+}
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  transform: rotate(var(--r, 0deg));
+  transition: transform .25s ease;
+}
+.polaroid:nth-child(1) { --r: -3deg; }
+.polaroid:nth-child(2) { --r: 2deg; }
+.polaroid:nth-child(3) { --r: -1.5deg; }
+.polaroid:nth-child(4) { --r: 2.5deg; }
+.polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+.polaroid .ph { aspect-ratio: 1 / 1; border-radius: 2px; }
+.polaroid__caption {
+  padding: 14px 0 18px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink);
+}
+
+/* Writing: post cards */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.post {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.post:hover { border-color: var(--ink); transform: translateY(-4px); }
+.post .card__tag { margin-top: 0; }
+.post__title {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+}
+.post__preview {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+.post__date {
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .photo-row--polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+}
+
+@media (max-width: 760px) {
+  .play-hero { padding-bottom: 48px; }
+  .filters { margin-top: 24px; }
+  .play-section { padding: 48px 0 16px; }
+  .play-head__title { font-size: 24px; line-height: 32px; }
+
+  .masonry { columns: 2; column-gap: 12px; }
+  .masonry__item { margin-bottom: 16px; }
+
+  /* Photo rows become horizontal swipes, bleeding to the screen edge */
+  .photo-row,
+  .photo-row--sports,
+  .photo-row--polaroids {
+    display: flex;
+    gap: 16px;
+    margin: 0 -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+  }
+  .photo-row > * { scroll-snap-align: start; }
+  .photo-row--kitchen .ph { flex-basis: 220px; height: 270px; }
+  .photo-row--sports > figure { flex: 0 0 72%; }
+  .photo-row--polaroids { gap: 24px; padding-top: 12px; padding-bottom: 24px; }
+  .polaroid { flex: 0 0 220px; }
+
+  .posts { grid-template-columns: 1fr; gap: 16px; }
+}
+
 /* ===== Entrance animations =====
    Elements with .reveal fade up when they enter the viewport.
    Only hidden when JS is running (html.js) and the user allows motion. */
