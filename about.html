@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -28,8 +29,8 @@
   <main>
     <section class="intro">
       <div class="intro__inner">
-        <img class="intro__photo" src="images/portrait.webp" alt="Sharini Rao" width="483" height="528">
-        <div class="intro__text">
+        <img class="reveal intro__photo" src="images/portrait.webp" alt="Sharini Rao" width="483" height="528">
+        <div class="reveal intro__text">
           <h1 class="intro__title">Challenging the status quo through ingenuity</h1>
           <div class="intro__bio">
             <p>Hii, I'm Sharini and I'm a senior at UC Berkeley studying data science and pursuing the Design Innovation certificate. I specialize in product design, data/ML, and strategy. I am passionate about building thoughtful, human-centered products at the intersection of creativity and technology!</p>
@@ -42,14 +43,14 @@
     </section>
 
     <section class="communities">
-      <h2 class="communities__title">Communities!</h2>
+      <h2 class="reveal communities__title">Communities!</h2>
       <div class="collage">
-        <img class="c1" src="images/community-1.webp" alt="Selfie with a friend at an outdoor event" loading="lazy">
-        <img class="c2" src="images/community-2.webp" alt="Group photo in traditional Indian attire" loading="lazy">
-        <img class="c3" src="images/community-3.webp" alt="Kids working at tables in a classroom" loading="lazy">
-        <img class="c4" src="images/community-4.webp" alt="Sharini performing Bharatanatyam on stage" loading="lazy">
-        <img class="c5" src="images/community-5.webp" alt="Sharini with two friends, smiling" loading="lazy">
-        <img class="c6" src="images/community-6.webp" alt="Club group photo in business attire" loading="lazy">
+        <img class="reveal c1" src="images/community-1.webp" alt="Selfie with a friend at an outdoor event" loading="lazy">
+        <img class="reveal c2" src="images/community-2.webp" alt="Group photo in traditional Indian attire" loading="lazy">
+        <img class="reveal c3" src="images/community-3.webp" alt="Kids working at tables in a classroom" loading="lazy">
+        <img class="reveal c4" src="images/community-4.webp" alt="Sharini performing Bharatanatyam on stage" loading="lazy">
+        <img class="reveal c5" src="images/community-5.webp" alt="Sharini with two friends, smiling" loading="lazy">
+        <img class="reveal c6" src="images/community-6.webp" alt="Club group photo in business attire" loading="lazy">
       </div>
     </section>
   </main>
@@ -81,5 +82,17 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>

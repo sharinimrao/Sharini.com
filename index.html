@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -28,16 +29,16 @@
   <main>
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">Hi, I'm Sharini</h1>
-        <p class="hero__lede">A product designer building at the intersection of<br> human-centered design and technology.</p>
-        <p class="hero__meta">San Francisco, CA · Data Science and Design @ UC Berkeley</p>
-        <p class="hero__contact">Reach me @ <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <h1 class="reveal hero__title">Hi, I'm Sharini</h1>
+        <p class="reveal hero__lede">A product designer building at the intersection of<br> human-centered design and technology.</p>
+        <p class="reveal hero__meta">San Francisco, CA · Data Science and Design @ UC Berkeley</p>
+        <p class="reveal hero__contact">Reach me @ <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
       </div>
     </section>
 
     <section class="projects" aria-label="Selected work">
       <div class="container projects__grid">
-        <a class="card" href="#">
+        <a class="reveal card" href="#">
           <div class="card__media card__media--laya">
             <img class="laya-kolam" src="images/laya-kolam.webp" alt="" loading="lazy">
             <img class="laya-phone" src="images/laya-phone.webp" alt="Laya at UC Berkeley site on a phone" loading="lazy">
@@ -48,19 +49,19 @@
           <p class="card__desc">Website for a Carnatic music club to increase visibility and reach sponsors, donors, and new members</p>
           <p class="card__tag">Product Design * Contract</p>
         </a>
-        <a class="card" href="#">
+        <a class="reveal card" href="#">
           <div class="card__media"></div>
           <h3 class="card__title">KASH Café</h3>
           <p class="card__desc card__desc--wide">Website redesign and UX research done for a local Berkeley café and its customers to enhance digital experience and drive growth</p>
           <p class="card__tag">Product Design * Internship</p>
         </a>
-        <a class="card" href="#">
+        <a class="reveal card" href="#">
           <div class="card__media"></div>
           <h3 class="card__title">My FitnessPal</h3>
           <p class="card__desc">App redesign making food logging faster for everyday users</p>
           <p class="card__tag">Product Design * App Redesign</p>
         </a>
-        <a class="card" href="#">
+        <a class="reveal card" href="#">
           <div class="card__media"></div>
           <h3 class="card__title">Skinship</h3>
           <p class="card__desc">App for people with chronic skin conditions to find community and solutions</p>
@@ -97,5 +98,17 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
