@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play — Sharini Rao</title>
+  <meta name="description" content="What Sharini Rao makes when she's not designing: art, cooking, travel photos, sports, and writing.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="play.html" aria-current="page">Play</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!--
+    Photos: drop a file at the path in each <img src> and it shows up.
+    Until then the gray box with its label shows through.
+    e.g. images/play/art/art-1.jpg, images/play/kitchen/kitchen-1.jpg
+  -->
+
+  <main>
+    <section class="hero play-hero">
+      <div class="container">
+        <h1 class="reveal hero__title">Play ⋆˚｡⋆</h1>
+        <p class="reveal hero__lede">What I make when I'm not designing.</p>
+        <div class="reveal filters" role="group" aria-label="Filter sections">
+          <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="pill" type="button" data-filter="art" aria-pressed="false">Art</button>
+          <button class="pill" type="button" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+          <button class="pill" type="button" data-filter="travel" aria-pressed="false">Travel</button>
+          <button class="pill" type="button" data-filter="sports" aria-pressed="false">Sports</button>
+          <button class="pill" type="button" data-filter="writing" aria-pressed="false">Writing</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="play">
+      <!-- Art -->
+      <section class="play-section" data-category="art" aria-labelledby="art-title">
+        <div class="container">
+          <div class="reveal play-head">
+            <h2 class="play-head__title" id="art-title">Art</h2>
+            <p class="card__tag">Tanjore · Painting · Pottery</p>
+          </div>
+          <div class="masonry">
+            <figure class="reveal masonry__item">
+              <div class="ph" data-label="art-1" style="aspect-ratio: 4 / 5"><img src="images/play/art/art-1.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure class="reveal masonry__item">
+              <div class="ph" data-label="art-2" style="aspect-ratio: 1 / 1"><img src="images/play/art/art-2.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure class="reveal masonry__item">
+              <div class="ph" data-label="art-3" style="aspect-ratio: 3 / 4"><img src="images/play/art/art-3.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure class="reveal masonry__item">
+              <div class="ph" data-label="art-4" style="aspect-ratio: 4 / 3"><img src="images/play/art/art-4.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure class="reveal masonry__item">
+              <div class="ph" data-label="art-5" style="aspect-ratio: 2 / 3"><img src="images/play/art/art-5.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure class="reveal masonry__item">
+              <div class="ph" data-label="art-6" style="aspect-ratio: 5 / 4"><img src="images/play/art/art-6.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kitchen -->
+      <section class="play-section" data-category="kitchen" aria-labelledby="kitchen-title">
+        <div class="container">
+          <div class="reveal play-head">
+            <h2 class="play-head__title" id="kitchen-title">Café Hillegasse ☕</h2>
+            <p class="play-head__desc">I run a café out of my apartment. Menu changes weekly.</p>
+          </div>
+          <div class="reveal photo-row photo-row--kitchen">
+            <div class="ph" data-label="kitchen-1"><img src="images/play/kitchen/kitchen-1.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+            <div class="ph" data-label="kitchen-2"><img src="images/play/kitchen/kitchen-2.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+            <div class="ph" data-label="kitchen-3"><img src="images/play/kitchen/kitchen-3.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+            <div class="ph" data-label="kitchen-4"><img src="images/play/kitchen/kitchen-4.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Travel -->
+      <section class="play-section" data-category="travel" aria-labelledby="travel-title">
+        <div class="container">
+          <div class="reveal play-head">
+            <h2 class="play-head__title" id="travel-title">Through my lens</h2>
+          </div>
+          <div class="reveal photo-row photo-row--polaroids">
+            <figure class="polaroid">
+              <div class="ph" data-label="travel-1"><img src="images/play/travel/travel-1.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="polaroid__caption">Location, Year</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <div class="ph" data-label="travel-2"><img src="images/play/travel/travel-2.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="polaroid__caption">Location, Year</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <div class="ph" data-label="travel-3"><img src="images/play/travel/travel-3.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="polaroid__caption">Location, Year</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <div class="ph" data-label="travel-4"><img src="images/play/travel/travel-4.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="polaroid__caption">Location, Year</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sports -->
+      <section class="play-section" data-category="sports" aria-labelledby="sports-title">
+        <div class="container">
+          <div class="reveal play-head">
+            <h2 class="play-head__title" id="sports-title">Moving</h2>
+          </div>
+          <div class="reveal photo-row photo-row--sports">
+            <figure>
+              <div class="ph" data-label="sports-1"><img src="images/play/sports/sports-1.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure>
+              <div class="ph" data-label="sports-2"><img src="images/play/sports/sports-2.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+            <figure>
+              <div class="ph" data-label="sports-3"><img src="images/play/sports/sports-3.jpg" alt="" loading="lazy" onload="this.classList.add('is-loaded')"></div>
+              <figcaption class="play-caption">Caption</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Writing -->
+      <section class="play-section" data-category="writing" aria-labelledby="writing-title">
+        <div class="container">
+          <div class="reveal play-head play-head--split">
+            <h2 class="play-head__title" id="writing-title">Writing</h2>
+            <a class="play-head__link" href="#">Read on Substack ↗</a>
+          </div>
+          <div class="posts">
+            <a class="reveal post" href="#">
+              <p class="card__tag">Substack</p>
+              <h3 class="post__title">Ozempic and the food market</h3>
+              <p class="post__preview">A short preview of the post goes here.</p>
+              <p class="post__date">Month DD, 2026</p>
+            </a>
+            <a class="reveal post" href="#">
+              <p class="card__tag">Substack</p>
+              <h3 class="post__title">The Big Food health facade</h3>
+              <p class="post__preview">A short preview of the post goes here.</p>
+              <p class="post__date">Month DD, 2026</p>
+            </a>
+            <a class="reveal post" href="#">
+              <p class="card__tag">Substack</p>
+              <h3 class="post__title">Exporting obesity</h3>
+              <p class="post__preview">A short preview of the post goes here.</p>
+              <p class="post__date">Month DD, 2026</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo-img" src="images/logo-footer.webp" alt="" width="101" height="118">
+        <p class="footer__thanks">Thanks for visiting!</p>
+        <p class="footer__note">Let's create together · <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <p class="footer__made">Made with<img src="images/heart.webp" alt="love" width="15" height="20">by Sharini · © 2026</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Pages</h2>
+        <ul class="footer__list">
+          <li><a href="index.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Contact</h2>
+        <ul class="footer__list footer__list--contact">
+          <li><a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn →</a></li>
+          <li><a href="mailto:shr42396@berkeley.edu">Email →</a></li>
+          <li><a href="#">Schedule a call →</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Filter pills: show one section, or all of them
+    (function () {
+      var pills = document.querySelectorAll(".pill");
+      var sections = document.querySelectorAll(".play-section");
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var f = pill.dataset.filter;
+          pills.forEach(function (p) { p.setAttribute("aria-pressed", String(p === pill)); });
+          sections.forEach(function (s) { s.hidden = f !== "all" && s.dataset.category !== f; });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
