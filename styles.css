@@ -488,6 +488,7 @@ figure { margin: 0; }
   transition: border-color .2s ease, transform .2s ease;
 }
 .post:hover { border-color: var(--ink); transform: translateY(-4px); }
+.post__img { aspect-ratio: 16 / 9; margin-bottom: 20px; border-radius: 10px; }
 .post .card__tag { margin-top: 0; }
 .post__title {
   margin-top: 12px;
