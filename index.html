@@ -1,158 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sharini Rao — Product, Data &amp; Design</title>
-<meta name="description" content="Sharini Rao — Product, Data &amp; Design">
-<link rel="stylesheet" href="assets/redesign.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharini Rao — Work</title>
+  <meta name="description" content="Sharini Rao — product designer building at the intersection of human-centered design and technology.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#">Play</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">Sharini Rao</a>
-    <ul class="nav-links">
-      <li><a href="projects/index.html">Work</a></li>
-      <li><a href="index.html">About</a></li>
-      <li><a href="margins/index.html">Margins</a></li>
-      <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-    </ul>
-  </div>
-</header>
-
-<main>
-
-  <section class="collage">
-    <div class="torn-card collage-card">
-      <svg class="smiley-sticker" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#EBA7C0"/><path d="M29 30v6M51 30v6M25 47c7 10 23 10 30 0" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/></svg>
-      <h1 class="hero-name">Hi, I'm Sharini!</h1>
-      <svg class="marker-underline" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C70 4 150 11 230 6s75-1 87 2" fill="none" stroke="#2F4BFF" stroke-width="3.5" stroke-linecap="round"/><path d="M40 12c60-3 130-2 200-4" fill="none" stroke="#2F4BFF" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <p class="hero-eyebrow">Bay Area · Data Science @ UC Berkeley · Product, Data &amp; Design</p>
-      <p class="hero-lede">I’m Sharini, a senior at UC Berkeley studying Data Science with an emphasis in Business, along with a certificate in Design Innovation. I love combining creativity, technology, and care for people to design products that make a real difference, especially around food and health.</p>
-      <p class="hero-lede">My love for design started in our sunroom, watching my mom paint. One day she handed me a tiny canvas with an elephant on it, and I painted the whole thing neon green. Since then, art has been how I connect with people, from Tanjore painting to the art classes I taught at my local library.</p>
-      <p class="hero-lede">I also love solving problems, and data science gives me the freedom to explore new technology and build what I design, from an Arduino-powered swimming robot to full-stack apps such as Skinship. I’m drawn to building and designing for problems that my community faces, and product design is where I get to bring it all together.</p>
-      <p class="hero-lede">In my free time you can find me outdoors running, hiking, or playing tennis, testing out new recipes, listening to music, or writing on my <a href="https://substack.com/@sharinir" target="_blank" rel="noopener">Substack</a>.</p>
-      <p class="hero-lede"><strong>Open to full-time product design roles starting summer 2027.</strong></p>
-      <div class="hero-actions">
-        <a href="mailto:sharinimrao@gmail.com" class="btn btn-solid">Let's chat →</a>
-        <a href="projects/index.html" class="btn-link">See my work</a>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Hi, I'm Sharini</h1>
+        <p class="hero__lede">A product designer building at the intersection of<br> human-centered design and technology.</p>
+        <p class="hero__meta">San Francisco, CA · Data Science and Design @ UC Berkeley</p>
+        <p class="hero__contact">Reach me @ <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
       </div>
-    </div>
+    </section>
 
-    <div class="collage-side">
-      <svg class="doodle doodle--spark" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2v32M2 18h32M7 7l22 22M29 7 7 29" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <div class="hero-photos">
-        <div class="polaroid polaroid-back"><img src="assets/images/polaroid-01.jpg" alt=""></div>
-        <div class="polaroid polaroid-front"><img src="assets/images/polaroid-02.jpg" alt="Sharini Rao"></div>
+    <section class="projects" aria-label="Selected work">
+      <div class="container projects__grid">
+        <a class="card" href="#">
+          <div class="card__media card__media--laya">
+            <img class="laya-kolam" src="images/laya-kolam.webp" alt="" loading="lazy">
+            <img class="laya-phone" src="images/laya-phone.webp" alt="Laya at UC Berkeley site on a phone" loading="lazy">
+            <img class="laya-site" src="images/laya-site.webp" alt="Laya at UC Berkeley homepage on a laptop" loading="lazy">
+            <img class="laya-laptop" src="images/laya-laptop.webp" alt="" loading="lazy">
+          </div>
+          <h3 class="card__title">Laya at Berkeley</h3>
+          <p class="card__desc">Website for a Carnatic music club to increase visibility and reach sponsors, donors, and new members</p>
+          <p class="card__tag">Product Design * Contract</p>
+        </a>
+        <a class="card" href="#">
+          <div class="card__media"></div>
+          <h3 class="card__title">KASH Café</h3>
+          <p class="card__desc card__desc--wide">Website redesign and UX research done for a local Berkeley café and its customers to enhance digital experience and drive growth</p>
+          <p class="card__tag">Product Design * Internship</p>
+        </a>
+        <a class="card" href="#">
+          <div class="card__media"></div>
+          <h3 class="card__title">My FitnessPal</h3>
+          <p class="card__desc">App redesign making food logging faster for everyday users</p>
+          <p class="card__tag">Product Design * App Redesign</p>
+        </a>
+        <a class="card" href="#">
+          <div class="card__media"></div>
+          <h3 class="card__title">Skinship</h3>
+          <p class="card__desc">App for people with chronic skin conditions to find community and solutions</p>
+          <p class="card__tag">Product Design * Personal Project</p>
+        </a>
       </div>
-      <div class="notepad" aria-label="A to-do list of things Sharini loves">
-        <p class="notepad-title">Today:</p>
-        <ul>
-          <li class="done">Go for a run</li>
-          <li class="done">Test a new recipe</li>
-          <li class="done">Paint something</li>
-          <li>Write on Substack ♡</li>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo-img" src="images/logo-footer.webp" alt="" width="101" height="118">
+        <p class="footer__thanks">Thanks for visiting!</p>
+        <p class="footer__note">Let's create together · <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <p class="footer__made">Made with<img src="images/heart.webp" alt="love" width="15" height="20">by Sharini · © 2026</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Pages</h2>
+        <ul class="footer__list">
+          <li><a href="index.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#">Play</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Contact</h2>
+        <ul class="footer__list footer__list--contact">
+          <li><a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn →</a></li>
+          <li><a href="mailto:shr42396@berkeley.edu">Email →</a></li>
+          <li><a href="#">Schedule a call →</a></li>
         </ul>
       </div>
     </div>
-
-    <svg class="doodle doodle--flower" viewBox="0 0 64 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 26c-5-8-4-18 1-19 5 0 6 10-1 19z"/><path d="M33 27c5-8 15-11 17-6 1 5-8 8-17 6z"/><path d="M33 29c9-1 17 4 15 9-2 4-10 0-15-9z"/><path d="M32 30c3 8 2 17-3 17-4-1-3-10 3-17z"/><path d="M31 30c-5 7-14 9-15 4-1-4 7-7 15-4z"/><path d="M31 28c-8 1-17-3-16-8 2-4 11-1 16 8z"/><circle cx="32" cy="28" r="2.2"/><path d="M30 47c2 20 1 40 2 59 0 8-1 16-1 22"/><path d="M31 141c0 9-1 17 0 25"/><path d="M31.5 112c-4-12-14-22-23-25 2 11 11 22 23 25z"/><path d="M31.5 112c-6-7-13-15-21-23M24 105l1-6M19 99l1-5M14 94l1-4"/><path d="M32 106c3-12 12-22 22-26-1 12-10 22-22 26z"/><path d="M32 106c6-8 13-17 20-24M38 100l-1-6M43 94l-1-5M48 88l-1-4"/><path d="M11 131l40-5 1 3-2 2 2 3-1 2-39 5-1-3 2-2-2-3z"/></g></svg>
-  </section>
-
-  <section class="about-columns">
-    <div class="about-col">
-      <div class="info-block">
-        <h2 class="info-title">Relevant Experiences</h2>
-        <div class="exp-item">
-          <p class="exp-role">Associate Strategy Consultant @ Lotus Foods (via FEED)</p>
-          <p class="exp-date">(Sep 2026 – Present)</p>
-        </div>
-        <div class="exp-item">
-          <p class="exp-role">Software Engineering Intern @ Legali AI</p>
-          <p class="exp-date">(May 2026 – Aug 2026)</p>
-        </div>
-        <div class="exp-item">
-          <p class="exp-role">Data Analytics Research Apprentice @ Berkeley Haas</p>
-          <p class="exp-date">(Jan 2026 – May 2026)</p>
-        </div>
-        <div class="exp-item">
-          <p class="exp-role">Health Economics Research Assistant @ Petris Center</p>
-          <p class="exp-date">(Jan 2025 – Jan 2026)</p>
-        </div>
-        <div class="exp-item">
-          <p class="exp-role">Bioengineering Research @ Conolly Lab (Berkeley Imaging Systems Lab) and Tikhomirov Lab (Berkeley EECS)</p>
-          <p class="exp-date">(2024 – 2025)</p>
-        </div>
-      </div>
-
-      <div class="info-block">
-        <h2 class="info-title">Top Reads</h2>
-        <ul class="book-list">
-          <li class="book">
-            <div class="book-cover"><img src="assets/images/books/kite-runner.jpg" alt="Cover of The Kite Runner by Khaled Hosseini" loading="lazy" onerror="this.remove()"><span class="book-cover-fallback">The Kite Runner</span></div>
-            <p class="book-title">The Kite Runner</p>
-            <p class="book-author">Khaled Hosseini</p>
-          </li>
-          <li class="book">
-            <div class="book-cover"><img src="assets/images/books/animal-farm.jpg" alt="Cover of Animal Farm by George Orwell" loading="lazy" onerror="this.remove()"><span class="book-cover-fallback">Animal Farm</span></div>
-            <p class="book-title">Animal Farm</p>
-            <p class="book-author">George Orwell</p>
-          </li>
-          <li class="book">
-            <div class="book-cover"><img src="assets/images/books/night.jpg" alt="Cover of Night by Elie Wiesel" loading="lazy" onerror="this.remove()"><span class="book-cover-fallback">Night</span></div>
-            <p class="book-title">Night</p>
-            <p class="book-author">Elie Wiesel</p>
-          </li>
-          <li class="book">
-            <div class="book-cover"><img src="assets/images/books/4-hour-workweek.jpg" alt="Cover of The 4-Hour Workweek by Tim Ferriss" loading="lazy" onerror="this.remove()"><span class="book-cover-fallback">The 4-Hour Workweek</span></div>
-            <p class="book-title">The 4-Hour Workweek</p>
-            <p class="book-author">Tim Ferriss</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="about-col">
-      <div class="info-block">
-        <h2 class="info-title">Education</h2>
-        <p class="exp-role">UC Berkeley (2023 – 2027)</p>
-        <ul class="plain-list">
-          <li>B.A. <strong>Data Science</strong>, Business emphasis</li>
-          <li>Berkeley Certificate in Design Innovation (in progress)</li>
-        </ul>
-      </div>
-
-      <div class="info-block">
-        <h2 class="info-title">Communities!</h2>
-        <ul class="plain-list">
-          <li>FitStaff Operations Lead @ Berkeley Rec Well</li>
-          <li>Evening with Industry Committee @ Society of Women Engineers</li>
-          <li>Food, Equity, Entrepreneurship &amp; Development (FEED) @ UC Berkeley</li>
-          <li>Laya @ Berkeley (Carnatic music)</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <p class="footer-note">© 2026 Sharini Rao</p>
-    <div class="icon-links">
-      <a href="mailto:sharinimrao@gmail.com" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.2 12 13l9-6.8"/></svg>
-      </a>
-      <a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="7.2" cy="8" r="1.3" fill="currentColor" stroke="none"/><path d="M7.2 11v7M12 18v-4.5c0-1.7 1-2.5 2.3-2.5s2.2.8 2.2 2.5V18M12 11v7"/></svg>
-      </a>
-      <a href="https://github.com/sharinimrao" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.8-4.1-1.6-4.1-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
-      </a>
-    </div>
-  </div>
-</footer>
-
+  </footer>
 </body>
 </html>
