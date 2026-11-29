@@ -661,7 +661,7 @@ figure { margin: 0; }
   margin: 0 auto;
   padding: 0 20px;
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 150px minmax(0, 1fr) 150px; /* empty right column keeps the content centered on the page */
   column-gap: 40px;
 }
 .cs-toc { padding-top: 96px; }
@@ -853,7 +853,8 @@ figure { margin: 0; }
 .cs-compare__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cs-pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .cs-tall--fill img { max-width: none; }
-.cs-pages .cs-tall { max-height: 640px; }
+.cs-pages .cs-tall { max-height: none; }
+.cs-pages .cs-tall::after { display: none; }
 .cs-compare .cs-label { margin-bottom: 10px; }
 .cs-tall {
   position: relative;
@@ -979,7 +980,6 @@ figure { margin: 0; }
   .cs-trio .cs-fig:last-child { grid-column: 1 / -1; }
   .cs-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .cs-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .cs-pages .cs-tall { max-height: 420px; }
   .cs-compare__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .cs-personas { gap: 12px; }
   .cs-persona { padding: 16px; font-size: 14px; line-height: 20px; }
