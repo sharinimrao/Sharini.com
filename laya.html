@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laya at Berkeley — Sharini Rao</title>
+  <meta name="description" content="Case study: designing and launching the first website for Laya, UC Berkeley's Carnatic music club, in 2 days.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="play.html">Play</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cs">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <div class="reveal cs-cover" role="img" aria-label="Laya at UC Berkeley website on a laptop and a phone">
+          <div class="cs-cover__art">
+            <img class="laya-kolam" src="images/laya-kolam.webp" alt="">
+            <img class="laya-phone" src="images/laya-phone.webp" alt="">
+            <img class="laya-site" src="images/laya-site.webp" alt="">
+            <img class="laya-laptop" src="images/laya-laptop.webp" alt="">
+          </div>
+        </div>
+        <p class="reveal card__tag cs-hero__tag">Product Design * Contract</p>
+        <h1 class="reveal cs-hero__title">Laya at Berkeley</h1>
+        <p class="reveal cs-hero__lede">Designing and launching the first website for Laya, UC Berkeley's Carnatic music club, in 2 days, so sponsors, donors, partners and new members could finally find it.</p>
+      </div>
+    </section>
+
+    <!-- Overview strip -->
+    <section class="cs-overview" aria-label="Project overview">
+      <div class="container">
+        <dl class="reveal cs-overview__grid">
+          <div>
+            <dt class="cs-label">Role</dt>
+            <dd>UI/UX researcher and product designer (solo): research, ideation, lo-fi to hi-fi design, build</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Timeline</dt>
+            <dd>2 days, November 2026</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Tools</dt>
+            <dd>Notion, FigJam, Figma, Claude Code, GitHub, Vercel</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Outcome</dt>
+            <dd>Launched at <a href="https://laya-of-berkeley.vercel.app" target="_blank" rel="noopener">laya-of-berkeley.vercel.app</a> and sent to sponsors and donors</dd>
+          </div>
+        </dl>
+        <dl class="reveal cs-overview__meta">
+          <div>
+            <dt class="cs-label">Stakeholders</dt>
+            <dd>Laya board (Kishore Lakshmanan, board member)</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Success metrics</dt>
+            <dd>
+              <ul class="cs-metrics">
+                <li>Sponsor and donor inquiries per month (about 0 through the web before)</li>
+                <li>Gig and collaboration inquiries per month</li>
+                <li>New member sign-ups through the site</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs-layout">
+      <!-- Sticky table of contents (desktop) -->
+      <nav class="cs-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#define">Define</a></li>
+          <li><a href="#ideation">Ideation</a></li>
+          <li><a href="#visual">Visual direction</a></li>
+          <li><a href="#iterations">Iterations</a></li>
+          <li><a href="#final">Final design</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-body">
+
+        <!-- 01 Problem -->
+        <section class="cs-section" id="problem">
+          <div class="cs-text">
+            <p class="cs-label">01 Problem</p>
+            <h2 class="cs-h2">Laya's website was down, so the club lived in an Instagram bio.</h2>
+            <p>Laya's old website, laya.berkeley.edu, no longer loads; it only shows "The site is experiencing technical difficulties." Even when it worked, it was hard to maintain and the UI wasn't intuitive.</p>
+            <p>So Laya lived on Instagram (1,016 followers) and a link list in its bio. Recruiting, gig bookings, donations and sponsor outreach all depended on word of mouth and DMs, and donors and sponsors who aren't on Instagram couldn't find the club at all.</p>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom cs-bordered" src="images/laya/old-site-broken.png" alt="Laya's old website showing only the message: The site is experiencing technical difficulties" loading="lazy" width="1800" height="287">
+            <figcaption>The old site, laya.berkeley.edu, no longer loads.</figcaption>
+          </figure>
+          <div class="cs-wide cs-pair">
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/instagram-profile.png" alt="Laya's Instagram profile with 1,016 followers" loading="lazy" width="1800" height="947">
+              <figcaption>Instagram was Laya's only real home online.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/instagram-links.png" alt="The link list in Laya's Instagram bio" loading="lazy" width="1703" height="1042">
+              <figcaption>Everything else lived in a link list in the bio.</figcaption>
+            </figure>
+          </div>
+          <div class="cs-text">
+            <p class="cs-callout"><span class="cs-label">Problem statement</span>Laya needed one credible home online that explains who it is and gives each audience a clear path to act, and future board members had to be able to keep it updated.</p>
+          </div>
+        </section>
+
+        <!-- 02 Research -->
+        <section class="cs-section" id="research">
+          <div class="cs-text">
+            <p class="cs-label">02 Research</p>
+            <h2 class="cs-h2">Donors and partners wanted in. They just had no clear way to reach Laya.</h2>
+            <p>I interviewed 5 people across Laya's audiences, clustered their answers on an affinity map, and found 5 insights.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Who</th><th>Audience</th><th>What I learned</th></tr></thead>
+              <tbody>
+                <tr><td>Venkat Lakshmanan</td><td>Member + donor (joined fall 2024, now at a YC startup in SF)</td><td>Wanted to know his funds would go to more artist concerts and events; wants growth, impact and updates back</td></tr>
+                <tr><td>Kishore Lakshmanan</td><td>Board member + donor</td><td>No website makes donations hard; no formal process to donate, sponsor or book gigs</td></tr>
+                <tr><td>Athreya Iyer</td><td>New member</td><td>Joined through the club president; almost didn't join because he was unsure about the club culture</td></tr>
+                <tr><td>Nikki Jadhav</td><td>Partner (ISA board)</td><td>Books performers through outreach and a Google Form; past performances make a group look reliable</td></tr>
+                <tr><td>Kashish Juneja</td><td>Local business (KASH Café owner)</td><td>Said yes to student performers because of their enthusiasm; expects shoutouts and publicity</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom" src="images/laya/affinity-clustered.png" alt="Affinity map in FigJam with interview notes clustered under insight headings" loading="lazy" width="1800" height="1004">
+            <figcaption>Affinity map: interview notes clustered into insights.</figcaption>
+          </figure>
+          <div class="cs-wide cs-pair">
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/affinity-raw.png" alt="Raw interview notes on sticky notes, grouped by person" loading="lazy" width="1800" height="1017">
+              <figcaption>Raw notes, grouped by interviewee.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/affinity-insights.png" alt="Zoomed-out affinity map with clusters connected to insight statements" loading="lazy" width="1800" height="1027">
+              <figcaption>Clusters connected to the final insights.</figcaption>
+            </figure>
+          </div>
+
+          <div class="cs-text">
+            <h3 class="cs-h3">Key insights</h3>
+          </div>
+          <ol class="cs-wide cs-insights">
+            <li class="cs-insight">
+              <span class="cs-insight__num">01</span>
+              <p class="cs-insight__text">Laya has no visibility beyond Instagram, so donors and sponsors can't discover the club or understand its brand, and don't take it seriously.</p>
+              <blockquote class="cs-quote"><p>"Donors want more information about the club but we don't have any social platform other than insta, which is kinda unprofessional for an older audience."</p><cite>Kishore Lakshmanan</cite></blockquote>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">02</span>
+              <p class="cs-insight__text">Donors want proof their money turns into music and community.</p>
+              <p class="cs-insight__note">Venkat wanted to know his funds would pay for more artist concerts and club events, and said he'd give again if he saw them put to good use.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">03</span>
+              <p class="cs-insight__text">Booking, donating and sponsoring all happen through DMs and word of mouth, with no clear process.</p>
+              <p class="cs-insight__note">People repeatedly asked the board how to donate, how to sponsor, and what Laya performs.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">04</span>
+              <p class="cs-insight__text">Partners want to work with Laya, and collaborations are its best path to visibility and funding.</p>
+              <blockquote class="cs-quote"><p>"I love when Laya performs at our events and we'd love to have you guys perform at all ISA events."</p><cite>Nikki Jadhav</cite></blockquote>
+              <blockquote class="cs-quote"><p>"We should find more opportunities to monetize and get sponsors / do more collaborations."</p><cite>Athreya Iyer</cite></blockquote>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">05</span>
+              <p class="cs-insight__text">People join, give and partner because Laya builds community and cultural connection.</p>
+              <blockquote class="cs-quote"><p>"I wanted to donate to Laya because it's been a big part of my time at Cal and I was able to find a community."</p><cite>Venkat Lakshmanan</cite></blockquote>
+              <blockquote class="cs-quote"><p>"I want my cafe to be a product of the community and bring people together."</p><cite>Kashish Juneja</cite></blockquote>
+            </li>
+          </ol>
+
+          <div class="cs-text">
+            <h3 class="cs-h3">Competitive audit</h3>
+            <p>Campus music groups rely on Linktrees, and peer Carnatic clubs often have only a basic profile on a school platform. I studied a top South Asian student group and a Bay Area Carnatic nonprofit to see how they build credibility and bring in sponsors.</p>
+          </div>
+          <div class="cs-wide cs-table-wrap">
+            <table class="cs-table cs-table--rowhead">
+              <thead><tr><th></th><th>Penn Masala (UPenn)</th><th>OSAAT (Bay Area nonprofit)</th><th>MIT Swara (campus Carnatic club)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Does well</th><td>Credibility up front: high-profile audiences and a big discography</td><td>Clear sponsor tiers and a Donate button on every page</td><td>Short mission statement</td></tr>
+                <tr><th scope="row">Missing</th><td>Booking, sponsor and donate options weren't clear</td><td>Too complex for a student club</td><td>No custom site, the same "no real home" problem Laya has</td></tr>
+                <tr><th scope="row">Idea for Laya</th><td>A highlights strip on Home</td><td>Simple sponsor tiers + a persistent Support button</td><td>Proof a real website would stand out</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 03 Define -->
+        <section class="cs-section" id="define">
+          <div class="cs-text">
+            <p class="cs-label">03 Define</p>
+            <h2 class="cs-h2">Four audiences, four personas, one clear path each.</h2>
+            <p>Each of Laya's four audiences got a persona, and each persona needed one clear path through the site.</p>
+          </div>
+          <ul class="cs-wide cs-personas">
+            <li class="cs-persona">
+              <p class="cs-persona__name">Arjun</p>
+              <p class="cs-label">The prospective member</p>
+              <p class="cs-persona__who">Cal sophomore who grew up learning mridangam</p>
+              <p class="cs-label cs-persona__k">Pain point</p>
+              <p>Unsure about the club culture, or whether it'll feel like a chore</p>
+              <p class="cs-label cs-persona__k">Will act if</p>
+              <p>Joining looks fun and easy</p>
+            </li>
+            <li class="cs-persona">
+              <p class="cs-persona__name">Priya</p>
+              <p class="cs-label">The donor</p>
+              <p class="cs-persona__who">Laya alum, founder in SF</p>
+              <p class="cs-label cs-persona__k">Pain point</p>
+              <p>Laya only lives on Instagram, which feels unprofessional to older donors</p>
+              <p class="cs-label cs-persona__k">Will act if</p>
+              <p>She sees impact, growth and updates</p>
+            </li>
+            <li class="cs-persona">
+              <p class="cs-persona__name">Sam</p>
+              <p class="cs-label">The sponsor</p>
+              <p class="cs-persona__who">Owns a local Berkeley business</p>
+              <p class="cs-label cs-persona__k">Pain point</p>
+              <p>No clear way to sponsor or reach the club</p>
+              <p class="cs-label cs-persona__k">Will act if</p>
+              <p>There's a simple sponsor form and clear benefits</p>
+            </li>
+            <li class="cs-persona">
+              <p class="cs-persona__name">Maya</p>
+              <p class="cs-label">The collaborator</p>
+              <p class="cs-persona__who">Board member of a campus cultural org</p>
+              <p class="cs-label cs-persona__k">Pain point</p>
+              <p>Booking only happens through DMs and word of mouth</p>
+              <p class="cs-label cs-persona__k">Will act if</p>
+              <p>Booking takes one quick form</p>
+            </li>
+          </ul>
+          <div class="cs-text">
+            <h3 class="cs-h3">How might we</h3>
+            <ol class="cs-hmw">
+              <li>How might we give Laya a professional home online that earns the trust of donors and sponsors who aren't on Instagram? <span class="cs-ref">Insights 1 + 2</span></li>
+              <li>How might we make it quick and clear for donors, sponsors and new members to take the next step without DMing anyone? <span class="cs-ref">Insight 3</span></li>
+              <li>How might we show off Laya's past performances so partners feel confident booking and collaborating? <span class="cs-ref">Insight 4</span></li>
+              <li>How might we keep the site easy for future members to update, so it stays current after the current board graduates?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 04 Ideation -->
+        <section class="cs-section" id="ideation">
+          <div class="cs-text">
+            <p class="cs-label">04 Ideation</p>
+            <h2 class="cs-h2">With 2 days, I scoped hard: one page per audience.</h2>
+            <p>One page per audience, plus a Home page that previews each one.</p>
+            <p><strong>Sitemap.</strong> Home previews About, Collaborate and Support, and each has its own page. About covers what Carnatic music is, the club story, the board and culture. Collaborate covers past performances, videos, upcoming events and booking. Support covers donor impact, the Berkeley Crowdfunding link and sponsor tiers. The footer holds contact, Instagram and the OCF disclaimer.</p>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom" src="images/laya/sitemap.png" alt="Sitemap: Home branching to About, Collaborate and Support, with a shared footer" loading="lazy" width="1716" height="835">
+            <figcaption>Sitemap: one page per audience, previewed from Home.</figcaption>
+          </figure>
+
+          <div class="cs-text">
+            <p><strong>Impact vs. effort.</strong> I prioritized features that tackle the main insights (credibility, a clear process, donor impact) for launch, and pushed anything that doesn't affect donors or partners to a later phase.</p>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom" src="images/laya/impact-effort.png" alt="Impact versus effort matrix of website features on sticky notes" loading="lazy" width="1800" height="937">
+            <figcaption>Impact vs. effort: what made launch and what waited.</figcaption>
+          </figure>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Launch</th><th>Later</th></tr></thead>
+              <tbody>
+                <tr><td>Hero with tagline and Support / Auditions / Book Us</td><td>Full events calendar with add-to-calendar</td></tr>
+                <tr><td>Highlights strip (founded 2015, 60+ performances, 30 members, 20+ artists hosted)</td><td>Member login and member-only pages</td></tr>
+                <tr><td>About: Carnatic music, club story, culture</td><td>Newsletter signup</td></tr>
+                <tr><td>Booking form, donor impact + Crowdfunding link, sponsor tiers</td><td>RSS feed</td></tr>
+                <tr><td>Past performances gallery (6–10 photos) + upcoming events list</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cs-text">
+            <p><strong>User flows.</strong> I mapped one flow per persona: Arjun joining, Maya booking a gig, and Priya and Sam supporting Laya (one path that splits into donor and sponsor). Each flow ends in a single clear confirmation, never a DM.</p>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom" src="images/laya/user-flows.png" alt="Three user flows: joining Laya, booking a gig, and supporting Laya as a donor or sponsor" loading="lazy" width="1800" height="1013">
+            <figcaption>User flows: join, book, and support (donor or sponsor).</figcaption>
+          </figure>
+
+          <div class="cs-text">
+            <p><strong>Lo-fi sketches.</strong> I sketched Home, About, Collaborate and Support on iPad, then redrew them as a second pass while planning the Figma pages.</p>
+          </div>
+          <figure class="cs-wide cs-fig cs-fig--narrow">
+            <img class="cs-zoom cs-bordered" src="images/laya/lofi-sketches.png" alt="Hand-drawn lo-fi wireframes for the Home, About, Collaborate and Support pages" loading="lazy" width="948" height="1226">
+            <figcaption>Lo-fi sketches of all four pages.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 05 Visual direction -->
+        <section class="cs-section" id="visual">
+          <div class="cs-text">
+            <p class="cs-label">05 Visual direction</p>
+            <h2 class="cs-h2">Every color comes from Laya's own mandala logo.</h2>
+            <p>Pulling the palette from the club's existing logo means the site feels like the club and not a template.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table cs-table--colors">
+              <thead><tr><th>Color</th><th>Hex</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td><span class="cs-swatch" style="background:#317D6E"></span>Mandala Teal</td><td class="mono">#317D6E</td><td>Primary buttons, links</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#923729"></span>Brick Red</td><td class="mono">#923729</td><td>Secondary buttons, highlights</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#3F1F15"></span>Deep Brown</td><td class="mono">#3F1F15</td><td>Dark sections</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#845436"></span>Copper</td><td class="mono">#845436</td><td>Footer, dividers, icons</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#909A74"></span>Sage</td><td class="mono">#909A74</td><td>Soft section backgrounds</td></tr>
+                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#F8F4EF"></span>Off-white</td><td class="mono">#F8F4EF</td><td>Page background</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Type.</strong> Marcellus for headings (classical, slightly carved), Josefin Sans for uppercase labels and nav, and Lato for body text.</p>
+            <p><strong>Motifs.</strong> I added South Indian folk art at low intensity so it supports the content instead of competing with it: kolam borders between sections, low-opacity mandalas behind Performances and About, and a Warli band of musicians along the footer.</p>
+          </div>
+          <div class="cs-wide cs-trio">
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/style-guide.png" alt="One-page style guide with heading styles and the six-color palette" loading="lazy" width="548" height="840">
+              <figcaption>Style guide.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/kolam-motif.png" alt="Red kolam border and diamond motif on black" loading="lazy" width="900" height="1287">
+              <figcaption>Kolam border and diamond.</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya/warli-motif.png" alt="Warli-style figures of musicians playing instruments" loading="lazy" width="1200" height="669">
+              <figcaption>Warli band of musicians for the footer.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 06 Iterations + key decisions -->
+        <section class="cs-section" id="iterations">
+          <div class="cs-text">
+            <p class="cs-label">06 Iterations + key decisions</p>
+            <h2 class="cs-h2">The biggest changes came from asking what each audience needs to trust Laya.</h2>
+            <p>Each page went through 2–3 iterations in Figma.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Page</th><th>First iteration</th><th>Final</th></tr></thead>
+              <tbody>
+                <tr><td>Home</td><td>Plain sections, brown footer, "Join Laya" button</td><td>Kolam borders, mandalas, Warli footer; "Auditions" button</td></tr>
+                <tr><td>About</td><td>Text-heavy story, placeholder culture photos</td><td>Close-up instrument photo for "What is Carnatic music", candid culture collage, teal Auditions banner</td></tr>
+                <tr><td>Collaborate</td><td>Photo grid and a booking form</td><td>Tagged past events (Hosted / Performed / Organized), YouTube preview, 3-step "How booking works", a "For artists" banner</td></tr>
+                <tr><td>Support</td><td>—</td><td>"Where your money goes" (artist fees, free concerts, venues, lecture demos), separate Donate and Sponsor paths, thank-you section</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cs-wide cs-compare">
+            <p class="cs-compare__title">Home</p>
+            <div class="cs-compare__row">
+              <figure class="cs-fig"><p class="cs-label">1st iteration</p><div class="cs-tall"><img class="cs-zoom" src="images/laya/iter-home-1.webp" alt="First iteration of the Home page with a brown highlights strip and plain sections" loading="lazy" width="463" height="1362"></div></figure>
+              <figure class="cs-fig"><p class="cs-label">Final</p><div class="cs-tall"><img class="cs-zoom" src="images/laya/iter-home-final.webp" alt="Final Home page with a teal highlights strip, kolam borders, mandalas and a Warli footer" loading="lazy" width="458" height="1326"></div></figure>
+            </div>
+          </div>
+          <div class="cs-wide cs-compare">
+            <p class="cs-compare__title">About</p>
+            <div class="cs-compare__row">
+              <figure class="cs-fig"><p class="cs-label">1st iteration</p><div class="cs-tall"><img class="cs-zoom" src="images/laya/iter-about-1.webp" alt="First iteration of the About page with placeholder blocks for culture photos" loading="lazy" width="478" height="1386"></div></figure>
+              <figure class="cs-fig"><p class="cs-label">Final</p><div class="cs-tall"><img class="cs-zoom" src="images/laya/iter-about-final.webp" alt="Final About page with a candid culture collage and a teal Auditions banner" loading="lazy" width="389" height="1171"></div></figure>
+            </div>
+          </div>
+          <div class="cs-wide cs-compare">
+            <p class="cs-compare__title">Collaborate</p>
+            <div class="cs-compare__row">
+              <figure class="cs-fig"><p class="cs-label">1st iteration</p><div class="cs-tall"><img class="cs-zoom" src="images/laya/iter-collab-1.webp" alt="First iteration of the Collaborate page with a photo grid and a numbered booking list" loading="lazy" width="472" height="1399"></div></figure>
+              <figure class="cs-fig"><p class="cs-label">Final</p><div class="cs-tall"><img class="cs-zoom" src="images/laya/iter-collab-final.webp" alt="Later iteration of the Collaborate page with past performances up top and a 3-step How booking works section" loading="lazy" width="453" height="1163"></div></figure>
+            </div>
+            <p class="cs-caption">Click any frame to see the full page.</p>
+          </div>
+
+          <div class="cs-text">
+            <h3 class="cs-h3">Key decisions</h3>
+          </div>
+          <div class="cs-wide cs-decisions">
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 1</p>
+              <h4 class="cs-decision__title">Auditions instead of "Join"</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>My sketches and flows had a "Join Laya" form. I replaced it with an Auditions button that links to the sign-up form when auditions open.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>Laya only holds auditions once a semester, so a join button would lead nowhere most of the year.</dd>
+                <dt class="cs-label">Tradeoff</dt>
+                <dd>Prospective members can't sign up year-round, but the site no longer promises something the club can't deliver.</dd>
+              </dl>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 2</p>
+              <h4 class="cs-decision__title">Every form is an external link</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>Booking, artist sign-ups, auditions, donations and sponsorship each open a separate form or the Berkeley Crowdfunding page, with no forms built into the site.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>Board members turn over every year, so the next board can update a link without touching the design. Donations go through the official campus route, which builds trust. After reviewing the first hi-fi iteration, Kishore agreed to build the forms himself so I could link them in.</dd>
+                <dt class="cs-label">Tradeoff</dt>
+                <dd>Users leave the site to finish an action, but each audience still gets exactly one clear path instead of a DM.</dd>
+              </dl>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 3</p>
+              <h4 class="cs-decision__title">One Collaborate page for gigs and guest artists</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>Instead of splitting these into two pages, I tagged each past event as Hosted, Performed or Organized and added a "For artists" banner.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>Laya both performs at other groups' events and brings professional artists to campus. Partners see Laya's full track record in one place, and past performances make the group look reliable.</dd>
+                <dt class="cs-label">Tradeoff</dt>
+                <dd>A slightly longer page.</dd>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <!-- 07 Final design -->
+        <section class="cs-section" id="final">
+          <div class="cs-text">
+            <p class="cs-label">07 Final design</p>
+            <h2 class="cs-h2">Four pages, on desktop and mobile, live on Vercel.</h2>
+            <p>The final site has 4 pages (Home, About, Collaborate, Support) on desktop and mobile, built from my Figma frames and live on Vercel.</p>
+            <ul class="cs-list">
+              <li><strong>Home:</strong> a full-bleed group photo with three paths (Support, Auditions, Book Us), a teal highlights strip, and previews of every page.</li>
+              <li><strong>About:</strong> what Carnatic music is, the club story, the board, culture, and the Auditions banner.</li>
+              <li><strong>Collaborate:</strong> "Trusted by" partner logos (SPIC MACAY, ISA, SciArtsRUs and others), tagged past events, a YouTube preview, what Laya performs, and how booking works.</li>
+              <li><strong>Support:</strong> where donations go, separate Donate and Sponsor paths, and a thank-you to supporters.</li>
+            </ul>
+          </div>
+          <div class="cs-wide cs-grid2">
+            <figure class="cs-fig"><img class="cs-zoom cs-bordered" src="images/laya/final-index.webp" alt="Live Home page: group photo hero with Support, Auditions and Book Us buttons above a teal highlights strip" loading="lazy" width="1440" height="960"><figcaption>Home</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom cs-bordered" src="images/laya/final-about.webp" alt="Live About page: Keeping Carnatic music alive at Berkeley, with a What is Carnatic Music section" loading="lazy" width="1440" height="960"><figcaption>About</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom cs-bordered" src="images/laya/final-collaborate.webp" alt="Live Collaborate page: Book Laya for your event hero and Trusted by partner logos" loading="lazy" width="1440" height="960"><figcaption>Collaborate</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom cs-bordered" src="images/laya/final-support.webp" alt="Live Support page: Help keep live Carnatic music free, with Donate and Sponsor buttons and where your money goes" loading="lazy" width="1440" height="960"><figcaption>Support</figcaption></figure>
+          </div>
+          <div class="cs-wide cs-phones">
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-index-mobile.webp" alt="Home page on mobile" loading="lazy" width="780" height="1688"><figcaption>Home · mobile</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-about-mobile.webp" alt="About page on mobile" loading="lazy" width="780" height="1688"><figcaption>About · mobile</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-collaborate-mobile.webp" alt="Collaborate page on mobile" loading="lazy" width="780" height="1688"><figcaption>Collaborate · mobile</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-support-mobile.webp" alt="Support page on mobile" loading="lazy" width="780" height="1688"><figcaption>Support · mobile</figcaption></figure>
+          </div>
+          <div class="cs-text">
+            <p><strong>Build.</strong> I designed in Figma and used Claude Code with the Figma MCP to turn the frames into plain HTML/CSS. The code is in the club's GitHub repo, and the site deploys automatically to Vercel. Forms are plain links, so future board members can update them on GitHub without touching the design. Next step: moving it to WordPress on Berkeley's OCF for a free berkeley.edu address.</p>
+            <p><a class="cs-link" href="https://laya-of-berkeley.vercel.app" target="_blank" rel="noopener">Visit the live site →</a></p>
+          </div>
+        </section>
+
+        <!-- 08 Impact + reflection -->
+        <section class="cs-section" id="impact">
+          <div class="cs-text">
+            <p class="cs-label">08 Impact + reflection</p>
+            <h2 class="cs-h2">From no website to one link the board can send anyone.</h2>
+            <div class="cs-stat">
+              <p class="cs-stat__big">Launched in 2 days</p>
+              <p class="cs-stat__sub">Laya went from no website to a live, 4-page site in 2 days, and the board now has one link to send sponsors, donors and partners.</p>
+            </div>
+            <h3 class="cs-h3">Tracking now</h3>
+            <ul class="cs-tracking">
+              <li><span>Sponsor and donor inquiries per month</span><span class="cs-tracking__before">Before: about 0 through the web</span></li>
+              <li><span>Gig and collaboration inquiries per month</span><span class="cs-tracking__before">Before: DMs only</span></li>
+              <li><span>New member sign-ups through the site</span><span class="cs-tracking__before">Before: 0</span></li>
+            </ul>
+            <blockquote class="cs-quote cs-quote--big"><p>"Everything looks great."</p><cite>Kishore Lakshmanan, on the first hi-fi iteration</cite></blockquote>
+            <h3 class="cs-h3">What I'd do next</h3>
+            <ul class="cs-list">
+              <li><strong>Accessibility check:</strong> alt text, color contrast, keyboard navigation.</li>
+              <li><strong>Usability test</strong> with 3–5 people, one from each audience: find auditions, book a gig, find how to sponsor. Fix the top 3 issues and save before/after screenshots.</li>
+              <li><strong>Final QA</strong> on mobile, different browsers, and every link and form.</li>
+              <li><strong>Move to WordPress on OCF</strong> so non-designers on the board can edit content directly.</li>
+            </ul>
+            <h3 class="cs-h3">What I learned</h3>
+            <p>Designing for a real club meant designing for the next board too: the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <section class="cs-next">
+      <div class="container">
+        <a class="cs-next__link" href="#">
+          <span class="cs-label">Next project</span>
+          <span class="cs-next__title">KASH Café →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cs-lightbox" aria-label="Enlarged image">
+    <button class="cs-lightbox__close" type="button" aria-label="Close">×</button>
+    <img src="" alt="">
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo-img" src="images/logo-footer.webp" alt="" width="101" height="118">
+        <p class="footer__thanks">Thanks for visiting!</p>
+        <p class="footer__note">Let's create together · <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <p class="footer__made">Made with<img src="images/heart.webp" alt="love" width="15" height="20">by Sharini · © 2026</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Pages</h2>
+        <ul class="footer__list">
+          <li><a href="index.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Contact</h2>
+        <ul class="footer__list footer__list--contact">
+          <li><a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn →</a></li>
+          <li><a href="mailto:shr42396@berkeley.edu">Email →</a></li>
+          <li><a href="#">Schedule a call →</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      // Fade-up on scroll
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); }
+      else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      // Table of contents: highlight the section in view
+      var links = {};
+      document.querySelectorAll(".cs-toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+      var sections = document.querySelectorAll(".cs-section");
+      function update() {
+        var current = sections[0].id;
+        var line = window.innerHeight * 0.3;
+        sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
+        Object.keys(links).forEach(function (id) {
+          if (id === current) links[id].setAttribute("aria-current", "true");
+          else links[id].removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+
+      // Click to enlarge
+      var box = document.querySelector(".cs-lightbox");
+      var big = box.querySelector("img");
+      document.querySelectorAll(".cs-zoom").forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "Enlarge: " + img.alt);
+        function open() {
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          box.showModal();
+        }
+        img.addEventListener("click", open);
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+      box.addEventListener("click", function () { box.close(); });
+      box.querySelector(".cs-lightbox__close").addEventListener("click", function () { box.close(); });
+    })();
+  </script>
+</body>
+</html>
