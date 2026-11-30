@@ -112,7 +112,16 @@ h1, h2, h3, p { margin: 0; }
   background: var(--card);
   transition: transform .2s ease;
 }
-.card:hover .card__media { transform: translateY(-4px); }
+a.card:hover .card__media { transform: translateY(-4px); }
+.card--soon .card__media { display: flex; align-items: center; justify-content: center; }
+.card__soon {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .card__title {
   margin-top: 15px;
   font-weight: 500;
