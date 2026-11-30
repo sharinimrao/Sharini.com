@@ -228,10 +228,25 @@ a.card:hover .card__media { transform: translateY(-4px); }
   margin: 61px auto 0;
   aspect-ratio: 1182 / 670;
 }
-.collage img {
+.collage figure {
   position: absolute;
+  margin: 0;
   border-radius: 8px;
-  object-fit: cover;
+  overflow: hidden;
+}
+.collage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.collage figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(250, 250, 250, .92);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink);
 }
 .c1 { left: 0;      top: 0;      width: 23.94%; height: 55.37%; }
 .c2 { left: 25.89%; top: 0;      width: 45.52%; height: 48.21%; }
@@ -270,7 +285,7 @@ a.card:hover .card__media { transform: translateY(-4px); }
   color: var(--muted);
   white-space: pre;
 }
-.footer__made img { width: 15px; height: 20px; margin: 0 4px; }
+.footer__made img { width: 15px; height: 20px; margin: 0 8px; }
 .footer__heading {
   margin-top: 15px;
   font-weight: 500;
@@ -327,7 +342,7 @@ a.card:hover .card__media { transform: translateY(-4px); }
     display: grid;
     gap: 16px;
   }
-  .collage img { position: static; width: 100%; height: auto; }
+  .collage figure { position: static; width: 100%; height: auto; }
   .c1 { aspect-ratio: 283 / 371; }
   .c2 { aspect-ratio: 538 / 323; }
   .c3 { aspect-ratio: 313 / 417; }
@@ -447,7 +462,8 @@ figure { margin: 0; }
   scrollbar-width: none;
 }
 .photo-row::-webkit-scrollbar { display: none; }
-.photo-row--kitchen .ph { flex: 0 0 260px; height: 320px; }
+.photo-row--kitchen > figure { flex: 0 0 260px; }
+.photo-row--kitchen .ph { height: 320px; }
 
 .photo-row--sports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .photo-row--sports .ph { aspect-ratio: 4 / 5; }
@@ -547,7 +563,8 @@ figure { margin: 0; }
     scroll-padding: 0 20px;
   }
   .photo-row > * { scroll-snap-align: start; }
-  .photo-row--kitchen .ph { flex-basis: 220px; height: 270px; }
+  .photo-row--kitchen > figure { flex-basis: 220px; }
+  .photo-row--kitchen .ph { height: 270px; }
   .photo-row--sports > figure { flex: 0 0 72%; }
   .photo-row--polaroids { gap: 24px; padding-top: 12px; padding-bottom: 24px; }
   .polaroid { flex: 0 0 220px; }
