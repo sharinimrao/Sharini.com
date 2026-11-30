@@ -37,6 +37,10 @@
         <p class="reveal card__tag cs-hero__tag">Product Design * Contract</p>
         <h1 class="reveal cs-hero__title">Laya at Berkeley</h1>
         <p class="reveal cs-hero__lede">Designing and launching the first website for Laya, UC Berkeley's Carnatic music club, in 2 days, so sponsors, donors, partners and new members could finally find it.</p>
+        <div class="reveal cs-tldr">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Laya had no working website, and recruiting, bookings, and donations all ran through Instagram DMs. I interviewed 5 people across the club's audiences, then designed and launched a 4-page site that gives each group one clear next step: auditions, booking, donating, or sponsoring. The board now has one link to send to sponsors and donors.</p>
+          <img class="cs-tldr__img cs-bordered" src="images/laya/final-index-full.webp" alt="Top of the final Laya at Berkeley Home page" width="960" height="2547">
+        </div>
       </div>
     </section>
 
@@ -75,6 +79,10 @@
                 <li>New member sign-ups through the site</li>
               </ul>
             </dd>
+          </div>
+          <div class="cs-overview__full">
+            <dt class="cs-label">Constraint</dt>
+            <dd>The board needed a link to send to sponsors within days, so I scoped tightly. I launched the essentials and pushed the calendar, member login, and newsletter to later.</dd>
           </div>
         </dl>
       </div>
@@ -478,15 +486,11 @@
               <p class="cs-stat__big">Launched in 2 days</p>
               <p class="cs-stat__sub">Laya went from no website to a live, 4-page site in 2 days, and the board now has one link to send sponsors, donors and partners.</p>
             </div>
-            <h3 class="cs-h3">What I'd do next</h3>
-            <ul class="cs-list">
-              <li><strong>Accessibility check:</strong> alt text, color contrast, keyboard navigation.</li>
-              <li><strong>Usability test</strong> with 3–5 people, one from each audience: find auditions, book a gig, find how to sponsor. Fix the top 3 issues and save before/after screenshots.</li>
-              <li><strong>Final QA</strong> on mobile, different browsers, and every link and form.</li>
-              <li><strong>Move to WordPress on OCF</strong> so non-designers on the board can edit content directly.</li>
-            </ul>
-            <h3 class="cs-h3">What I learned</h3>
-            <p>Designing for a real club meant designing for the next board too: the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
+            <h3 class="cs-h3">Reflection</h3>
+            <p><strong>What worked:</strong> Talking to people from each audience before designing kept the site focused. Every page gives one group one clear next step, and scoping tightly is what let us launch in 2 days.</p>
+            <p><strong>What I'd do differently:</strong> Test before launch. A quick usability test with 3–5 people, one from each audience (find auditions, book a gig, find how to sponsor), plus an accessibility check would have caught issues before sponsors saw the site.</p>
+            <p><strong>What I'd build next:</strong> The features I pushed to later: an events calendar, member login and a newsletter. I'd also move the site to WordPress on OCF so non-designers on the board can edit content directly.</p>
+            <p><strong>What I learned:</strong> Designing for a real club meant designing for the next board too: the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
           </div>
         </section>
 
@@ -502,11 +506,6 @@
       </div>
     </section>
   </main>
-
-  <dialog class="cs-lightbox" aria-label="Enlarged image">
-    <button class="cs-lightbox__close" type="button" aria-label="Close">×</button>
-    <img src="" alt="">
-  </dialog>
 
   <footer class="footer">
     <div class="container footer__grid">
@@ -566,7 +565,12 @@
       update();
 
       // Click to enlarge
-      var box = document.querySelector(".cs-lightbox");
+      // Built here, not in the HTML, so the close "×" never shows up as stray page text
+      var box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.setAttribute("aria-label", "Enlarged image");
+      box.innerHTML = '<button class="cs-lightbox__close" type="button" aria-label="Close">×</button><img src="" alt="">';
+      document.body.appendChild(box);
       var big = box.querySelector("img");
       document.querySelectorAll(".cs-zoom").forEach(function (img) {
         img.tabIndex = 0;
