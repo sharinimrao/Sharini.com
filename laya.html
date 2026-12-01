@@ -92,23 +92,54 @@
       <!-- Sticky table of contents (desktop) -->
       <nav class="cs-toc" aria-label="On this page">
         <ol>
+          <li><a href="#final">Final design</a></li>
           <li><a href="#problem">Problem</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#define">Define</a></li>
           <li><a href="#ideation">Ideation</a></li>
           <li><a href="#visual">Visual direction</a></li>
           <li><a href="#iterations">Iterations</a></li>
-          <li><a href="#final">Final design</a></li>
           <li><a href="#impact">Impact</a></li>
         </ol>
       </nav>
 
       <div class="cs-body">
 
-        <!-- 01 Problem -->
+        <!-- 01 Final design -->
+        <section class="cs-section" id="final">
+          <div class="cs-text">
+            <p class="cs-label">01 Final design</p>
+            <h2 class="cs-h2">Four pages, on desktop and mobile, live on Vercel.</h2>
+            <p>The final site has 4 pages (Home, About, Collaborate, Support) on desktop and mobile, built from my Figma frames and live on Vercel.</p>
+            <ul class="cs-list">
+              <li><strong>Home:</strong> a full-bleed group photo with three paths (Support, Auditions, Book Us), a teal highlights strip, and previews of every page.</li>
+              <li><strong>About:</strong> what Carnatic music is, the club story, the board, culture, and the Auditions banner.</li>
+              <li><strong>Collaborate:</strong> "Trusted by" partner logos (SPIC MACAY, ISA, SciArtsRUs and others), tagged past events, a YouTube preview, what Laya performs, and how booking works.</li>
+              <li><strong>Support:</strong> where donations go, separate Donate and Sponsor paths, and a thank-you to supporters.</li>
+            </ul>
+          </div>
+          <div class="cs-wide cs-pages">
+            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-index-full.webp" alt="Full live Home page: group photo hero, teal highlights strip, and previews of About, Performances, Events and Support" loading="lazy" width="960" height="2547"></div><figcaption>Home</figcaption></figure>
+            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-about-full.webp" alt="Full live About page: What is Carnatic music, our story, the board, club culture, Instagram and the Auditions banner" loading="lazy" width="960" height="3148"></div><figcaption>About</figcaption></figure>
+            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-collaborate-full.webp" alt="Full live Collaborate page: Trusted by logos, tagged past events, YouTube preview, what we perform, how booking works and a For artists banner" loading="lazy" width="960" height="3242"></div><figcaption>Collaborate</figcaption></figure>
+            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-support-full.webp" alt="Full live Support page: where your money goes, Donate and Sponsor paths, and a thank-you to supporters" loading="lazy" width="960" height="2770"></div><figcaption>Support</figcaption></figure>
+          </div>
+          <div class="cs-wide cs-phones">
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-index-mobile.webp" alt="Home page on mobile" loading="lazy" width="780" height="1688"><figcaption>Home · mobile</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-about-mobile.webp" alt="About page on mobile" loading="lazy" width="780" height="1688"><figcaption>About · mobile</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-collaborate-mobile.webp" alt="Collaborate page on mobile" loading="lazy" width="780" height="1688"><figcaption>Collaborate · mobile</figcaption></figure>
+            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-support-mobile.webp" alt="Support page on mobile" loading="lazy" width="780" height="1688"><figcaption>Support · mobile</figcaption></figure>
+          </div>
+          <div class="cs-text">
+            <p><strong>Build.</strong> I designed in Figma and used Claude Code with the Figma MCP to turn the frames into plain HTML/CSS. The code is in the club's GitHub repo, and the site deploys automatically to Vercel. Forms are plain links, so future board members can update them on GitHub without touching the design. Next step: moving it to WordPress on Berkeley's OCF for a free berkeley.edu address.</p>
+            <p><a class="cs-link" href="https://laya-of-berkeley.vercel.app" target="_blank" rel="noopener">Visit the live site →</a></p>
+          </div>
+        </section>
+
+        <!-- 02 Problem -->
         <section class="cs-section" id="problem">
           <div class="cs-text">
-            <p class="cs-label">01 Problem</p>
+            <p class="cs-label">02 Problem</p>
             <h2 class="cs-h2">Laya's website was down, so the club lived in an Instagram bio.</h2>
             <p>Laya's old website, laya.berkeley.edu, no longer loads; it only shows "The site is experiencing technical difficulties." Even when it worked, it was hard to maintain and the UI wasn't intuitive.</p>
             <p>So Laya lived on Instagram (1,016 followers) and a link list in its bio. Recruiting, gig bookings, donations and sponsor outreach all depended on word of mouth and DMs, and donors and sponsors who aren't on Instagram couldn't find the club at all.</p>
@@ -132,10 +163,10 @@
           </div>
         </section>
 
-        <!-- 02 Research -->
+        <!-- 03 Research -->
         <section class="cs-section" id="research">
           <div class="cs-text">
-            <p class="cs-label">02 Research</p>
+            <p class="cs-label">03 Research</p>
             <h2 class="cs-h2">Donors and partners wanted in. They just had no clear way to reach Laya.</h2>
             <p>I interviewed 5 people across Laya's audiences, clustered their answers on an affinity map, and found 5 insights.</p>
             <p class="cs-caption">Names changed for privacy.</p>
@@ -216,10 +247,10 @@
           </div>
         </section>
 
-        <!-- 03 Define -->
+        <!-- 04 Define -->
         <section class="cs-section" id="define">
           <div class="cs-text">
-            <p class="cs-label">03 Define</p>
+            <p class="cs-label">04 Define</p>
             <h2 class="cs-h2">Four audiences, four personas, one clear path each.</h2>
             <p>Each of Laya's four audiences got a persona, and each persona needed one clear path through the site.</p>
           </div>
@@ -272,10 +303,10 @@
           </div>
         </section>
 
-        <!-- 04 Ideation -->
+        <!-- 05 Ideation -->
         <section class="cs-section" id="ideation">
           <div class="cs-text">
-            <p class="cs-label">04 Ideation</p>
+            <p class="cs-label">05 Ideation</p>
             <h2 class="cs-h2">With 2 days, I scoped hard: one page per audience.</h2>
             <p>One page per audience, plus a Home page that previews each one.</p>
             <p><strong>Sitemap.</strong> Home previews About, Collaborate and Support, and each has its own page. About covers what Carnatic music is, the club story, the board and culture. Collaborate covers past performances, videos, upcoming events and booking. Support covers donor impact, the Berkeley Crowdfunding link and sponsor tiers. The footer holds contact, Instagram and the OCF disclaimer.</p>
@@ -322,10 +353,10 @@
           </figure>
         </section>
 
-        <!-- 05 Visual direction -->
+        <!-- 06 Visual direction -->
         <section class="cs-section" id="visual">
           <div class="cs-text">
-            <p class="cs-label">05 Visual direction</p>
+            <p class="cs-label">06 Visual direction</p>
             <h2 class="cs-h2">A palette, type and motifs that feel like Laya.</h2>
             <p>Every color comes from Laya's existing mandala logo, so the site feels like the club and not a template.</p>
           </div>
@@ -360,10 +391,10 @@
           </div>
         </section>
 
-        <!-- 06 Iterations + key decisions -->
+        <!-- 07 Iterations + key decisions -->
         <section class="cs-section" id="iterations">
           <div class="cs-text">
-            <p class="cs-label">06 Iterations + key decisions</p>
+            <p class="cs-label">07 Iterations + key decisions</p>
             <h2 class="cs-h2">The biggest changes came from asking what each audience needs to trust Laya.</h2>
             <p>Each page went through 2–3 iterations in Figma.</p>
           </div>
@@ -443,37 +474,6 @@
                 <dd>A slightly longer page, but partners see Laya's full track record in one place, and past performances make the group look reliable.</dd>
               </dl>
             </article>
-          </div>
-        </section>
-
-        <!-- 07 Final design -->
-        <section class="cs-section" id="final">
-          <div class="cs-text">
-            <p class="cs-label">07 Final design</p>
-            <h2 class="cs-h2">Four pages, on desktop and mobile, live on Vercel.</h2>
-            <p>The final site has 4 pages (Home, About, Collaborate, Support) on desktop and mobile, built from my Figma frames and live on Vercel.</p>
-            <ul class="cs-list">
-              <li><strong>Home:</strong> a full-bleed group photo with three paths (Support, Auditions, Book Us), a teal highlights strip, and previews of every page.</li>
-              <li><strong>About:</strong> what Carnatic music is, the club story, the board, culture, and the Auditions banner.</li>
-              <li><strong>Collaborate:</strong> "Trusted by" partner logos (SPIC MACAY, ISA, SciArtsRUs and others), tagged past events, a YouTube preview, what Laya performs, and how booking works.</li>
-              <li><strong>Support:</strong> where donations go, separate Donate and Sponsor paths, and a thank-you to supporters.</li>
-            </ul>
-          </div>
-          <div class="cs-wide cs-pages">
-            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-index-full.webp" alt="Full live Home page: group photo hero, teal highlights strip, and previews of About, Performances, Events and Support" loading="lazy" width="960" height="2547"></div><figcaption>Home</figcaption></figure>
-            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-about-full.webp" alt="Full live About page: What is Carnatic music, our story, the board, club culture, Instagram and the Auditions banner" loading="lazy" width="960" height="3148"></div><figcaption>About</figcaption></figure>
-            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-collaborate-full.webp" alt="Full live Collaborate page: Trusted by logos, tagged past events, YouTube preview, what we perform, how booking works and a For artists banner" loading="lazy" width="960" height="3242"></div><figcaption>Collaborate</figcaption></figure>
-            <figure class="cs-fig"><div class="cs-tall cs-tall--fill"><img class="cs-zoom" src="images/laya/final-support-full.webp" alt="Full live Support page: where your money goes, Donate and Sponsor paths, and a thank-you to supporters" loading="lazy" width="960" height="2770"></div><figcaption>Support</figcaption></figure>
-          </div>
-          <div class="cs-wide cs-phones">
-            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-index-mobile.webp" alt="Home page on mobile" loading="lazy" width="780" height="1688"><figcaption>Home · mobile</figcaption></figure>
-            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-about-mobile.webp" alt="About page on mobile" loading="lazy" width="780" height="1688"><figcaption>About · mobile</figcaption></figure>
-            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-collaborate-mobile.webp" alt="Collaborate page on mobile" loading="lazy" width="780" height="1688"><figcaption>Collaborate · mobile</figcaption></figure>
-            <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-support-mobile.webp" alt="Support page on mobile" loading="lazy" width="780" height="1688"><figcaption>Support · mobile</figcaption></figure>
-          </div>
-          <div class="cs-text">
-            <p><strong>Build.</strong> I designed in Figma and used Claude Code with the Figma MCP to turn the frames into plain HTML/CSS. The code is in the club's GitHub repo, and the site deploys automatically to Vercel. Forms are plain links, so future board members can update them on GitHub without touching the design. Next step: moving it to WordPress on Berkeley's OCF for a free berkeley.edu address.</p>
-            <p><a class="cs-link" href="https://laya-of-berkeley.vercel.app" target="_blank" rel="noopener">Visit the live site →</a></p>
           </div>
         </section>
 
