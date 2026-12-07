@@ -36,7 +36,7 @@
         </div>
         <p class="reveal card__tag cs-hero__tag">Product Design * Contract</p>
         <h1 class="reveal cs-hero__title">Laya at Berkeley</h1>
-        <p class="reveal cs-hero__lede">Designing and launching the first website for Laya, UC Berkeley's Carnatic music club, in 2 days, so sponsors, donors, partners and new members could finally find it.</p>
+        <p class="reveal cs-hero__lede">Laya is UC Berkeley's Carnatic (South Indian classical) music club. I designed and launched its first website in 2 days, so sponsors, donors, partners and new members could finally find it.</p>
         <div class="reveal cs-tldr">
           <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Laya had no working website, and recruiting, bookings, and donations all ran through Instagram DMs. I interviewed 5 people across the club's audiences, then designed and launched a 4-page site that gives each group one clear next step: auditions, booking, donating, or sponsoring. The board now has one link to send to sponsors and donors.</p>
           <img class="cs-tldr__img cs-bordered" src="images/laya/final-index-full.webp" alt="Top of the final Laya at Berkeley Home page" width="960" height="2547">
@@ -99,6 +99,8 @@
           <li><a href="#ideation">Ideation</a></li>
           <li><a href="#visual">Visual direction</a></li>
           <li><a href="#iterations">Iterations</a></li>
+          <li><a class="cs-link" href="#ai">AI in my process</a></li>
+          <li><a class="cs-link" href="#design-system">Design system</a></li>
           <li><a href="#impact">Impact</a></li>
         </ol>
       </nav>
@@ -131,8 +133,14 @@
             <figure class="cs-fig"><img class="cs-zoom" src="images/laya/final-support-mobile.webp" alt="Support page on mobile" loading="lazy" width="780" height="1688"><figcaption>Support · mobile</figcaption></figure>
           </div>
           <div class="cs-text">
-            <p><strong>Build.</strong> I designed in Figma and used Claude Code with the Figma MCP to turn the frames into plain HTML/CSS. The code is in the club's GitHub repo, and the site deploys automatically to Vercel. Forms are plain links, so future board members can update them on GitHub without touching the design. Next step: moving it to WordPress on Berkeley's OCF for a free berkeley.edu address.</p>
             <p><a class="cs-link" href="https://laya-of-berkeley.vercel.app" target="_blank" rel="noopener">Visit the live site →</a></p>
+            <div class="cs-callout"><span class="cs-label">Highlights</span>
+              <ul class="cs-list">
+                <li><a class="cs-link" href="#ai">Launched in 2 days with Figma → Figma MCP → Claude Code</a></li>
+                <li><a class="cs-link" href="#design-system">Built a design system: 5 components, each tied to a research insight</a></li>
+                <li><a class="cs-link" href="#audit">Audit found 8 inconsistencies between Figma and the live code</a></li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -473,10 +481,70 @@
           </div>
         </section>
 
-        <!-- 08 Impact + reflection -->
+        <!-- 08 AI in my process -->
+        <section class="cs-section" id="ai">
+          <div class="cs-text">
+            <p class="cs-label">08 AI in my process</p>
+            <h2 class="cs-h2">AI sped up the build. The design decisions stayed mine.</h2>
+            <p>Laya needed a live site in 2 days, so I used AI to speed up the build while keeping design decisions in my hands.</p>
+            <p><strong>Figma to code:</strong> I designed every page in Figma first, then connected Claude Code to my file through the Figma MCP so it could read my frames (layout, type, colors) and generate plain HTML/CSS.</p>
+            <p><strong>Where I stepped in:</strong> I fixed formatting issues by hand, placing the mandala, kolam and Warli art in the right spots. I also adjusted the mobile view after previewing the site on my phone, iterating on the flow and on how the heroes were displayed.</p>
+            <p><strong>Designing for handoff:</strong> I kept the code plain HTML/CSS and made forms external links so future board members without coding experience can update it on GitHub. The code lives in the club's GitHub repo and deploys automatically to Vercel.</p>
+            <p><strong>What I learned:</strong> AI moves fastest when the design is already decided. The cleaner my Figma file, the closer the first output.</p>
+          </div>
+        </section>
+
+        <!-- 09 Design system -->
+        <section class="cs-section" id="design-system">
+          <div class="cs-text">
+            <p class="cs-label">09 Design system</p>
+            <h2 class="cs-h2">A design system so next year's board can update the site without breaking it.</h2>
+            <p>Board members change every year, so I documented the site's visual language from the live CSS so future boards can update it without breaking it. Colors, type and motifs are in <a class="cs-link" href="#visual">Visual direction</a>; this section covers the components and what the audit found.</p>
+            <h3 class="cs-h3">Components</h3>
+          </div>
+          <div class="cs-wide cs-grid2">
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya-ds/ds-buttons.png" alt="Button variants: on deep brown, teal Auditions and Book Us, brick Donate, light outline Support, large brick Support Laya and large outline Auditions; on off-white, dark outline Learn More and See Performances" loading="lazy" width="1640" height="676">
+              <figcaption>Buttons: teal to take part, brick to give, because booking and donating had no clear process (Insight 3).</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya-ds/ds-event-card.png" alt="Event card: 14th November in teal beside Suits and Sarees, Krutch Theatre, Berkeley CA, 6:30pm" loading="lazy" width="1240" height="492">
+              <figcaption>Event card: upcoming events live on the site, not only on Instagram (Insight 1).</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya-ds/ds-performance-tags.png" alt="Performance tags: Performed, SIS Onam Fall 2026; Organized, Ragathon Spring 2026; Hosted, Vid. Kalyanapuram S. Aravind" loading="lazy" width="1476" height="308">
+              <figcaption>Performance tags: collaborators trust groups with a visible track record (Insight 4).</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom" src="images/laya-ds/ds-stats-strip.png" alt="Teal stats strip: 2015 Founded, 60+ Performances, 30 Members, 20+ Artists Hosted" loading="lazy" width="2560" height="320">
+              <figcaption>Stats strip: older donors felt an Instagram-only club looked unprofessional (Insight 1).</figcaption>
+            </figure>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom" src="images/laya-ds/ds-impact-cards.png" alt="Four brown impact cards with instrument illustrations: Artist Fees, Free Concerts, Venues and Lecture Demos" loading="lazy" width="2560" height="770">
+            <figcaption>Impact cards: donors wanted proof their money turns into music and community (Insight 2).</figcaption>
+          </figure>
+          <div class="cs-text">
+            <h3 class="cs-h3" id="audit">Audit</h3>
+            <p>Comparing my Figma style guide, this case study, and the live code surfaced 8 inconsistencies. The 3 most interesting:</p>
+            <ul class="cs-list">
+              <li>Sage was in the palette but missing from the code.</li>
+              <li>The footer color and page background differed between Figma and the code.</li>
+              <li>Teal small text on off-white is 4.47:1, just under the WCAG 4.5:1 minimum.</li>
+            </ul>
+            <h3 class="cs-h3">What I'd fix next</h3>
+            <ul class="cs-list">
+              <li>Tokenize spacing on an 8px scale.</li>
+              <li>Merge the two label styles into one.</li>
+              <li>Update the Figma style guide to match the code.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 10 Impact + reflection -->
         <section class="cs-section" id="impact">
           <div class="cs-text">
-            <p class="cs-label">08 Impact + reflection</p>
+            <p class="cs-label">10 Impact + reflection</p>
             <h2 class="cs-h2">From no website to one link the board can send anyone.</h2>
             <div class="cs-stat">
               <p class="cs-stat__big">Launched in 2 days</p>
@@ -485,9 +553,12 @@
             <!-- TODO: add Vercel Analytics visits / sponsor inquiries -->
             <h3 class="cs-h3">Reflection</h3>
             <p><strong>What worked:</strong> Talking to people from each audience before designing kept the site focused. Every page gives one group one clear next step, and scoping tightly is what let us launch in 2 days.</p>
+            <p><strong>What surprised me:</strong> I thought the Laya site was consistent, since I designed every page myself. But when I compared my Figma style guide, my case study, and the live code side by side, I found 8 places where they disagreed, from the footer color to which font my labels used. None of these were visible to visitors, but each one would have confused the next person to edit the site.</p>
             <p><strong>What I'd do differently:</strong> Test before launch. A quick usability test with 3–5 people, one from each audience (find auditions, book a gig, find how to sponsor), plus an accessibility check would have caught issues before sponsors saw the site.</p>
+            <p>My style guide was right at the start, but small decisions I made while prototyping and building, like the footer color and the eyebrow label style, never made it back into Figma. Next time I'd update the style guide whenever I change something during prototyping, so the design file and the live site stay one source of truth.</p>
             <p><strong>What I'd build next:</strong> The features I pushed to later: an events calendar, member login and a newsletter. I'd also move the site to WordPress on OCF so non-designers on the board can edit content directly.</p>
-            <p><strong>What I learned:</strong> Designing for a real club meant designing for the next board too: the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
+            <p><strong>What I learned:</strong> I started with a style guide, colors and fonts, before designing any pages. But a style guide only defines the ingredients; a design system explains how they're used and why. Tying each component to a research insight turned it into something a future board member could actually reason with. That matters for a club whose board changes every year.</p>
+            <p>Designing for a real club meant designing for the next board too: the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
           </div>
         </section>
 
