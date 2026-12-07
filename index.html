@@ -18,10 +18,10 @@
     <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
     <nav aria-label="Main">
       <ul class="nav__links">
-        <li><a href="index.html" aria-current="page">Work</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="index.html" aria-current="page">Work</a></li>
         <li><a href="play.html">Play</a></li>
-        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </nav>
   </header>
@@ -31,7 +31,6 @@
       <div class="container">
         <h1 class="reveal hero__title">I'm Sharini, a product designer who builds for communities.</h1>
         <p class="reveal hero__meta">San Francisco, CA · Data Science and Design @ UC Berkeley</p>
-        <p class="reveal hero__contact">Reach me @ <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
       </div>
     </section>
 
@@ -48,20 +47,20 @@
           <p class="card__desc">Took a campus music club from no website to a live site in 2 days</p>
           <p class="card__tag">Product Design * Contract</p>
         </a>
-        <div class="reveal card card--soon">
-          <div class="card__media"><span class="card__soon">Coming soon</span></div>
+        <div class="reveal card card--soon" id="kash">
+          <div class="card__media"><span class="card__soon">In progress · launching Jan 2027</span></div>
           <h3 class="card__title">KASH Café</h3>
           <p class="card__desc card__desc--wide">Helping a new café's customers find hours, menu, and events at a glance</p>
           <p class="card__tag">Product Design * Internship</p>
         </div>
         <div class="reveal card card--soon">
-          <div class="card__media"><span class="card__soon">Coming soon</span></div>
+          <div class="card__media"><span class="card__soon">In progress · Dec 2026</span></div>
           <h3 class="card__title">My FitnessPal</h3>
           <p class="card__desc">Making food logging fast again for everyday users after MyFitnessPal's 2026 redesign</p>
           <p class="card__tag">Product Design * App Redesign</p>
         </div>
         <div class="reveal card card--soon">
-          <div class="card__media"><span class="card__soon">Coming soon</span></div>
+          <div class="card__media"><span class="card__soon">In progress · Jan 2027</span></div>
           <h3 class="card__title">Skinship</h3>
           <p class="card__desc">Helping people with chronic skin conditions find what worked for people like them</p>
           <p class="card__tag">Product Design * Personal Project</p>
@@ -75,24 +74,27 @@
       <div>
         <img class="footer__logo-img" src="images/logo-footer.webp" alt="Sharini Rao logo" width="101" height="118">
         <p class="footer__thanks">Thanks for visiting!</p>
-        <p class="footer__note">Let's create together · <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <p class="footer__note">Let's create together</p>
         <p class="footer__made">Made with<img src="images/heart.webp" alt="heart" width="15" height="20">by Sharini · © 2026</p>
       </div>
       <div>
         <h2 class="footer__heading">Pages</h2>
         <ul class="footer__list">
-          <li><a href="index.html">Work</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Work</a></li>
           <li><a href="play.html">Play</a></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
-      <div>
+      <div id="contact">
         <h2 class="footer__heading">Contact</h2>
         <ul class="footer__list footer__list--contact">
-          <li><a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn →</a></li>
-          <li><a href="mailto:shr42396@berkeley.edu">Email →</a></li>
+          <li><a class="js-email" href="#contact">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://sharinir.substack.com" target="_blank" rel="noopener">Substack</a></li>
         </ul>
+        <!-- Builds the mailto at runtime so the address isn't plain text in the HTML -->
+        <script>document.querySelectorAll(".js-email").forEach(function (a) { a.href = "mailto:" + ["sharinimrao", "gmail.com"].join("@"); });</script>
       </div>
     </div>
   </footer>
