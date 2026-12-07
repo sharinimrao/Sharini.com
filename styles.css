@@ -214,6 +214,16 @@ a.card:hover .card__media { transform: translateY(-4px); }
 
 /* ===== About: communities collage ===== */
 .communities { padding: 34px 20px 29px; }
+/* About: How I got here */
+.timeline { padding: 34px 20px 8px; }
+.timeline__list { max-width: 640px; margin: 28px auto 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+.timeline__list li { position: relative; padding: 0 0 24px 28px; }
+.timeline__list li::before { content: ""; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.timeline__date { font-family: var(--mono); font-size: 13px; line-height: 16px; text-transform: uppercase; color: var(--muted); }
+.timeline__list p { margin-top: 4px; font-size: 17px; line-height: 26px; }
+/* Play: intro */
+.play-intro__title { margin-top: 32px; font-weight: 500; font-size: 22px; line-height: 30px; }
+.play-intro__text { max-width: 640px; margin-top: 8px; font-size: 17px; line-height: 28px; color: var(--muted); }
 .communities__title {
   text-align: center;
   font-weight: 500;
@@ -299,7 +309,7 @@ a.card:hover .card__media { transform: translateY(-4px); }
   display: grid;
   row-gap: 19px;
 }
-.footer__list--contact { margin-top: 12px; row-gap: 21px; }
+.footer__list--contact { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .footer__list a {
   font-size: 17px;
   line-height: 26px;
@@ -906,14 +916,17 @@ figure { margin: 0; }
 }
 
 /* Before / after */
-.cs-compare__title { font-weight: 500; font-size: 20px; line-height: 28px; margin-bottom: 14px; }
 .cs-compare__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .cs-compare__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cs-pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .cs-tall--fill img { max-width: none; }
 .cs-pages .cs-tall { max-height: none; }
 .cs-pages .cs-tall::after { display: none; }
-.cs-compare .cs-label { margin-bottom: 10px; }
+/* Iterations: zoom each frame to the part that changed (--ar, --pos set inline); the lightbox still opens the full page */
+.cs-crop { max-height: none !important; }
+.cs-crop::after { display: none; }
+.cs-tall.cs-crop img { max-width: none; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; object-position: 50% var(--pos); }
+.cs-compare .cs-label, .cs-pages .cs-label, .cs-phones .cs-label { margin-bottom: 10px; }
 .cs-tall {
   position: relative;
   max-height: 720px;
@@ -990,13 +1003,12 @@ figure { margin: 0; }
   border: 0;
   background: rgba(17, 17, 17, .9);
   display: none;
-  align-items: center;
-  justify-content: center;
+  overflow: auto;
   cursor: zoom-out;
 }
 .cs-lightbox[open] { display: flex; }
 .cs-lightbox::backdrop { background: transparent; }
-.cs-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.cs-lightbox img { flex: none; margin: auto; max-width: none; border-radius: 8px; } /* size set in JS; margin auto centers short images and lets tall ones scroll */
 .cs-lightbox__close {
   position: fixed;
   top: 16px;

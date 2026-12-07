@@ -18,10 +18,10 @@
     <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
     <nav aria-label="Main">
       <ul class="nav__links">
-        <li><a href="index.html">Work</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="index.html">Work</a></li>
         <li><a href="play.html">Play</a></li>
-        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </nav>
   </header>
@@ -33,13 +33,26 @@
         <div class="reveal intro__text">
           <h1 class="intro__title">Designing with curiosity.</h1>
           <div class="intro__bio">
-            <p>Hii, I'm Sharini and I'm a senior at UC Berkeley studying data science and pursuing the Design Innovation certificate. I specialize in product design, data/ML, and strategy. I started out pre-med doing bioengineering and health research, and realized I wanted to innovate in technology, utilize my creativity, and bring systemic change. That background still shapes how I design: I start with how products actually affect people's lives. I love seeing a design through, from the first Figma sketch to a live product. Right now I'm redesigning a Berkeley café's website to increase visibility, boost engagement, and bring more attention to its events.</p>
+            <p>Hii, I'm Sharini and I'm a senior at UC Berkeley studying data science and pursuing the Design Innovation certificate. I specialize in product design, data/ML, and strategy. I started out pre-med doing bioengineering and health research, and realized I wanted to innovate in technology, utilize my creativity, and bring systemic change. That background still shapes how I design: I start with how products actually affect people's lives. I love seeing a design through, from the first Figma sketch to a live product. Right now I'm redesigning the website for <a href="index.html#kash">KASH Café</a>, a Berkeley café, to increase visibility, boost engagement, and bring more attention to its events.</p>
             <p>In my free time you can find me outdoors running, hiking, or playing tennis, testing out new recipes, listening to music, or writing on my <a href="https://substack.com/@sharinir" target="_blank" rel="noopener">Substack</a>.</p>
           </div>
           <p class="intro__status">Currently looking for full-time product design roles starting Summer 2027</p>
-          <a class="button" href="mailto:shr42396@berkeley.edu">Let's Chat!</a>
+          <a class="button" href="#contact">Let's Chat!</a>
         </div>
       </div>
+    </section>
+
+    <!-- TODO: verify every date in this timeline before publishing -->
+    <section class="timeline" aria-labelledby="timeline-title">
+      <h2 class="reveal communities__title" id="timeline-title">How I got here</h2>
+      <ol class="reveal timeline__list">
+        <li><span class="timeline__date">Nov 2026</span><p>Laya website, the club's first site, designed and launched in 2 days</p></li>
+        <li><span class="timeline__date">Fall 2026</span><p>FEED consulting × Lotus Foods; started KASH Café redesign</p></li>
+        <li><span class="timeline__date">Summer 2026</span><p>Software engineering intern at Legali AI; CS 160 Puffin project</p></li>
+        <li><span class="timeline__date">Spring 2026</span><p>Switched to Data Science + Design Innovation</p></li>
+        <li><span class="timeline__date">Summer 2025</span><p>Web design intern at CranioView</p></li>
+        <li><span class="timeline__date">2024</span><p>Content strategist intern at The Electric Outlet</p></li>
+      </ol>
     </section>
 
     <section class="communities">
@@ -60,24 +73,27 @@
       <div>
         <img class="footer__logo-img" src="images/logo-footer.webp" alt="Sharini Rao logo" width="101" height="118">
         <p class="footer__thanks">Thanks for visiting!</p>
-        <p class="footer__note">Let's create together · <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <p class="footer__note">Let's create together</p>
         <p class="footer__made">Made with<img src="images/heart.webp" alt="heart" width="15" height="20">by Sharini · © 2026</p>
       </div>
       <div>
         <h2 class="footer__heading">Pages</h2>
         <ul class="footer__list">
-          <li><a href="index.html">Work</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Work</a></li>
           <li><a href="play.html">Play</a></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
-      <div>
+      <div id="contact">
         <h2 class="footer__heading">Contact</h2>
         <ul class="footer__list footer__list--contact">
-          <li><a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn →</a></li>
-          <li><a href="mailto:shr42396@berkeley.edu">Email →</a></li>
+          <li><a class="js-email" href="#contact">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://sharinir.substack.com" target="_blank" rel="noopener">Substack</a></li>
         </ul>
+        <!-- Builds the mailto at runtime so the address isn't plain text in the HTML -->
+        <script>document.querySelectorAll(".js-email").forEach(function (a) { a.href = "mailto:" + ["sharinimrao", "gmail.com"].join("@"); });</script>
       </div>
     </div>
   </footer>

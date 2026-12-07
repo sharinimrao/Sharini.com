@@ -18,10 +18,10 @@
     <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
     <nav aria-label="Main">
       <ul class="nav__links">
-        <li><a href="index.html">Work</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="index.html">Work</a></li>
         <li><a href="play.html" aria-current="page">Play</a></li>
-        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </nav>
   </header>
@@ -37,6 +37,8 @@
       <div class="container">
         <h1 class="reveal hero__title">Play ⋆˚｡⋆</h1>
         <p class="reveal hero__lede">What I make when I'm not designing.</p>
+        <h2 class="reveal play-intro__title">How play shapes my work</h2>
+        <p class="reveal play-intro__text">My interests, from cooking new recipes and painting to travelling and playing sports, keep me in many different communities. Spending time with people who care about different things helps me empathize with users and question design decisions with real people in mind.</p>
         <div class="reveal filters" role="group" aria-label="Filter sections">
           <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="pill" type="button" data-filter="art" aria-pressed="false">Art</button>
@@ -180,24 +182,27 @@
       <div>
         <img class="footer__logo-img" src="images/logo-footer.webp" alt="Sharini Rao logo" width="101" height="118">
         <p class="footer__thanks">Thanks for visiting!</p>
-        <p class="footer__note">Let's create together · <a href="mailto:shr42396@berkeley.edu">shr42396@berkeley.edu</a></p>
+        <p class="footer__note">Let's create together</p>
         <p class="footer__made">Made with<img src="images/heart.webp" alt="heart" width="15" height="20">by Sharini · © 2026</p>
       </div>
       <div>
         <h2 class="footer__heading">Pages</h2>
         <ul class="footer__list">
-          <li><a href="index.html">Work</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Work</a></li>
           <li><a href="play.html">Play</a></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </div>
-      <div>
+      <div id="contact">
         <h2 class="footer__heading">Contact</h2>
         <ul class="footer__list footer__list--contact">
-          <li><a href="https://linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn →</a></li>
-          <li><a href="mailto:shr42396@berkeley.edu">Email →</a></li>
+          <li><a class="js-email" href="#contact">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://sharinir.substack.com" target="_blank" rel="noopener">Substack</a></li>
         </ul>
+        <!-- Builds the mailto at runtime so the address isn't plain text in the HTML -->
+        <script>document.querySelectorAll(".js-email").forEach(function (a) { a.href = "mailto:" + ["sharinimrao", "gmail.com"].join("@"); });</script>
       </div>
     </div>
   </footer>
