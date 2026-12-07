@@ -217,28 +217,33 @@ a.card:hover .card__media { transform: translateY(-4px); }
 /* About: How I got here */
 .timeline { padding: 34px 20px 8px; }
 /* Horizontal: date above, dot on the line, label below. "Next" is dashed and lighter */
-.timeline__list { max-width: 1000px; margin: 32px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.timeline__list li { position: relative; padding: 0 16px; text-align: center; }
+.timeline__list { max-width: var(--container); margin: 32px auto 0; padding: 0 0 8px; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; } /* scrolls sideways only if the screen is too narrow for all points */
+.timeline__list li { position: relative; padding: 0 12px; text-align: center; }
 .timeline__list li::before { content: ""; position: absolute; top: 29px; left: 0; right: 0; border-top: 1px solid var(--line); }
 .timeline__list li:first-child::before { left: 50%; }
 .timeline__list li:last-child::before { right: 50%; }
 .timeline__list li::after { content: ""; position: absolute; top: 24px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--ink); }
 .timeline__date { display: block; font-family: var(--mono); font-size: 13px; line-height: 16px; text-transform: uppercase; color: var(--muted); }
-.timeline__list p { margin-top: 32px; font-size: 17px; line-height: 26px; }
+.timeline__list p { margin-top: 32px; font-size: 15px; line-height: 22px; }
 .timeline__list a { text-decoration: underline; text-underline-offset: 3px; }
 .timeline__next { color: var(--muted); }
+.timeline__next p { white-space: nowrap; }
 .timeline__next::before { border-top-style: dashed !important; border-top-color: var(--muted) !important; }
 .timeline__next::after { background: var(--bg) !important; border: 1px dashed var(--muted); }
+.timeline__before { color: var(--muted); }
+.timeline__before::before { border-top-color: var(--muted) !important; }
+.timeline__before::after { background: var(--muted) !important; }
 /* Under 700px: vertical, no sideways scrolling */
 @media (max-width: 699px) {
-  .timeline__list { max-width: 480px; grid-template-columns: minmax(0, 1fr); }
+  .timeline__list { max-width: 480px; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .timeline__before::before { border-left-color: var(--muted) !important; }
   .timeline__list li { padding: 0 0 28px 28px; text-align: left; }
   .timeline__list li::before { top: 6px; bottom: 0; left: 5px; right: auto; border-top: 0; border-left: 1px solid var(--line); }
   .timeline__list li:first-child::before { left: 5px; }
   .timeline__list li:last-child::before { display: none; }
   .timeline__list li::after { top: 2px; left: 0; margin-left: 0; }
   .timeline__next::before { border-left-style: dashed; }
-  .timeline__list p { margin-top: 4px; }
+  .timeline__list p { margin-top: 4px; font-size: 17px; line-height: 26px; }
 }
 /* Play: intro */
 .play-intro__title { margin-top: 32px; font-weight: 500; font-size: 22px; line-height: 30px; }
