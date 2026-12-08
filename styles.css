@@ -624,7 +624,6 @@ figure { margin: 0; }
   .hero__contact { --d: 360ms; }
   .projects__grid .card:nth-child(1) { --d: 300ms; }
   .projects__grid .card:nth-child(2) { --d: 480ms; }
-  .projects__grid .card:nth-child(4) { --d: 180ms; }
   .intro__text { --d: 225ms; }
   .collage .c2 { --d: 120ms; }
   .collage .c3 { --d: 240ms; }
