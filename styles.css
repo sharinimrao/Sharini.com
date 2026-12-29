@@ -110,6 +110,7 @@ h1, h2, h3, p { margin: 0; }
   aspect-ratio: 548 / 400;
   border-radius: 16px;
   background: var(--card);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, .45);
   transition: transform .2s ease;
 }
 a.card:hover .card__media { transform: translateY(-4px); }
@@ -148,7 +149,6 @@ a.card:hover .card__media { transform: translateY(-4px); }
 /* Laya card: layered mockup, positions are % of the 548×400 card */
 .card__media--laya {
   background: var(--laya);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, .45);
 }
 .card__media--laya img { position: absolute; }
 .laya-kolam  { left: 5.84%;  top: -10.75%; width: 88.32%; height: 110.75%; opacity: .3; }
