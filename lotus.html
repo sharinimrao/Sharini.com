@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotus Foods — Sharini Rao</title>
+  <meta name="description" content="Case study: an EPR reporting tool that helps a food brand meet Oregon's new packaging law.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="play.html">Play</a></li>
+        <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cs">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <div class="reveal cs-cover cs-cover--lotus">
+          <img class="cs-cover__devices" src="images/lotus/lotus-cover-wide.png" alt="Oregon fee calculation tab of the EPR reporting tool, with mock data" width="2292" height="1120">
+        </div>
+        <p class="reveal card__tag cs-hero__tag">Product Management · Consulting</p>
+        <h1 class="reveal cs-hero__title">Lotus Foods</h1>
+        <p class="reveal cs-hero__lede">An EPR reporting tool that helps a food brand meet Oregon's new packaging law</p>
+        <div class="reveal cs-tldr cs-tldr--solo">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Through FEED, Berkeley's consulting club, our team built a reporting tool for Lotus Foods. I scoped and built the Oregon reporting sheet, and my onboarding structure became the standard for the team's full tool. The client used it with no changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview strip -->
+    <section class="cs-overview" aria-label="Project overview">
+      <div class="container">
+        <dl class="reveal cs-overview__grid">
+          <div>
+            <dt class="cs-label">Role</dt>
+            <dd>Consultant, product and data (FEED)</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Timeline</dt>
+            <dd>Fall 2026</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Tools</dt>
+            <dd>Google Sheets, Google Docs</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Outcome</dt>
+            <dd>MVP the client used with no requested changes</dd>
+          </div>
+        </dl>
+        <dl class="reveal cs-overview__meta">
+          <div>
+            <dt class="cs-label">Team</dt>
+            <dd>FEED consulting team (co-built eco-modulation with Sophia)</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Constraint</dt>
+            <dd>Client data is confidential, so visuals use mock data</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs-layout">
+      <!-- Sticky table of contents (desktop) -->
+      <nav class="cs-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#users">Users</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#decisions">Key decisions</a></li>
+          <li><a href="#client">Client work</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-body">
+
+        <section class="cs-section" id="problem">
+          <div class="cs-text">
+            <p class="cs-label">01 Problem</p>
+            <h2 class="cs-h2">A new law, and no simple way to report.</h2>
+            <p>Oregon now charges companies fees based on their packaging materials, with bonuses and penalties for sustainability. The rules are dense, and Lotus Foods' team aren't regulation experts.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="users">
+          <div class="cs-text">
+            <p class="cs-label">02 Users</p>
+            <h2 class="cs-h2">Busy, not experts, need three answers.</h2>
+            <p>What do I enter? What does this term mean? What do we owe?</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="scope">
+          <div class="cs-text">
+            <p class="cs-label">03 Scope</p>
+            <h2 class="cs-h2">My Oregon sheet: five tabs, in the order a non-expert thinks.</h2>
+            <p>Start here → Data entry → Fee calculation → Eco-modulation → User manual</p>
+          </div>
+          <figure class="cs-wide cs-fig">
+            <img class="cs-zoom cs-bordered" src="images/lotus/lotus-start-tab.png" alt="Instructions tab of the EPR reporting tool: a tab color key, a cell color key and numbered how-to-use steps" loading="lazy" width="1967" height="1260">
+            <figcaption>Start here: a color key, plus a map of the tool (mock data).</figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="decisions">
+          <div class="cs-text">
+            <h2 class="cs-label">04 Key decisions</h2>
+          </div>
+          <div class="cs-wide cs-decisions cs-decisions--2">
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 1</p>
+              <h3 class="cs-decision__title">Definitions before data</h3>
+              <p class="cs-decision__text">Nobody should have to read the regulation to use the tool.</p>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 2</p>
+              <h3 class="cs-decision__title">Color-coded inputs vs. outputs</h3>
+              <p class="cs-decision__text">Users see what to fill in and what to leave alone, so formulas don't break. The color key was my idea.</p>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 3</p>
+              <h3 class="cs-decision__title">One task per tab</h3>
+              <p class="cs-decision__text">A complex calculation becomes a few simple steps.</p>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 4</p>
+              <h3 class="cs-decision__title">Requirements before building</h3>
+              <p class="cs-decision__text">Sophia and I listed every required field first, which kept the eco-modulation tab complete.</p>
+            </article>
+          </div>
+          <div class="cs-wide cs-pair">
+          <figure class="cs-fig">
+            <img class="cs-zoom cs-bordered" src="images/lotus/lotus-fee-tab.png" alt="Oregon tab: a yellow input cell, state rules, green key results and a table of pounds by reporting category" loading="lazy" width="2523" height="1269">
+            <figcaption>Inputs vs. calculated cells (mock data).</figcaption>
+          </figure>
+          <figure class="cs-fig">
+            <img class="cs-zoom cs-bordered" src="images/lotus/lotus-eco-tab.png" alt="Eco-Modulation Inputs tab: a table of Oregon bonus programs, their percentages and requirements" loading="lazy" width="2886" height="1293">
+            <figcaption>Eco-modulation: bonus rules applied to the base fee (mock data).</figcaption>
+          </figure>
+          </div>
+        </section>
+
+        <section class="cs-section" id="client">
+          <div class="cs-text">
+            <p class="cs-label">05 Client work</p>
+            <h2 class="cs-h2">Answering the hard questions.</h2>
+            <p>At our midterm presentation, I fielded client questions on which products could move to monomaterial packaging, how that affects shelf life, and which products to test first.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="impact">
+          <div class="cs-text">
+            <p class="cs-label">06 Impact</p>
+            <h2 class="cs-h2">The client used the tool with no requested changes.</h2>
+            <p>My onboarding structure became the standard for the team's full EPR tool.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="learned">
+          <div class="cs-text">
+            <h2 class="cs-label">07 What I learned</h2>
+            <p><strong>Scope for the user, not the regulation.</strong> The hard part was deciding what a busy team actually needs to see.</p>
+            <p><strong>Ask sharper questions.</strong> Client input came through our leads, so I confirmed requirements before building. Next time I'd talk to the users directly.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="cs-next">
+      <div class="container">
+        <a class="cs-next__link" href="index.html">
+          <span class="cs-next__title">← Back to work</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo-img" src="images/logo-footer.webp" alt="Sharini Rao logo" width="101" height="118">
+        <p class="footer__thanks">Thanks for visiting!</p>
+        <p class="footer__note">Let's create together</p>
+        <p class="footer__made">Made with<img src="images/heart.webp" alt="heart" width="15" height="20">by Sharini · © 2026</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Pages</h2>
+        <ul class="footer__list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Work</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+      <div id="contact">
+        <h2 class="footer__heading">Contact</h2>
+        <ul class="footer__list footer__list--contact">
+          <li><a class="js-email" href="#contact">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://sharinir.substack.com" target="_blank" rel="noopener">Substack</a></li>
+        </ul>
+        <!-- Builds the mailto at runtime so the address isn't plain text in the HTML -->
+        <script>document.querySelectorAll(".js-email").forEach(function (a) { a.href = "mailto:" + ["sharinimrao", "gmail.com"].join("@"); });</script>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      // Fade-up on scroll
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); }
+      else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      // Table of contents: highlight the section in view
+      var links = {};
+      document.querySelectorAll(".cs-toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+      var sections = document.querySelectorAll(".cs-section");
+      function update() {
+        var current = sections[0].id;
+        var line = window.innerHeight * 0.3;
+        sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
+        Object.keys(links).forEach(function (id) {
+          if (id === current) links[id].setAttribute("aria-current", "true");
+          else links[id].removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+
+      // Click to enlarge
+      // Built here, not in the HTML, so the close "×" never shows up as stray page text
+      var box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.setAttribute("aria-label", "Enlarged image");
+      box.innerHTML = '<button class="cs-lightbox__close" type="button" aria-label="Close">×</button><img src="" alt="">';
+      document.body.appendChild(box);
+      var big = box.querySelector("img");
+      document.querySelectorAll(".cs-zoom").forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "Enlarge: " + img.alt);
+        function open() {
+          big.style.width = big.style.height = "";
+          big.onload = size;
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          box.showModal();
+          if (big.complete) size();
+        }
+        img.addEventListener("click", open);
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+      // Fill most of the screen: fit 95vw x 90vh, but tall full-page shots go wide and scroll
+      function size() {
+        var w = big.naturalWidth, h = big.naturalHeight;
+        if (!w) return;
+        var vw = window.innerWidth * 0.95, vh = window.innerHeight * 0.9;
+        var s = h / w > 1.6 ? Math.min(vw, 1200) / w : Math.min(vw / w, vh / h);
+        s = Math.min(s, 2);
+        big.style.width = Math.round(w * s) + "px";
+        big.style.height = Math.round(h * s) + "px";
+        box.scrollTop = 0;
+      }
+      window.addEventListener("resize", function () { if (box.open) size(); });
+      box.addEventListener("click", function () { box.close(); });
+      box.querySelector(".cs-lightbox__close").addEventListener("click", function () { box.close(); });
+    })();
+  </script>
+</body>
+</html>
