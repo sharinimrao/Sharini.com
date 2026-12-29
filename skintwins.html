@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skin Twins — Sharini Rao</title>
+  <meta name="description" content="Case study: Skin Twins, a community app that helps people with chronic skin conditions find what worked for people with skin like theirs.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="play.html">Play</a></li>
+        <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cs">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <div class="reveal cs-cover cs-cover--skintwins">
+          <img src="images/skintwins/feed-twins.webp" alt="Skin Twins feed showing posts from people with similar skin" width="393" height="892">
+          <img src="images/skintwins/search.webp" alt="Situation search with an AI summary for post-swim dryness" width="393" height="928">
+          <img src="images/skintwins/profile.webp" alt="Profile with an AI pattern summary and a flare calendar" width="393" height="1261">
+        </div>
+        <p class="reveal card__tag cs-hero__tag">Product Design * Personal Project</p>
+        <h1 class="reveal cs-hero__title">Skin Twins</h1>
+        <p class="reveal cs-hero__lede">A community app for people with chronic skin conditions like eczema and psoriasis, to find what actually worked for people with skin like theirs.</p>
+        <div class="reveal cs-tldr">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Skin Twins helps people with chronic skin conditions find what worked for people with skin like theirs, spot patterns in their own flares, and feel less alone, while complementing their dermatologist instead of replacing them. I took it from research to a clickable hi-fi prototype on my own, starting from my own experience with atopic dermatitis.</p>
+          <img class="cs-tldr__img cs-bordered" src="images/skintwins/feed-twins.webp" alt="Skin Twins feed, Skin Twins view" width="393" height="892">
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview strip -->
+    <section class="cs-overview" aria-label="Project overview">
+      <div class="container">
+        <dl class="reveal cs-overview__grid">
+          <div>
+            <dt class="cs-label">Role</dt>
+            <dd>Solo product designer: research, synthesis, UX, UI, prototyping</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Timeline</dt>
+            <dd>November – December 2026</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Tools</dt>
+            <dd>Figma, FigJam, Google Forms, Notion, Claude</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Outcome</dt>
+            <dd>A clickable hi-fi prototype with 21 screens and a design system</dd>
+          </div>
+        </dl>
+        <dl class="reveal cs-overview__meta">
+          <div>
+            <dt class="cs-label">Stakeholders</dt>
+            <dd>People with chronic skin conditions, and the dermatologists they already see</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Success metrics</dt>
+            <dd>
+              <ul class="cs-metrics">
+                <li>Time to find a product for a specific situation</li>
+                <li>Weekly journal logs</li>
+                <li>Share of "Helped" ratings on recommended products</li>
+                <li>Return visits</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="cs-overview__full">
+            <dt class="cs-label">Constraint</dt>
+            <dd>A health-adjacent product: community advice can't replace medical advice, and people need to share without feeling exposed.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs-layout">
+      <!-- Sticky table of contents (desktop) -->
+      <nav class="cs-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#final">Final design</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#define">Define</a></li>
+          <li><a href="#ideation">Ideation</a></li>
+          <li><a href="#visual">Visual direction</a></li>
+          <li><a href="#iterations">Iterations</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-body">
+
+        <!-- 01 Final design -->
+        <section class="cs-section" id="final">
+          <div class="cs-text">
+            <p class="cs-label">01 Final design</p>
+            <h2 class="cs-h2">Four tabs, one goal: find what works for skin like yours.</h2>
+            <ul class="cs-list">
+              <li><strong>Feed:</strong> posts from your Skin Twins (people with your condition and triggers) or from everyone, with a toggle between the two.</li>
+              <li><strong>Reviews:</strong> products rated by people like you, with a match score and a Helped / No change / Worse breakdown.</li>
+              <li><strong>Situation search (AI):</strong> search the way people actually describe their skin, like "itchy after swimming," and get products people recommended for that situation, with the posts behind them.</li>
+              <li><strong>Journal:</strong> log how your skin feels, what changed, and whether you flared, in under a minute.</li>
+              <li><strong>Profile (AI):</strong> a flare calendar synced from the journal, plus a pattern summary like "Your flares tend to follow hot, sweaty days."</li>
+            </ul>
+          </div>
+          <div class="cs-text"><h3 class="cs-h3">Feed</h3></div>
+          <div class="cs-wide cs-phones cs-phones--2">
+            <figure class="cs-fig"><p class="cs-label">Skin Twins</p><img class="cs-zoom" src="images/skintwins/feed-twins.webp" alt="Feed, Skin Twins view: posts from people with the same condition and triggers" loading="lazy" width="393" height="892"></figure>
+            <figure class="cs-fig"><p class="cs-label">Everyone</p><img class="cs-zoom" src="images/skintwins/feed-everyone.webp" alt="Feed, Everyone view: posts from the whole community" loading="lazy" width="393" height="892"></figure>
+          </div>
+          <div class="cs-text"><h3 class="cs-h3">Reviews + situation search</h3></div>
+          <div class="cs-wide cs-phones cs-phones--3">
+            <figure class="cs-fig"><p class="cs-label">Reviews</p><img class="cs-zoom" src="images/skintwins/reviews.webp" alt="Reviews tab: top pick from your Skin Twins with a 92% match and a Helped 78%, No change 15%, Worse 7% breakdown" loading="lazy" width="393" height="892"></figure>
+            <figure class="cs-fig"><p class="cs-label">Top picks</p><img class="cs-zoom" src="images/skintwins/top-picks.webp" alt="Top picks from your Skin Twins: product cards with match scores and quotes from people like you" loading="lazy" width="393" height="763"></figure>
+            <figure class="cs-fig"><p class="cs-label">Situation search</p><img class="cs-zoom" src="images/skintwins/search.webp" alt="Situation search: an AI summary for post-swim dryness, based on 38 posts mentioning pools, chlorine or the beach" loading="lazy" width="393" height="928"></figure>
+          </div>
+          <div class="cs-text"><h3 class="cs-h3">Journal + profile</h3></div>
+          <div class="cs-wide cs-phones cs-phones--3">
+            <figure class="cs-fig"><p class="cs-label">Journal</p><div class="cs-tall"><img class="cs-zoom" src="images/skintwins/journal.webp" alt="Journal: rate how your skin feels, itch level, whether you flared, what changed, a photo and notes" loading="lazy" width="393" height="1274"></div></figure>
+            <figure class="cs-fig"><p class="cs-label">Saved entry</p><div class="cs-tall"><img class="cs-zoom" src="images/skintwins/journal-saved.webp" alt="Journal after saving an entry, with past entries listed below" loading="lazy" width="393" height="1274"></div></figure>
+            <figure class="cs-fig"><p class="cs-label">Profile</p><div class="cs-tall"><img class="cs-zoom" src="images/skintwins/profile.webp" alt="Profile: skin tags, an AI pattern summary that flares follow hot, sweaty days, a flare calendar and the routine" loading="lazy" width="393" height="1261"></div></figure>
+          </div>
+          <div class="cs-text"><h3 class="cs-h3">Onboarding</h3></div>
+          <div class="cs-wide cs-phones cs-phones--2">
+            <figure class="cs-fig"><p class="cs-label">Welcome</p><img class="cs-zoom" src="images/skintwins/onboarding-1.webp" alt="Onboarding welcome screen: Skin Twins, find what works for skin like yours" loading="lazy" width="393" height="642"></figure>
+            <figure class="cs-fig"><p class="cs-label">Sign up</p><img class="cs-zoom" src="images/skintwins/onboarding-2.webp" alt="Onboarding sign-up screen" loading="lazy" width="393" height="642"></figure>
+          </div>
+        </section>
+
+        <!-- 02 Problem -->
+        <section class="cs-section" id="problem">
+          <div class="cs-text">
+            <p class="cs-label">02 Problem</p>
+            <h2 class="cs-h2">Doctors give everyone the same answer, and the internet gives everyone a different one.</h2>
+            <p>People with chronic skin conditions usually get the same prescription: a steroid ointment. It helps for a day or two, then the skin flares again. So they go looking elsewhere, on TikTok, Reddit, and from family remedies, and end up sorting through advice from people whose skin is nothing like theirs.</p>
+            <p>I know this firsthand. I've had atopic dermatitis my whole life. Steroid creams only ever helped for a day. Aveeno, a brand known for soothing irritated skin, made mine worse, probably because of the oatmeal in it. I wore pants to hide my legs and stopped exercising as much as I wanted to. And I didn't know anyone else with the same condition to talk to.</p>
+            <p class="cs-callout"><span class="cs-label">Problem statement</span>People with chronic skin conditions don't have a trusted way to learn what worked for people like them, so they're stuck reacting to flares alone instead of preventing them.</p>
+          </div>
+        </section>
+
+        <!-- 03 Research -->
+        <section class="cs-section" id="research">
+          <div class="cs-text">
+            <p class="cs-label">03 Research</p>
+            <h2 class="cs-h2">People trust advice from someone with their exact skin, not just a dermatologist-approved label.</h2>
+            <h3 class="cs-h3">Research goals</h3>
+            <ol class="cs-hmw">
+              <li>How do people with chronic skin conditions find products and treatments today?</li>
+              <li>Who and what do they trust for advice, and why?</li>
+              <li>What's most frustrating about managing their skin?</li>
+              <li>Do they want to connect with others who have the same condition, and how?</li>
+            </ol>
+            <h3 class="cs-h3">Methods</h3>
+            <ul class="cs-list">
+              <li><strong>Anonymous survey</strong> (Google Forms): 20 responses</li>
+              <li><strong>Reddit observation:</strong> posts in skin condition communities</li>
+              <li><strong>Interviews:</strong> 2 in-depth interviews using 13 questions about flares, trust, and daily life</li>
+              <li><strong>My own experience:</strong> I answered my own interview questions as a participant</li>
+            </ul>
+            <h3 class="cs-h3">What the survey showed</h3>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Theme</th><th>What people said</th></tr></thead>
+              <tbody>
+                <tr><td>The hardest part</td><td>Insecurity about appearance, scarring, and dark spots · a condition that feels incurable · scratching so hard there's blood on the sheets · flares triggered by weather and allergy season</td></tr>
+                <tr><td>Product frustration</td><td>Can't find products that don't irritate · unsure what's safe · unsure how to layer products or whether they'll interact badly</td></tr>
+                <tr><td>Who they trust</td><td>Dermatologists for expertise, but they're not always available · social media to find people with their <em>exact</em> symptoms · Google for quick answers, PubMed for trusted research</td></tr>
+                <tr><td>What they wished existed</td><td>Tools that recommend routines and track progress · a guide to which treatments combine safely · products for flares during exercise · a community to swap experiences and recommendations</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cs-text">
+            <h3 class="cs-h3">Key insights</h3>
+          </div>
+          <ol class="cs-wide cs-insights">
+            <li class="cs-insight">
+              <span class="cs-insight__num">01</span>
+              <p class="cs-insight__text">People feel alone, and it shows up in confidence.</p>
+              <p class="cs-insight__note">Respondents described insecurity about how their skin looks, and asked for a community to connect with others. In my interviews, people said it's not something anyone talks about.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">02</span>
+              <p class="cs-insight__text">The condition feels incurable.</p>
+              <p class="cs-insight__note">Treatments calm a flare temporarily, then it comes back. Respondents described ongoing symptoms that never fully go away.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">03</span>
+              <p class="cs-insight__text">People react to flares instead of preventing them.</p>
+              <p class="cs-insight__note">Triggers like weather changes, allergy season, sweat, and heat show up again and again, but people don't have a way to connect them to their flares.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">04</span>
+              <p class="cs-insight__text">Trust comes from similarity.</p>
+              <p class="cs-insight__note">People go to social media specifically to find someone with their exact symptoms. Generic advice isn't enough: even a "soothing," dermatologist-approved product can make some people worse.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">05</span>
+              <p class="cs-insight__text">Doctors are trusted but hard to reach.</p>
+              <p class="cs-insight__note">Respondents trust dermatologists most, but fall back on their own experience when a doctor isn't available. Skin Twins should complement their doctor, not replace them.</p>
+            </li>
+          </ol>
+          <div class="cs-text">
+            <p>When I asked, "If you could ask 100 people with your exact skin one question, what would it be?", the answer was: <em>which products actually made a difference?</em> That became the core of the app.</p>
+          </div>
+        </section>
+
+        <!-- 04 Define -->
+        <section class="cs-section" id="define">
+          <div class="cs-text">
+            <p class="cs-label">04 Define</p>
+            <h2 class="cs-h2">Five needs, one main question.</h2>
+            <h3 class="cs-h3">Point of view statements</h3>
+            <ol class="cs-hmw">
+              <li>A person with a chronic skin condition needs to <strong>feel less alone</strong> managing flare-ups, because the people around them don't understand how much it affects daily life.</li>
+              <li>Someone whose prescribed treatment isn't working needs to <strong>find alternatives that worked for people like them</strong>, because their doctor's options feel one-size-fits-all.</li>
+              <li>Someone with recurring flare-ups needs to <strong>understand their triggers</strong>, because they're stuck reacting to flares instead of preventing them.</li>
+              <li>A person who has tried many treatments needs to <strong>learn from others with the same skin and triggers</strong>, because advice only feels trustworthy from someone in their situation.</li>
+              <li>A patient needs to <strong>clearly show their doctor how their skin affects their life</strong>, because short appointments leave them feeling unheard.</li>
+            </ol>
+            <h3 class="cs-h3">How might we</h3>
+            <ul class="cs-list">
+              <li>HMW help people feel understood by others who've been through the same thing, without feeling exposed?</li>
+              <li>HMW help people discover alternatives that worked for someone with a similar condition, as a complement to their doctor?</li>
+              <li>HMW help people connect daily patterns (food, stress, weather, products) to their flare-ups?</li>
+              <li>HMW show <em>why</em> a recommendation is relevant to someone, so it feels trustworthy?</li>
+            </ul>
+            <p class="cs-callout"><span class="cs-label">Main HMW</span>How might we help people with chronic skin conditions find what works for them, using trusted experiences from people like them, while complementing their dermatologist?</p>
+          </div>
+        </section>
+
+        <!-- 05 Ideation -->
+        <section class="cs-section" id="ideation">
+          <div class="cs-text">
+            <p class="cs-label">05 Ideation</p>
+            <h2 class="cs-h2">Twelve ideas, narrowed to the ones that answer "what worked for people like me?"</h2>
+            <p>I brainstormed 12 ideas, then dot-voted on which best answered the main HMW.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Idea</th><th>HMW it answers</th><th>Kept?</th></tr></thead>
+              <tbody>
+                <tr><td>Skin Twin groups by condition, skin type, and triggers</td><td>Trust</td><td>Yes, as groups, not 1:1 matching</td></tr>
+                <tr><td>"What worked for people like you" ratings</td><td>Trust, treatment</td><td>Yes</td></tr>
+                <tr><td>Situation search ("itchy after swimming")</td><td>Treatment</td><td>Yes, AI feature</td></tr>
+                <tr><td>Flare journal with pattern detection</td><td>Triggers</td><td>Yes, AI feature</td></tr>
+                <tr><td>Ingredient scanner</td><td>Trust</td><td>Yes, as a camera shortcut in search</td></tr>
+                <tr><td>Anonymous posting</td><td>Feeling alone</td><td>Yes</td></tr>
+                <tr><td>Doctor visit summary</td><td>Feeling unheard</td><td>Later</td></tr>
+                <tr><td>Treatment timeline, flare-risk nudges, routine builder, product comparison, Q&amp;A routing</td><td>Various</td><td>Later or merged</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cs-text">
+            <p><strong>Information architecture.</strong> Feed · Reviews · Journal · Profile, with onboarding up front that builds a skin profile to find each person's Skin Twins.</p>
+          </div>
+        </section>
+
+        <!-- 06 Visual direction -->
+        <section class="cs-section" id="visual">
+          <div class="cs-text">
+            <p class="cs-label">06 Visual direction</p>
+            <h2 class="cs-h2">Soft enough to feel safe, strong enough to feel trustworthy.</h2>
+            <p>My first palette, a muted slate and lavender with a serif plus sans pairing, felt generic, like something AI would generate. I pushed through several rounds until it felt like mine.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table cs-table--colors">
+              <thead><tr><th>Color</th><th>Hex</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td><span class="cs-swatch" style="background:#1F3A5F"></span>Navy</td><td class="mono">#1F3A5F</td><td>Buttons, selected toggle, onboarding</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#D5756D"></span>Rose</td><td class="mono">#D5756D</td><td>Top bar, brand moments</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#3E7EAC"></span>Summer sky</td><td class="mono">#3E7EAC</td><td>Links, small icons</td></tr>
+                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#E3EDF5"></span>Sky tint</td><td class="mono">#E3EDF5</td><td>AI cards, toggle track</td></tr>
+                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#FFDCD4"></span>Pink clouds</td><td class="mono">#FFDCD4</td><td>Skin Twins chips</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#FBACA4"></span>Bubblegum</td><td class="mono">#FBACA4</td><td>Match %</td></tr>
+                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#F2F3F5"></span>Dawn mist</td><td class="mono">#F2F3F5</td><td>Background</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#1C2B3A"></span>Ink</td><td class="mono">#1C2B3A</td><td>Text</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Type.</strong> Bricolage Grotesque for everything. One font with personality, with hierarchy from size and weight (Display 32, H1 24, H2 20, Title 17, Body 16, Small 14, Label 13, Caption 12).</p>
+            <p><strong>Logo.</strong> I drew two hands making a pinky promise, a small promise between people who get it.</p>
+          </div>
+        </section>
+
+        <!-- 07 Iterations + key decisions -->
+        <section class="cs-section" id="iterations">
+          <div class="cs-text">
+            <p class="cs-label">07 Iterations + key decisions</p>
+            <h2 class="cs-h2">The biggest changes came from asking what would make people feel safe sharing.</h2>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Version</th><th>What changed</th></tr></thead>
+              <tbody>
+                <tr><td>Lo-fi sketches</td><td>Four core screens and the main flows</td></tr>
+                <tr><td>Mid-fi</td><td>Real content, the Skin Twins / Everyone toggle, and the AI moments</td></tr>
+                <tr><td>Hi-fi v1</td><td>Muted palette and serif type, which felt generic</td></tr>
+                <tr><td>Hi-fi final</td><td>Bricolage Grotesque, pink and navy, real product photos, Like / Reply / Report / Share actions, a floating tab bar</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cs-text">
+            <h3 class="cs-h3">Key decisions</h3>
+          </div>
+          <div class="cs-wide cs-decisions cs-decisions--2">
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 1</p>
+              <h4 class="cs-decision__title">Groups, not one-on-one matching</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>My first idea paired each person with one "Skin Twin." I switched to groups, so people get the benefit of similarity without the pressure of a private connection.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>It felt invasive to be matched with a single stranger. That's also why I renamed the app from Skinship to Skin Twins.</dd>
+              </dl>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 2</p>
+              <h4 class="cs-decision__title">Search instead of filter chips</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>I removed the filter chips and made one search bar that understands situations, with suggested searches based on each person's skin profile.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>Skin needs are too specific for preset categories like "Moisturizers." People describe their skin by what happened, like "dry and itchy after the pool."</dd>
+              </dl>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 3</p>
+              <h4 class="cs-decision__title">AI only where it solves a real problem</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>I first had AI summaries all over the app. I cut it down to two places: situation search and journal patterns. The feed stays human-first.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>Keyword search misses how people describe their skin, and people can't easily spot their own triggers. Everywhere else, AI got in the way of hearing from real people.</dd>
+              </dl>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 4</p>
+              <h4 class="cs-decision__title">Anonymous by default</h4>
+              <dl>
+                <dt class="cs-label">Decision</dt>
+                <dd>Everyone has an anonymous name and an illustrated avatar. Blurring photos is an option people can choose, instead of being forced on everyone.</dd>
+                <dt class="cs-label">Why</dt>
+                <dd>People hide their skin, so they need to share without feeling exposed.</dd>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <!-- 08 Impact + reflection -->
+        <section class="cs-section" id="impact">
+          <div class="cs-text">
+            <p class="cs-label">08 Impact + reflection</p>
+            <h2 class="cs-h2">From my own frustration to a prototype I'd actually want to use.</h2>
+            <h3 class="cs-h3">Outcome</h3>
+            <ul class="cs-list">
+              <li>A clickable hi-fi prototype covering onboarding, feed, reviews, situation search, journal, and profile</li>
+              <li>A design system with color and text styles and reusable components</li>
+            </ul>
+            <!-- TODO: add usability test results once testing is done -->
+            <h3 class="cs-h3">Reflection</h3>
+            <p><strong>What worked:</strong> Starting from my own experience kept every decision grounded. When something felt off, I knew because I'd been the user.</p>
+            <p><strong>What I'd do differently:</strong> Talk to more people earlier, and test the mid-fi screens with real users before moving to hi-fi.</p>
+            <p><strong>What I'd build next:</strong></p>
+            <ul class="cs-list">
+              <li>A working version of situation search on real community posts</li>
+              <li>A doctor visit summary that turns journal entries into a one-page report for appointments</li>
+              <li>Usability testing with 3–5 people who have chronic skin conditions</li>
+            </ul>
+            <p><strong>What I learned:</strong> Trust my eye. The design only came together when I stopped following generic advice and kept iterating until it felt like mine. I also learned that using AI well means knowing where <em>not</em> to use it.</p>
+            <p class="cs-callout">Skin Twins complements your dermatologist. It helps you track what you've tried, learn from people like you, and bring better information to your appointments.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="cs-next">
+      <div class="container">
+        <a class="cs-next__link" href="index.html">
+          <span class="cs-next__title">← Back to work</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo-img" src="images/logo-footer.webp" alt="Sharini Rao logo" width="101" height="118">
+        <p class="footer__thanks">Thanks for visiting!</p>
+        <p class="footer__note">Let's create together</p>
+        <p class="footer__made">Made with<img src="images/heart.webp" alt="heart" width="15" height="20">by Sharini · © 2026</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Pages</h2>
+        <ul class="footer__list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Work</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="Sharini_Rao_Product_Design_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+      <div id="contact">
+        <h2 class="footer__heading">Contact</h2>
+        <ul class="footer__list footer__list--contact">
+          <li><a class="js-email" href="#contact">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://sharinir.substack.com" target="_blank" rel="noopener">Substack</a></li>
+        </ul>
+        <!-- Builds the mailto at runtime so the address isn't plain text in the HTML -->
+        <script>document.querySelectorAll(".js-email").forEach(function (a) { a.href = "mailto:" + ["sharinimrao", "gmail.com"].join("@"); });</script>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      // Fade-up on scroll
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); }
+      else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      // Table of contents: highlight the section in view
+      var links = {};
+      document.querySelectorAll(".cs-toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+      var sections = document.querySelectorAll(".cs-section");
+      function update() {
+        var current = sections[0].id;
+        var line = window.innerHeight * 0.3;
+        sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
+        Object.keys(links).forEach(function (id) {
+          if (id === current) links[id].setAttribute("aria-current", "true");
+          else links[id].removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+
+      // Click to enlarge
+      // Built here, not in the HTML, so the close "×" never shows up as stray page text
+      var box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.setAttribute("aria-label", "Enlarged image");
+      box.innerHTML = '<button class="cs-lightbox__close" type="button" aria-label="Close">×</button><img src="" alt="">';
+      document.body.appendChild(box);
+      var big = box.querySelector("img");
+      document.querySelectorAll(".cs-zoom").forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "Enlarge: " + img.alt);
+        function open() {
+          big.style.width = big.style.height = "";
+          big.onload = size;
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          box.showModal();
+          if (big.complete) size();
+        }
+        img.addEventListener("click", open);
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+      // Fill most of the screen: fit 95vw x 90vh, but tall full-page shots go wide and scroll
+      function size() {
+        var w = big.naturalWidth, h = big.naturalHeight;
+        if (!w) return;
+        var vw = window.innerWidth * 0.95, vh = window.innerHeight * 0.9;
+        var s = h / w > 1.6 ? Math.min(vw, 1200) / w : Math.min(vw / w, vh / h);
+        s = Math.min(s, 2);
+        big.style.width = Math.round(w * s) + "px";
+        big.style.height = Math.round(h * s) + "px";
+        box.scrollTop = 0;
+      }
+      window.addEventListener("resize", function () { if (box.open) size(); });
+      box.addEventListener("click", function () { box.close(); });
+      box.querySelector(".cs-lightbox__close").addEventListener("click", function () { box.close(); });
+    })();
+  </script>
+</body>
+</html>

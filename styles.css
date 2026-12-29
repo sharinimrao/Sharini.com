@@ -1088,3 +1088,50 @@ figure { margin: 0; }
   .cs-next__title { font-size: 32px; line-height: 40px; }
   .cs-lightbox { padding: 56px 12px 12px; }
 }
+
+/* ===== Skin Twins ===== */
+.cs-cover--skintwins {
+  background: #D5756D;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4%;
+  padding-top: 6%;
+}
+.cs-cover--skintwins img {
+  width: 22%;
+  aspect-ratio: 393 / 852;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(28, 43, 58, .25);
+}
+.cs-cover--skintwins img:nth-child(2) { margin-top: 4%; }
+.cs-phones--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+.cs-phones--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 840px; }
+.cs-phones .cs-tall img { border: 0; }
+.cs-decisions--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card__media--skintwins {
+  background: #D5756D;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5%;
+  padding-top: 8%;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, .45);
+}
+.card__media--skintwins img {
+  width: 26%;
+  aspect-ratio: 393 / 852;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+}
+.card__media--skintwins img:nth-child(2) { margin-top: 6%; }
+@media (max-width: 1100px) {
+  .cs-decisions--2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .cs-phones--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
