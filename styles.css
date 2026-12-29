@@ -150,7 +150,8 @@ a.card:hover .card__media { transform: translateY(-4px); }
 .card__media--laya {
   background: var(--laya);
 }
-.card__media--laya img { position: absolute; }
+.card__media--laya img, .card__media--laya video { position: absolute; }
+.card__media--laya video { object-fit: cover; }
 .laya-kolam  { left: 5.84%;  top: -10.75%; width: 88.32%; height: 110.75%; opacity: .3; }
 .laya-phone  { left: 4.38%;  top: 23.25%;  width: 29.93%; height: 76.75%; }
 .laya-site   { left: 43.80%; top: 8%;      width: 56.20%; height: 54.75%; }

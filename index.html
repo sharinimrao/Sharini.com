@@ -61,7 +61,7 @@
           <div class="card__media card__media--laya">
             <img class="laya-kolam" src="images/laya-kolam.webp" alt="" loading="lazy">
             <img class="laya-phone" src="images/laya-phone.webp" alt="Laya at UC Berkeley site on a phone" loading="lazy">
-            <img class="laya-site" src="images/laya-site.webp" alt="Laya at UC Berkeley homepage on a laptop" loading="lazy">
+            <video class="laya-site js-tour" src="images/laya-tour.mp4" poster="images/laya-tour-poster.webp" width="924" height="656" muted loop playsinline preload="none" aria-label="Clicking through the Laya at UC Berkeley site on a laptop: Home, About, Collaborate and Support"></video>
             <img class="laya-laptop" src="images/laya-laptop.webp" alt="" loading="lazy">
           </div>
           <h3 class="card__title">Laya at Berkeley</h3>
@@ -141,6 +141,17 @@
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       els.forEach(function (el) { io.observe(el); });
+    })();
+
+    // Laya card: play the site tour only while it's on screen; people who prefer reduced motion keep the still
+    (function () {
+      var v = document.querySelector(".js-tour");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      v.muted = true;
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+        else v.pause();
+      }, { threshold: 0.25 }).observe(v);
     })();
   </script>
 </body>
