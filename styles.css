@@ -1092,7 +1092,7 @@ figure { margin: 0; }
 
 /* ===== Skin Twins ===== */
 .cs-cover--skintwins {
-  background: #1F3A5F;
+  background: #3B5F8C;
   box-shadow: none;
   display: flex;
   justify-content: center;
@@ -1150,7 +1150,7 @@ figure { margin: 0; }
 .cs-phones .cs-tall img { border: 0; }
 .cs-decisions--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card__media--skintwins {
-  background: #1F3A5F;
+  background: #3B5F8C;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -1181,22 +1181,6 @@ figure { margin: 0; }
   .projects__other { margin-top: 48px; }
 }
 
-/* Skin Twins card + cover: pinky-promise hands enlarged behind the three phones */
-.card__media--skintwins .st-phone,
-.cs-cover--skintwins .st-phone { transform: none; }
-.card__media--skintwins .st-phone:nth-of-type(2),
-.cs-cover--skintwins .st-phone:nth-of-type(2) { transform: translateY(-5%); }
-.card__media--skintwins .st-phone { height: 70%; }
-.card__media--skintwins { gap: 9%; }
-.st-mark { position: absolute; left: 50%; top: 50%; width: 98%; max-width: none; height: auto; transform: translate(-50%, -50%); opacity: .6; }
-.cs-cover--skintwins { gap: 9%; }
-.cs-cover--skintwins .st-phone { height: 78%; }
-.cs-cover--skintwins .st-mark { top: 58%; width: 88%; }
-@media (max-width: 760px) {
-  .cs-cover--skintwins .st-phone { height: 68%; }
-  .cs-cover--skintwins .st-mark { top: 50%; width: 98%; }
-}
-
 /* Work hero: words drop in one by one on page load */
 .drop { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1215,3 +1199,8 @@ figure { margin: 0; }
 @media (max-width: 760px) {
   .hero__role { margin-top: 8px; font-size: 26px; line-height: 34px; }
 }
+
+/* KASH Café card: bone logo on Kash Green */
+.card__media--kash { flex-direction: column; gap: 7%; background: #71775c; }
+.card__media--kash .kash-logo { width: auto; height: 52%; }
+.card__media--kash .card__soon { color: #fff; }
