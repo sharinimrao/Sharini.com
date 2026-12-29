@@ -1169,7 +1169,7 @@ figure { margin: 0; }
 
 /* ===== Lotus Foods ===== */
 .projects__other { margin-top: 71px; }
-.projects__other .cs-label { margin: 0 0 24px; font-weight: 400; }
+.projects__other .cs-h2 { margin: 0 0 24px !important; }
 .card__media--lotus { overflow: hidden; }
 .card__media--lotus img { width: 100%; height: 100%; object-fit: cover; }
 .cs-cover--lotus { box-shadow: none; }
@@ -1180,17 +1180,18 @@ figure { margin: 0; }
   .projects__other { margin-top: 48px; }
 }
 
-/* Skin Twins card + cover: middle phone up front, side phones half off the bottom, logo stacked above the left one */
-.card__media--skintwins .st-phone:not(:nth-of-type(2)),
-.cs-cover--skintwins .st-phone:not(:nth-of-type(2)) { align-self: flex-end; transform: translateY(50%); }
+/* Skin Twins card + cover: pinky-promise hands enlarged behind the three phones */
+.card__media--skintwins .st-phone,
+.cs-cover--skintwins .st-phone { transform: none; }
 .card__media--skintwins .st-phone:nth-of-type(2),
-.cs-cover--skintwins .st-phone:nth-of-type(2) { transform: none; }
-.st-mark { position: absolute; left: 17.5%; width: 27%; height: auto; transform: translate(-50%, -50%); }
-.st-mark--hands { top: 25%; }
-.st-mark--word { top: 46%; }
-.cs-cover--skintwins .st-mark { left: 25.5%; width: 23%; }
-.cs-cover--skintwins .st-mark--word { top: 49%; }
+.cs-cover--skintwins .st-phone:nth-of-type(2) { transform: translateY(-5%); }
+.card__media--skintwins .st-phone { height: 70%; }
+.card__media--skintwins { gap: 9%; }
+.st-mark { position: absolute; left: 50%; top: 50%; width: 98%; max-width: none; height: auto; transform: translate(-50%, -50%); opacity: .6; }
+.cs-cover--skintwins { gap: 9%; }
+.cs-cover--skintwins .st-phone { height: 78%; }
+.cs-cover--skintwins .st-mark { top: 58%; width: 88%; }
 @media (max-width: 760px) {
-  .cs-cover--skintwins .st-mark { left: 18.8%; width: 26%; }
-  .cs-cover--skintwins .st-mark--word { top: 46%; }
+  .cs-cover--skintwins .st-phone { height: 68%; }
+  .cs-cover--skintwins .st-mark { top: 50%; width: 98%; }
 }
