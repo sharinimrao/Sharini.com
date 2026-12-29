@@ -1207,3 +1207,11 @@ figure { margin: 0; }
   from { opacity: 0; transform: translateY(-48px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Work hero: name large, role line smaller underneath */
+.hero__name, .hero__role { display: block; }
+.hero__role { margin-top: 12px; max-width: 820px; font-size: 34px; line-height: 44px; }
+.hero__title--drop ~ .hero__meta { margin-top: 20px; }
+@media (max-width: 760px) {
+  .hero__role { margin-top: 8px; font-size: 26px; line-height: 34px; }
+}
