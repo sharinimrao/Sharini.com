@@ -29,7 +29,28 @@
   <main>
     <section class="hero">
       <div class="container">
-        <h1 class="reveal hero__title">I'm Sharini, a data-driven, community-focused product designer building AI products that feel human.</h1>
+        <h1 class="hero__title hero__title--drop">I'm Sharini, a data-driven, community-focused product designer building AI products that feel human.</h1>
+        <script>
+          // Wrap each word so it can drop in on its own (hyphenated words split too, so line breaks stay the same)
+          (function () {
+            var h = document.querySelector(".hero__title--drop"), text = h.textContent, n = 0;
+            var line = document.createElement("span");
+            line.setAttribute("aria-hidden", "true");
+            text.split(/(\s+)/).forEach(function (part) {
+              if (!part.trim()) { line.appendChild(document.createTextNode(" ")); return; }
+              part.match(/[^-]+-?|-/g).forEach(function (w) {
+                var s = document.createElement("span");
+                s.className = "drop";
+                s.style.setProperty("--i", n++);
+                s.textContent = w;
+                line.appendChild(s);
+              });
+            });
+            h.setAttribute("aria-label", text);
+            h.textContent = "";
+            h.appendChild(line);
+          })();
+        </script>
         <p class="reveal hero__meta">San Francisco, CA · Data Science and Design @ UC Berkeley</p>
       </div>
     </section>
