@@ -1180,19 +1180,17 @@ figure { margin: 0; }
   .projects__other { margin-top: 48px; }
 }
 
-/* Skin Twins card + cover: middle phone up front, side phones half off the bottom, logo in the space above them */
+/* Skin Twins card + cover: middle phone up front, side phones half off the bottom, logo stacked above the left one */
 .card__media--skintwins .st-phone:not(:nth-of-type(2)),
 .cs-cover--skintwins .st-phone:not(:nth-of-type(2)) { align-self: flex-end; transform: translateY(50%); }
 .card__media--skintwins .st-phone:nth-of-type(2),
 .cs-cover--skintwins .st-phone:nth-of-type(2) { transform: none; }
-.st-mark { position: absolute; top: 30%; width: 27%; height: auto; transform: translate(-50%, -50%); }
-.st-mark--hands { left: 17.5%; }
-.st-mark--word { left: 82.5%; }
-.cs-cover--skintwins .st-mark { width: 23%; }
-.cs-cover--skintwins .st-mark--hands { left: 20%; }
-.cs-cover--skintwins .st-mark--word { left: 80%; }
+.st-mark { position: absolute; left: 17.5%; width: 27%; height: auto; transform: translate(-50%, -50%); }
+.st-mark--hands { top: 25%; }
+.st-mark--word { top: 46%; }
+.cs-cover--skintwins .st-mark { left: 25.5%; width: 23%; }
+.cs-cover--skintwins .st-mark--word { top: 49%; }
 @media (max-width: 760px) {
-  .cs-cover--skintwins .st-mark { width: 26%; }
-  .cs-cover--skintwins .st-mark--hands { left: 18%; }
-  .cs-cover--skintwins .st-mark--word { left: 82%; }
+  .cs-cover--skintwins .st-mark { left: 18.8%; width: 26%; }
+  .cs-cover--skintwins .st-mark--word { top: 46%; }
 }
