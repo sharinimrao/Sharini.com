@@ -1165,3 +1165,4 @@ figure { margin: 0; }
 }
 .cs-hero__button { width: auto; margin-top: 24px; padding: 0 24px; }
 .cs-tldr__img--phone { max-width: 300px; justify-self: center; aspect-ratio: 393 / 560; border-radius: 20px; }
+.st-logo { max-width: 320px; }
