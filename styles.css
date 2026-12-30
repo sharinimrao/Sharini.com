@@ -1092,7 +1092,7 @@ figure { margin: 0; }
 
 /* ===== Skin Twins ===== */
 .cs-cover--skintwins {
-  background: #3B5F8C;
+  background: #E3EDF5;
   box-shadow: none;
   display: flex;
   justify-content: center;
@@ -1150,7 +1150,7 @@ figure { margin: 0; }
 .cs-phones .cs-tall img { border: 0; }
 .cs-decisions--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card__media--skintwins {
-  background: #3B5F8C;
+  background: #E3EDF5;
   overflow: hidden;
   display: flex;
   justify-content: center;
