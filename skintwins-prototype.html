@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skin Twins prototype — Sharini Rao</title>
+  <meta name="description" content="Clickable prototype of Skin Twins, a community app for people with chronic skin conditions.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..800&display=swap">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: #3B5F8C; font-family: 'Reddit Sans', sans-serif; overflow: hidden; }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: #1F3A5F; }
+    .bar { position: fixed; z-index: 1; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 8px 20px; }
+    .bar a { color: #fff; font-size: 15px; font-weight: 600; line-height: 28px; text-decoration: none; }
+    .bar a:hover { text-decoration: underline; }
+    .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    /* 393 x 852 screen in a 12px bezel, scaled down to fit shorter windows */
+    .phone { flex: none; width: 393px; height: 852px; border: 12px solid #1b1b1f; border-radius: 56px; overflow: hidden; background: #F2F3F5; box-shadow: 0 24px 48px rgba(20, 35, 60, .35); }
+    .phone > div { width: 100% !important; height: 100% !important; }
+    @media (max-width: 500px) {
+      .bar { position: static; background: #1b1b1f; }
+      body { display: flex; flex-direction: column; height: 100dvh; }
+      .stage { position: static; flex: 1; min-height: 0; display: block; }
+      .phone { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="bar"><a href="skintwins.html">← Case study</a><a href="#Welcome">Start over</a></div>
+<main class="stage"><div class="phone" id="phone"></div></main>
+
+<template data-screen="Welcome" data-title="Welcome">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #1F3A5F; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<main style="flex: 1 1 0; color: #FFFFFF; padding: 24px 24px 32px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 28px"><img src="images/skintwins/prototype/hands.webp" alt="Two hands making a pinky promise" style="width: 230px; height: 164px; filter: brightness(0) invert(1)"><div style="display: flex; flex-direction: column; gap: 12px"><h1 style="margin: 0; font-size: 52px; line-height: 56px; font-weight: 700; letter-spacing: -0.02em">SkinTwins</h1><p style="margin: 0; font-size: 22px; line-height: 30px; color: #E3EDF5">Find what works for skin like yours</p></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><a href="#Account" style="height: 56px; border-radius: 28px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; text-decoration: none">Get started</a><a href="#Feed" style="height: 48px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">I have an account</a></div></main>
+</div>
+</template>
+<template data-screen="Account" data-title="Create account">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Welcome" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700"></h1>
+</header><main style="flex: 1 1 0; padding: 0 24px 32px; display: flex; flex-direction: column"><div style="flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; gap: 20px"><img src="images/skintwins/prototype/hands.webp" alt="" style="width: 150px; height: 107px; margin-left: -6px"><h1 style="margin: 0; font-size: 38px; line-height: 43px; font-weight: 700; letter-spacing: -0.01em">Join SkinTwins</h1></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><a href="#About" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Create your account</a><a href="#About" style="height: 52px; box-sizing: border-box; border-radius: 26px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none">Continue with Google</a></div></main>
+</div>
+</template>
+<template data-screen="About" data-title="Finish your profile">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Account" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700"></h1>
+</header><div role="img" aria-label="Step 1 of 2" style="flex: none; display: flex; gap: 6px; padding: 0 24px 20px"><span style="flex: 1 1 0; height: 5px; border-radius: 3px; background: #1F3A5F"></span><span style="flex: 1 1 0; height: 5px; border-radius: 3px; background: #D5D9DE"></span></div><main style="flex: 1 1 0; padding: 0 24px 32px; display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.01em">Finish your profile</h1><label style="display: flex; flex-direction: column; gap: 8px; flex: none"><span style="font-size: 16px; line-height: 22px; font-weight: 700">Name</span>
+<span style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><input type="text" placeholder="" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label><label style="display: flex; flex-direction: column; gap: 8px; flex: none"><span style="font-size: 16px; line-height: 22px; font-weight: 700">Age</span>
+<span style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><input type="number" placeholder="" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label><div style="flex-grow: 1"></div><a href="#Skin" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Next</a></main>
+</div>
+</template>
+<template data-screen="Skin" data-title="Tell us about your skin">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#About" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700"></h1>
+</header><div role="img" aria-label="Step 2 of 2" style="flex: none; display: flex; gap: 6px; padding: 0 24px 20px"><span style="flex: 1 1 0; height: 5px; border-radius: 3px; background: #1F3A5F"></span><span style="flex: 1 1 0; height: 5px; border-radius: 3px; background: #1F3A5F"></span></div><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 24px 32px; display: flex; flex-direction: column; gap: 20px"><div style="flex: none"><h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.01em">Tell us about your skin</h1><p style="margin: 4px 0 0; font-size: 16px; line-height: 23px; color: #526070">This helps us find your Skin Twins</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex: none"><div style="font-size: 16px; line-height: 22px; font-weight: 700">What do you deal with?</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{deal}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div></div><div style="margin-top: -12px"><label style="display: flex; flex-direction: column; gap: 8px; flex: none">
+<span style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><input aria-label="Other" type="text" placeholder="Something else" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label></div><div style="display: flex; flex-direction: column; gap: 8px; flex: none"><div style="font-size: 16px; line-height: 22px; font-weight: 700">What triggers it?</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{trig}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div></div><label style="display: flex; flex-direction: column; gap: 8px; flex: none"><span style="font-size: 16px; line-height: 22px; font-weight: 700">Where?</span>
+<span style="height: 48px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><input type="text" placeholder="Backs of knees, arms" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label><div style="flex-grow: 1"></div><a href="#Feed" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none">Finish</a></main>
+</div>
+</template>
+<template data-screen="Feed" data-title="Feed, Skin Twins">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; flex: none">
+<img src="images/skintwins/prototype/hands.webp" alt="" style="width: 56px; height: 40px">
+<div style="font-size: 22px; font-weight: 700; flex-grow: 1">SkinTwins</div>
+<a href="#NewPost" aria-label="New post" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 16px; border-bottom: 1px solid #D5D9DE; flex: none">
+<button aria-pressed="true" style="height: 44px; border: 0; border-bottom: 3px solid #1F3A5F; background: transparent; color: #1C2B3A; font-size: 16px; font-weight: 700">Skin Twins</button>
+<a href="#Everyone" style="height: 44px; border: 0; background: transparent; color: #526070; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Everyone</a>
+</div>
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column">
+<article style="flex: none; border-bottom: 1px solid #D5D9DE; padding: 16px 0 4px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px">
+<img src="images/skintwins/prototype/avatar-dog.webp" alt="" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover">
+<span style="font-weight: 700">Glowden_Retriever</span><span style="color: #526070">Eczema · 1 hr</span>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<p style="margin: 0; flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 500">CeraVe has been the best daily moisturizing cream for my skin. My eczema is mostly on the backs of my knees and arms.</p>
+<img src="images/skintwins/prototype/cerave-cream.webp" alt="Hands opening a jar of CeraVe Moisturizing Cream" style="width: 96px; height: 120px; border-radius: 12px; object-fit: cover; object-position: 52% 50%; flex: none; margin-top: 4px">
+</div>
+<div style="display: flex; align-items: center; margin-left: -11px">
+<button aria-label="Like" aria-pressed="{{liked}}" onClick="{{toggleLike}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{heartColor}}; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{heartFill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"></path></svg></button>
+<button aria-label="Reply" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></button>
+<div style="flex-grow: 1"></div>
+<button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #526070; padding: 0; margin-right: -11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button>
+</div>
+</article>
+<article style="flex: none; border-bottom: 1px solid #D5D9DE; padding: 16px 0 4px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px">
+<img src="images/skintwins/prototype/avatar-snail.webp" alt="" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover">
+<span style="font-weight: 700">ItchySnail_2048</span><span style="color: #526070">Dry skin · 4 hrs</span>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<p style="margin: 0; flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 500">Does anyone else get severe dryness and itchiness after getting out of the pool? Any products that help?</p>
+
+</div>
+<div style="display: flex; align-items: center; margin-left: -11px">
+<button aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"></path></svg></button>
+<button aria-label="Reply" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></button>
+<div style="flex-grow: 1"></div>
+<button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #526070; padding: 0; margin-right: -11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button>
+</div>
+</article>
+<article style="flex: none; padding: 16px 0 4px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px">
+<img src="images/skintwins/prototype/avatar-rain.webp" alt="" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover">
+<span style="font-weight: 700">DewDrop_33</span><span style="color: #526070">4 hrs</span>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<p style="margin: 0; flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 500">I get severe inflammation after long distance runs. Has anyone found products that help?</p>
+
+</div>
+<div style="display: flex; align-items: center; margin-left: -11px">
+<button aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"></path></svg></button>
+<button aria-label="Reply" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></button>
+<div style="flex-grow: 1"></div>
+<button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #526070; padding: 0; margin-right: -11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button>
+</div>
+</article>
+</main>
+<nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" aria-current="page" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Everyone" data-title="Feed, everyone">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; flex: none">
+<img src="images/skintwins/prototype/hands.webp" alt="" style="width: 56px; height: 40px">
+<div style="font-size: 22px; font-weight: 700; flex-grow: 1">SkinTwins</div>
+<a href="#NewPost" aria-label="New post" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header><nav aria-label="View" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 16px; border-bottom: 1px solid #D5D9DE; flex: none"><a href="#Feed" style="height: 44px; box-sizing: border-box; color: #526070; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Skin Twins</a><a href="#Everyone" aria-current="page" style="height: 44px; box-sizing: border-box; border-bottom: 3px solid #1F3A5F; color: #1C2B3A; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Everyone</a></nav><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column"><article style="flex: none; border-bottom: 1px solid #D5D9DE; padding: 10px 0 4px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px"><img src="images/skintwins/prototype/avatar-llama.webp" alt="" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover"><span style="font-weight: 700">DryLlama_25</span><span style="color: #526070; flex-grow: 1">2 hrs</span><button aria-pressed="{{a.on}}" onClick="{{a.go}}" style="height: 44px; border: 0; background: transparent; padding: 0; color: {{a.c}}; font-size: 14px; font-weight: 700">{{a.t}}</button></div>
+<div style="display: flex; gap: 16px; align-items: flex-start"><p style="margin: 0; flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 500">Aloe has been a helpful cooling agent after exercise.</p><img src="images/skintwins/prototype/aloe.webp" alt="Aloe gel in a jar beside someone applying it to their cheek" style="width: 96px; height: 120px; border-radius: 12px; object-fit: cover; object-position: 62% 50%; flex: none; margin-top: 4px"></div>
+<div style="display: flex; margin-left: -11px"><button aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"></path></svg></button><button aria-label="Reply" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></button><div style="flex-grow: 1"></div><button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; margin-right: -11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div>
+</article><article style="flex: none; border-bottom: 1px solid #D5D9DE; padding: 10px 0 4px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px"><img src="images/skintwins/prototype/avatar-rain.webp" alt="" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover"><span style="font-weight: 700">DewDrop_33</span><span style="color: #526070; flex-grow: 1">4 hrs</span><button aria-pressed="{{b.on}}" onClick="{{b.go}}" style="height: 44px; border: 0; background: transparent; padding: 0; color: {{b.c}}; font-size: 14px; font-weight: 700">{{b.t}}</button></div>
+<div style="display: flex; gap: 16px; align-items: flex-start"><p style="margin: 0; flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 500">I get severe inflammation after long distance runs. Has anyone found products that help?</p></div>
+<div style="display: flex; margin-left: -11px"><button aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"></path></svg></button><button aria-label="Reply" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></button><div style="flex-grow: 1"></div><button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; margin-right: -11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div>
+</article><article style="flex: none; padding: 10px 0 4px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px"><img src="images/skintwins/prototype/avatar-snail.webp" alt="" style="width: 28px; height: 28px; border-radius: 14px; object-fit: cover"><span style="font-weight: 700">ItchySnail_2048</span><span style="color: #526070; flex-grow: 1">Dry skin · 4 hrs</span><button aria-pressed="{{c.on}}" onClick="{{c.go}}" style="height: 44px; border: 0; background: transparent; padding: 0; color: {{c.c}}; font-size: 14px; font-weight: 700">{{c.t}}</button></div>
+<div style="display: flex; gap: 16px; align-items: flex-start"><p style="margin: 0; flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 26px; font-weight: 500">Does anyone else get severe dryness and itchiness after getting out of the pool? Any products that help?</p></div>
+<div style="display: flex; margin-left: -11px"><button aria-label="Like" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"></path></svg></button><button aria-label="Reply" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></button><div style="flex-grow: 1"></div><button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; margin-right: -11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button></div>
+</article></main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" aria-current="page" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="NewPost" data-title="New post">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px; flex: none">
+<a href="#Feed" style="height: 44px; display: flex; align-items: center; justify-content: center; color: #1C2B3A; font-size: 17px; text-decoration: none">Cancel</a>
+<a href="#Feed" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #1F3A5F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none">Post</a></header>
+<nav aria-label="View" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 16px; border-bottom: 1px solid #D5D9DE; flex: none"><a href="#NewPost" aria-current="page" style="height: 44px; box-sizing: border-box; border-bottom: 3px solid #1F3A5F; color: #1C2B3A; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Feed post</a><a href="#NewReview" style="height: 44px; box-sizing: border-box; color: #526070; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Product review</a></nav>
+<main style="flex: 1 1 0; min-height: 0; padding: 16px 16px 4px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; gap: 12px; flex: 1 1 0; min-height: 0"><img src="images/skintwins/prototype/avatar-dragon.webp" alt="" style="width: 40px; height: 40px; border-radius: 20px; flex: none">
+<label style="flex: 1 1 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 22px; font-weight: 700">Flaming_Dragon22</span><textarea placeholder="How are we feeling today?" style="flex: 1 1 0; border: 0; background: transparent; resize: none; padding: 0; font-family: inherit; font-size: 20px; line-height: 28px; color: #1C2B3A"></textarea></label></div>
+<div style="display: flex; gap: 4px; margin-left: -10px; flex: none"><button aria-label="Add image" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #1F3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"></path></svg></button><button aria-label="Take photo" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #1F3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"></path><circle cx="12" cy="13" r="3.200"></circle></svg></button><button aria-label="Add link" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #1F3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l4-4M8.500 11.500L6 14a3.200 3.200 0 0 0 4.500 4.500l2.500-2.500M15.500 12.500L18 10a3.200 3.200 0 0 0-4.500-4.500L11 8"></path></svg></button></div>
+</main><div aria-hidden="true" style="flex: none; background: #DDE1E6; padding: 10px 4px 26px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 6px; padding: 0 0px"><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">q</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">w</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">e</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">r</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">t</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">y</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">u</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">i</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">o</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">p</span></div><div style="display: flex; gap: 6px; padding: 0 18px"><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">a</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">s</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">d</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">f</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">g</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">h</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">j</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">k</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">l</span></div><div style="display: flex; gap: 6px; padding: 0 0px"><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">shift</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">z</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">x</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">c</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">v</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">b</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">n</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">m</span><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">del</span></div><div style="display: flex; gap: 6px"><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">123</span><span style="flex: 4 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">space</span><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">return</span></div></div>
+</div>
+</template>
+<template data-screen="NewReview" data-title="New product review">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px; flex: none">
+<a href="#Feed" style="height: 44px; display: flex; align-items: center; justify-content: center; color: #1C2B3A; font-size: 17px; text-decoration: none">Cancel</a>
+<a href="#Feed" style="height: 44px; padding: 0 22px; border-radius: 22px; background: #1F3A5F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none">Post</a></header>
+<nav aria-label="View" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 16px; border-bottom: 1px solid #D5D9DE; flex: none"><a href="#NewPost" style="height: 44px; box-sizing: border-box; color: #526070; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Feed post</a><a href="#NewReview" aria-current="page" style="height: 44px; box-sizing: border-box; border-bottom: 3px solid #1F3A5F; color: #1C2B3A; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none">Product review</a></nav>
+<main style="flex: 1 1 0; min-height: 0; padding: 16px 16px 4px; display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; flex: none">
+<span style="height: 48px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4 4"></path></svg><input aria-label="Search products" type="text" placeholder="Search products" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label><div style="display: flex; flex-direction: column; gap: 8px; flex: none"><div style="font-size: 16px; line-height: 22px; font-weight: 700">Did it help?</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{res}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div></div>
+<div style="display: flex; gap: 12px; flex: 1 1 0; min-height: 0"><img src="images/skintwins/prototype/avatar-dragon.webp" alt="" style="width: 40px; height: 40px; border-radius: 20px; flex: none">
+<label style="flex: 1 1 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 22px; font-weight: 700">Flaming_Dragon22</span><textarea placeholder="How are we feeling today?" style="flex: 1 1 0; border: 0; background: transparent; resize: none; padding: 0; font-family: inherit; font-size: 20px; line-height: 28px; color: #1C2B3A"></textarea></label></div>
+<div style="display: flex; gap: 4px; margin-left: -10px; flex: none"><button aria-label="Add image" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #1F3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"></path></svg></button><button aria-label="Take photo" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #1F3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"></path><circle cx="12" cy="13" r="3.200"></circle></svg></button><button aria-label="Add link" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #1F3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l4-4M8.500 11.500L6 14a3.200 3.200 0 0 0 4.500 4.500l2.500-2.500M15.500 12.500L18 10a3.200 3.200 0 0 0-4.500-4.500L11 8"></path></svg></button></div>
+</main><div aria-hidden="true" style="flex: none; background: #DDE1E6; padding: 10px 4px 26px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 6px; padding: 0 0px"><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">q</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">w</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">e</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">r</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">t</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">y</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">u</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">i</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">o</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">p</span></div><div style="display: flex; gap: 6px; padding: 0 18px"><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">a</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">s</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">d</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">f</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">g</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">h</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">j</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">k</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">l</span></div><div style="display: flex; gap: 6px; padding: 0 0px"><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">shift</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">z</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">x</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">c</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">v</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">b</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">n</span><span style="flex: 1 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">m</span><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">del</span></div><div style="display: flex; gap: 6px"><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">123</span><span style="flex: 4 1 0; height: 40px; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px">space</span><span style="flex: 1.4 1 0; height: 40px; border-radius: 6px; background: #C3C9D1; display: flex; align-items: center; justify-content: center; font-size: 14px">return</span></div></div>
+</div>
+</template>
+<template data-screen="Reviews" data-title="Reviews">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; flex: none">
+<img src="images/skintwins/prototype/hands.webp" alt="" style="width: 56px; height: 40px">
+<div style="font-size: 22px; font-weight: 700; flex-grow: 1">SkinTwins</div>
+<a href="#NewPost" aria-label="New post" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px"><a href="#Search" style="flex: none; height: 48px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4 4"></path></svg>Search a product or situation</a><a href="#TopPicks" style="flex: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: #1C2B3A; text-decoration: none"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Top picks from your Skin Twins</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a><a href="#Product" style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; color: #1C2B3A; text-decoration: none">
+<div style="display: flex; gap: 16px; align-items: center">
+<img src="images/skintwins/prototype/cerave-cleanser.webp" alt="CeraVe Hydrating Facial Cleanser bottle" style="width: 84px; height: 122px; object-fit: contain; flex: none">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; line-height: 23px; font-weight: 700">CeraVe Hydrating Cleanser</h3>
+<div style="align-self: flex-start; background: #FFDCD4; border-radius: 13px; padding: 3px 10px; font-size: 14px; line-height: 20px; font-weight: 700">92% match</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #46535F">“Calmed my flare in 3 days”<br>Dewdrop_23</p>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 10px"><div style="width: 78%; background: #1F3A5F; border-radius: 5px"></div><div style="width: 15%; background: #A9BBCB; border-radius: 5px"></div><div style="width: 7%; background: #D5756D; border-radius: 5px"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span style="font-weight: 700">Helped 78%</span><span style="color: #526070">No change 15%</span><span style="color: #526070">Worse 7%</span></div>
+</div>
+</a><a href="#Search" style="flex: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: #1C2B3A; text-decoration: none"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Discover products</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a><div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><article style="display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFFFF; border-radius: 16px; height: 148px; display: flex; align-items: center; justify-content: center"><img src="images/skintwins/prototype/folliculitis-cream.webp" alt="Folliculitis Treatment Cream packaging" style="width: 120px; height: 132px; object-fit: contain"></div><h3 style="margin: 0; font-size: 16px; line-height: 21px; font-weight: 700">Folliculitis Treatment Cream</h3><p style="margin: 0; font-size: 14px; line-height: 20px; color: #526070">For folliculitis scars</p></article><article style="display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFFFF; border-radius: 16px; height: 148px; display: flex; align-items: center; justify-content: center"><img src="images/skintwins/prototype/prosacea.webp" alt="Prosacea packaging" style="width: 120px; height: 132px; object-fit: contain"></div><h3 style="margin: 0; font-size: 16px; line-height: 21px; font-weight: 700">Prosacea</h3><p style="margin: 0; font-size: 14px; line-height: 20px; color: #526070">For rosacea symptoms</p></article></div></main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a aria-current="page" href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="TopPicks" data-title="Top picks">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Reviews" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700">Top picks from your Skin Twins</h1>
+</header><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px"><label style="display: flex; flex-direction: column; gap: 8px; flex: none">
+<span style="height: 48px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4 4"></path></svg><input aria-label="Search products" type="text" placeholder="Search products" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label><a href="#Product" style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; color: #1C2B3A; text-decoration: none">
+<div style="display: flex; gap: 16px; align-items: center">
+<img src="images/skintwins/prototype/cerave-cleanser.webp" alt="CeraVe Hydrating Facial Cleanser bottle" style="width: 84px; height: 122px; object-fit: contain; flex: none">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; line-height: 23px; font-weight: 700">CeraVe Hydrating Cleanser</h3>
+<div style="align-self: flex-start; background: #FFDCD4; border-radius: 13px; padding: 3px 10px; font-size: 14px; line-height: 20px; font-weight: 700">92% match</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #46535F">“Great non-irritating daily cleanser”<br>Dewdrop_23</p>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 10px"><div style="width: 78%; background: #1F3A5F; border-radius: 5px"></div><div style="width: 15%; background: #A9BBCB; border-radius: 5px"></div><div style="width: 7%; background: #D5756D; border-radius: 5px"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span style="font-weight: 700">Helped 78%</span><span style="color: #526070">No change 15%</span><span style="color: #526070">Worse 7%</span></div>
+</div>
+</a><article style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; color: #1C2B3A; text-decoration: none">
+<div style="display: flex; gap: 16px; align-items: center">
+<img src="images/skintwins/prototype/jiva-tablets.webp" alt="Jiva Skin-Fit tablets bottle" style="width: 84px; height: 122px; object-fit: contain; flex: none">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; line-height: 23px; font-weight: 700">Jiva Skin-Fit Tablets</h3>
+<div style="align-self: flex-start; background: #FFDCD4; border-radius: 13px; padding: 3px 10px; font-size: 14px; line-height: 20px; font-weight: 700">92% match</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #46535F">“Helped manage my psoriasis symptoms”<br>Dewdrop_23</p>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 10px"><div style="width: 78%; background: #1F3A5F; border-radius: 5px"></div><div style="width: 15%; background: #A9BBCB; border-radius: 5px"></div><div style="width: 7%; background: #D5756D; border-radius: 5px"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span style="font-weight: 700">Helped 78%</span><span style="color: #526070">No change 15%</span><span style="color: #526070">Worse 7%</span></div>
+</div>
+</article></main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a aria-current="page" href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Search" data-title="Situation search">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Reviews" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<label style="flex: 1 1 0; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4 4"></path></svg>
+<input aria-label="Search a product or situation" placeholder="Search a product or situation" value="Itchy after swimming" style="flex: 1 1 0; min-width: 0; border: 0; outline-offset: 6px; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 17px; font-weight: 600; padding: 0"></label>
+</header>
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<section style="flex: none; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 20px 20px 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: #E3EDF5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.600 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z"></path></svg>AI summary</div>
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em">Rinse off right away, then use a thick ceramide cream or barrier balm.</h1>
+<div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: #E3EDF5"><span>From 38 posts about swimming</span><button style="height: 44px; border: 0; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; padding: 0">View sources</button></div>
+</section>
+<h2 style="flex: none; margin: 4px 0 0; font-size: 20px; line-height: 26px; font-weight: 700">Best match for rinsing off</h2>
+<section style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 16px; align-items: center">
+<img src="images/skintwins/prototype/cerave-cleanser.webp" alt="CeraVe Hydrating Facial Cleanser bottle" style="width: 84px; height: 122px; object-fit: contain; flex: none">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; line-height: 23px; font-weight: 700"><a href="#Product" style="color: #1C2B3A; text-decoration: none">CeraVe Hydrating Cleanser</a></h3>
+<div style="background: #FFDCD4; border-radius: 13px; padding: 3px 10px; font-size: 14px; line-height: 20px; font-weight: 700">92% match</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #46535F">“Great non-irritating daily cleanser”<br>Dewdrop_23</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 10px"><div style="width: 78%; background: #1F3A5F; border-radius: 5px"></div><div style="width: 15%; background: #A9BBCB; border-radius: 5px"></div><div style="width: 7%; background: #D5756D; border-radius: 5px"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span style="font-weight: 700">Helped 78%</span><span style="color: #526070">No change 15%</span><span style="color: #526070">Worse 7%</span></div>
+</div>
+<button onClick="{{add}}" style="height: 46px; border: 1.5px solid #1F3A5F; border-radius: 23px; background: {{addBg}}; color: {{addFg}}; font-size: 16px; font-weight: 700">{{addLabel}}</button>
+</section>
+<button style="flex: none; border: 0; background: transparent; color: #1C2B3A; display: flex; align-items: center; gap: 12px; padding: 4px 0; text-align: left">
+<img src="images/skintwins/prototype/cerave-cream.webp" alt="CeraVe Moisturizing Cream" style="width: 56px; height: 56px; border-radius: 12px; object-fit: cover; object-position: 48% 70%; flex: none">
+<span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 22px; font-weight: 700">CeraVe Moisturizing Cream</span><span style="font-size: 14px; line-height: 20px; color: #526070">Next step: moisturize</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</main>
+<nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a aria-current="page" href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Product" data-title="Product details">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Reviews" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700"></h1>
+</header><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="flex: none; height: 270px; background: #FFFFFF; border-radius: 24px; display: flex; align-items: center; justify-content: center"><img src="images/skintwins/prototype/cerave-cleanser.webp" alt="CeraVe Hydrating Facial Cleanser bottle" style="width: 170px; height: 240px; object-fit: contain"></div>
+<div style="flex: none; display: flex; flex-direction: column; gap: 10px"><div style="align-self: flex-start; background: #FFDCD4; border-radius: 13px; padding: 3px 10px; font-size: 14px; line-height: 20px; font-weight: 700">92% match</div><h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700">CeraVe Hydrating Cleanser</h2><p style="margin: 0; font-size: 17px; line-height: 25px">“Calmed my flare in 3 days” <span style="color: #526070">Dewdrop_23</span></p></div>
+<div style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><div style="font-size: 16px; line-height: 22px; font-weight: 700">From 41 Skin Twins</div><div style="display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 10px"><div style="width: 78%; background: #1F3A5F; border-radius: 5px"></div><div style="width: 15%; background: #A9BBCB; border-radius: 5px"></div><div style="width: 7%; background: #D5756D; border-radius: 5px"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px"><span style="font-weight: 700">Helped 78%</span><span style="color: #526070">No change 15%</span><span style="color: #526070">Worse 7%</span></div>
+</div></div>
+<div style="flex-grow: 1"></div><button onClick="{{add}}" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700">{{label}}</button></main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a aria-current="page" href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Journal" data-title="Journal">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; flex: none">
+<img src="images/skintwins/prototype/hands.webp" alt="" style="width: 56px; height: 40px">
+<div style="font-size: 22px; font-weight: 700; flex-grow: 1">SkinTwins</div>
+<a href="#NewPost" aria-label="New post" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 24px">
+<section style="flex: 1 0 auto; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<div style="display: flex; justify-content: space-between; font-size: 15px; line-height: 20px; color: #E3EDF5"><span>Tuesday, Dec 22</span><span>5-day streak</span></div>
+<h1 style="margin: 0; font-size: 52px; line-height: 54px; font-weight: 700; letter-spacing: -0.02em">How’s your skin today?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{scale}}" as="n" hint-placeholder-count="5"><button aria-label="{{n.aria}}" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="height: 54px; border: 0; border-radius: 27px; background: {{n.bg}}; color: {{n.fg}}; font-size: 22px; font-weight: 700; padding: 0">{{n.label}}</button></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: #E3EDF5"><span>Rough</span><span>Calm</span></div>
+</div>
+</section>
+<section style="flex: none; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Past entries</h2>
+<button style="border: 0; border-bottom: 1px solid #D5D9DE; background: transparent; color: #1C2B3A; min-height: 52px; display: flex; align-items: center; gap: 16px; padding: 0; text-align: left; font-size: 16px"><span style="width: 52px; color: #526070; font-size: 14px">Dec 21</span><span style="flex-grow: 1">Ongoing flare ups and sweat</span></button>
+<a href="#Entry" style="border: 0; background: transparent; color: #1C2B3A; min-height: 52px; display: flex; align-items: center; gap: 16px; padding: 0; text-align: left; font-size: 16px; text-decoration: none"><span style="width: 52px; color: #526070; font-size: 14px">Dec 20</span><span style="flex-grow: 1">Tried a new product</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</section>
+</main>
+</sc-if>
+<sc-if value="{{rated}}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<section style="flex: none; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700">How’s your skin today?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{scale}}" as="n" hint-placeholder-count="5"><button aria-label="{{n.aria}}" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="height: 54px; border: 0; border-radius: 27px; background: {{n.bg}}; color: {{n.fg}}; font-size: 22px; font-weight: 700; padding: 0">{{n.label}}</button></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: #E3EDF5"><span>Rough</span><span>Calm</span></div>
+</div>
+</section>
+<section style="flex: 1 0 auto; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; line-height: 22px; font-weight: 700">Itch level</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{itch}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div>
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; line-height: 22px; font-weight: 700">Flare today?</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{flare}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div>
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; line-height: 22px; font-weight: 700">What changed?</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{changed}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 1px solid #DCE4EB; padding-top: 6px">
+<button style="height: 44px; border: 0; background: transparent; color: #1F3A5F; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"></path><circle cx="12" cy="13" r="3.200"></circle></svg>Add photo</button>
+<button style="height: 44px; border: 0; background: transparent; color: #1F3A5F; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z"></path></svg>Add note</button>
+</div>
+</section>
+<button onClick="{{save}}" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700">{{saveLabel}}</button>
+</main>
+</sc-if>
+<nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a aria-current="page" href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="JournalDetails" data-title="Journal, details">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; flex: none">
+<img src="images/skintwins/prototype/hands.webp" alt="" style="width: 56px; height: 40px">
+<div style="font-size: 22px; font-weight: 700; flex-grow: 1">SkinTwins</div>
+<a href="#NewPost" aria-label="New post" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 24px">
+<section style="flex: 1 0 auto; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<div style="display: flex; justify-content: space-between; font-size: 15px; line-height: 20px; color: #E3EDF5"><span>Tuesday, Dec 22</span><span>5-day streak</span></div>
+<h1 style="margin: 0; font-size: 52px; line-height: 54px; font-weight: 700; letter-spacing: -0.02em">How’s your skin today?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{scale}}" as="n" hint-placeholder-count="5"><button aria-label="{{n.aria}}" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="height: 54px; border: 0; border-radius: 27px; background: {{n.bg}}; color: {{n.fg}}; font-size: 22px; font-weight: 700; padding: 0">{{n.label}}</button></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: #E3EDF5"><span>Rough</span><span>Calm</span></div>
+</div>
+</section>
+<section style="flex: none; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Past entries</h2>
+<button style="border: 0; border-bottom: 1px solid #D5D9DE; background: transparent; color: #1C2B3A; min-height: 52px; display: flex; align-items: center; gap: 16px; padding: 0; text-align: left; font-size: 16px"><span style="width: 52px; color: #526070; font-size: 14px">Dec 21</span><span style="flex-grow: 1">Ongoing flare ups and sweat</span></button>
+<a href="#Entry" style="border: 0; background: transparent; color: #1C2B3A; min-height: 52px; display: flex; align-items: center; gap: 16px; padding: 0; text-align: left; font-size: 16px; text-decoration: none"><span style="width: 52px; color: #526070; font-size: 14px">Dec 20</span><span style="flex-grow: 1">Tried a new product</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</section>
+</main>
+</sc-if>
+<sc-if value="{{rated}}" hint-placeholder-val="{{ true }}">
+<main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<section style="flex: none; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700">How’s your skin today?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{scale}}" as="n" hint-placeholder-count="5"><button aria-label="{{n.aria}}" aria-pressed="{{n.on}}" onClick="{{n.pick}}" style="height: 54px; border: 0; border-radius: 27px; background: {{n.bg}}; color: {{n.fg}}; font-size: 22px; font-weight: 700; padding: 0">{{n.label}}</button></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: #E3EDF5"><span>Rough</span><span>Calm</span></div>
+</div>
+</section>
+<section style="flex: 1 0 auto; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; line-height: 22px; font-weight: 700">Itch level</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{itch}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div>
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; line-height: 22px; font-weight: 700">Flare today?</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{flare}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div>
+</div><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; line-height: 22px; font-weight: 700">What changed?</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{changed}}" as="o" hint-placeholder-count="3"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 1px solid #DCE4EB; padding-top: 6px">
+<button style="height: 44px; border: 0; background: transparent; color: #1F3A5F; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"></path><circle cx="12" cy="13" r="3.200"></circle></svg>Add photo</button>
+<button style="height: 44px; border: 0; background: transparent; color: #1F3A5F; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z"></path></svg>Add note</button>
+</div>
+</section>
+<button onClick="{{save}}" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700">{{saveLabel}}</button>
+</main>
+</sc-if>
+<nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a aria-current="page" href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Entry" data-title="Journal entry">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Journal" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700">Sunday, Dec 20</h1>
+</header><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<section style="flex: none; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 20px"><h2 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700">Tried a new product</h2><div role="img" aria-label="Skin rated 4 out of 5" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px"><span style="height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; background: #3B5577; color: #FFFFFF">1</span><span style="height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; background: #3B5577; color: #FFFFFF">2</span><span style="height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; background: #3B5577; color: #FFFFFF">3</span><span style="height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; background: #FFDCD4; color: #1C2B3A">4</span><span style="height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; background: #3B5577; color: #FFFFFF">5</span></div><div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: #E3EDF5"><span>Rough</span><span>Calm</span></div></section>
+<section style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 4px 16px"><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 16px; border-bottom: 1px solid #D5D9DE"><span style="color: #526070">Itch level</span><span style="font-weight: 700">Low</span></div><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 16px; border-bottom: 1px solid #D5D9DE"><span style="color: #526070">Flare</span><span style="font-weight: 700">No</span></div><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 16px"><span style="color: #526070">What changed</span><span style="font-weight: 700">New product</span></div></section>
+<section style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 700">Notes</h3><p style="margin: 0; font-size: 17px; line-height: 25px">No new flare ups, just ongoing rough skin from a previous sweat induced flare up.</p></section>
+<a href="#JournalDetails" style="flex: none; height: 48px; border: 1.5px solid #1F3A5F; border-radius: 24px; color: #1F3A5F; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z"></path></svg>Edit entry</a></main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a aria-current="page" href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-weight: 700; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Profile" data-title="Profile">
+<div style="width: 393px; height: 1215px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; flex: none">
+<img src="images/skintwins/prototype/hands.webp" alt="" style="width: 56px; height: 40px">
+<div style="font-size: 22px; font-weight: 700; flex-grow: 1">SkinTwins</div>
+<a href="#NewPost" aria-label="New post" style="width: 44px; height: 44px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1C2B3A; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 20px">
+<section style="flex: none; display: flex; align-items: center; gap: 16px"><img src="images/skintwins/prototype/avatar-dragon.webp" alt="Your dragon avatar" style="width: 76px; height: 76px; border-radius: 38px"><div style="flex-grow: 1"><h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">Flaming_Dragon22</h1><button style="height: 32px; border: 0; background: transparent; padding: 0; color: #1F3A5F; font-size: 15px; font-weight: 600">Edit profile</button></div><button aria-label="Settings" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></button></section>
+<div style="flex: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px"><span style="background: #FFFFFF; border-radius: 17px; padding: 7px 14px; font-size: 14px; line-height: 20px; font-weight: 600">Eczema</span><span style="background: #FFFFFF; border-radius: 17px; padding: 7px 14px; font-size: 14px; line-height: 20px; font-weight: 600">Dry skin</span><span style="background: #FFFFFF; border-radius: 17px; padding: 7px 14px; font-size: 14px; line-height: 20px; font-weight: 600">Atopic dermatitis</span><span style="background: #FFFFFF; border-radius: 17px; padding: 7px 14px; font-size: 14px; line-height: 20px; font-weight: 600">Heat triggers</span></div>
+<section style="flex: none; background: #1F3A5F; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: #E3EDF5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.600 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z"></path></svg>AI patterns, last 30 days</div><h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700">Your flares tend to follow hot, sweaty days.</h2><p style="margin: 0; font-size: 16px; line-height: 23px">3 of your last 4 flares came within 2 days of a workout.</p><div style="font-size: 14px; line-height: 20px; color: #E3EDF5">Based on 24 journal entries</div></section>
+<section style="flex: none; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Flare calendar</h2><div style="background: #FFFFFF; border-radius: 20px; padding: 8px 12px 16px"><div style="display: flex; align-items: center; justify-content: space-between"><button aria-label="Previous month" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-size: 17px; font-weight: 700">December 2026</span><button aria-label="Next month" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px"><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">Su</span><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">Mo</span><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">Tu</span><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">We</span><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">Th</span><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">Fr</span><span style="display: flex; align-items: center; justify-content: center; height: 28px; font-size: 13px; color: #526070">Sa</span><span></span><span></span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">1</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">2</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">3</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">4</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">5</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">6</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">7</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">8</span><span aria-label="December 9, flare" style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; background: #FFDCD4; font-weight: 800">9</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">10</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">11</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">12</span><span aria-label="December 13, flare" style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; background: #FFDCD4; font-weight: 800">13</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">14</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">15</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">16</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">17</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">18</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">19</span><a href="#Entry" aria-label="December 20, open entry" style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ; text-decoration: underline; text-underline-offset: 3px">20</a><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">21</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">22</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">23</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">24</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">25</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">26</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">27</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">28</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">29</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">30</span><span style="height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #1C2B3A; ">31</span></div><div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 0; font-size: 14px; line-height: 20px; color: #526070"><span style="width: 16px; height: 16px; border-radius: 8px; background: #FFDCD4"></span>Flare, synced from your journal</div></div></section>
+<section style="flex: none; display: flex; flex-direction: column; gap: 2px"><a href="#Routine" style="flex: none; min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: #1C2B3A; text-decoration: none"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">My routine</h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a><div style="background: #FFFFFF; border-radius: 20px; padding: 4px 16px"><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 16px; border-bottom: 1px solid #D5D9DE"><span style="color: #526070">Cleanser</span><span style="font-weight: 700">CeraVe Hydrating</span></div><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 16px; border-bottom: 1px solid #D5D9DE"><span style="color: #526070">Serum</span><span style="font-weight: 700">CeraVe Retinol</span></div><div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 16px"><span style="color: #526070">Lip balm</span><span style="font-weight: 700">Aquaphor</span></div></div></section>
+</main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a aria-current="page" href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-size: 13px; font-weight: 700; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+<template data-screen="Routine" data-title="My routine">
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; background: #F2F3F5; color: #1C2B3A; font-family: 'Reddit Sans', sans-serif; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 4px; padding: 16px 16px 12px 6px; flex: none">
+<a href="#Profile" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; flex: none; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; flex-grow: 1; font-size: 22px; line-height: 28px; font-weight: 700">My routine</h1>
+</header><main style="flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px; flex: none">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{time}}" as="o" hint-placeholder-count="2"><button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; border: 0; border-radius: 12px; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600; padding: 0">{{o.label}}</button></sc-for>
+</div></div><label style="display: flex; flex-direction: column; gap: 8px; flex: none">
+<span style="height: 48px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #526070"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"></circle><path d="M16 16l4 4"></path></svg><input aria-label="Add a product" type="text" placeholder="Search products to add" value="" style="flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #1C2B3A; font-family: inherit; font-size: 16px; padding: 0"></span></label>
+<section style="flex: none; background: #FFFFFF; border-radius: 20px; padding: 4px 6px 4px 16px"><sc-for list="{{items}}" as="p" hint-placeholder-count="3"><div style="display: flex; align-items: center; min-height: 64px; border-bottom: 1px solid {{p.line}}"><div style="flex-grow: 1"><div style="font-size: 17px; line-height: 22px; font-weight: 700">{{p.name}}</div><div style="font-size: 14px; line-height: 20px; color: #526070">{{p.brand}}</div></div><button aria-label="{{p.aria}}" onClick="{{p.drop}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C2B3A; padding: 0; color: #526070"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button></div></sc-for></section>
+<div style="flex-grow: 1"></div><button onClick="{{save}}" style="flex: none; height: 52px; border: 0; border-radius: 26px; background: #1F3A5F; color: #FFFFFF; font-size: 17px; font-weight: 700">{{saveLabel}}</button></main><nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; padding: 8px 8px 16px; font-size: 13px">
+<a href="#Feed" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V20H4z"></path></svg>Feed</a>
+<a href="#Reviews" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Reviews</a>
+<a href="#Journal" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #526070; font-weight: 500; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 11v6M9 14h6"></path></svg>Journal</a>
+<a aria-current="page" href="#Profile" style="height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #1F3A5F; font-size: 13px; font-weight: 700; padding: 0; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500"></path></svg>Profile</a>
+</nav>
+</div>
+</template>
+
+<script>
+class Screen {
+  setState(patch) { Object.assign(this.state, patch); draw(true); }
+  renderVals() { return {}; }
+}
+const logic = {
+Skin: class extends Screen {
+state = { picked: ['Eczema', 'Dry skin', 'Heat'] };
+renderVals() {
+const p = this.state.picked;
+const opt = (label, on, pick) => ({ label, on, pick, bg: on ? '#1F3A5F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1C2B3A' });
+const many = (a) => a.map((l) => opt(l, p.includes(l), () => this.setState({ picked: p.includes(l) ? p.filter((x) => x !== l) : [...p, l] })));
+return { deal: many(['Eczema', 'Psoriasis', 'Acne', 'Rosacea', 'Dry skin', 'Sensitive']), trig: many(['Heat', 'Sweat', 'Stress', 'Food', 'Products', 'Weather']) };
+}
+},
+Feed: class extends Screen {
+state = { liked: false };
+renderVals() {
+const on = this.state.liked;
+return { liked: on, heartColor: on ? '#D5756D' : '#1C2B3A', heartFill: on ? '#D5756D' : 'none', toggleLike: () => this.setState({ liked: !on }) };
+}
+},
+Everyone: class extends Screen {
+state = { a: false, b: false, c: true };
+renderVals() {
+const f = (k) => ({ on: this.state[k], t: this.state[k] ? 'Following' : 'Follow', c: this.state[k] ? '#526070' : '#1F3A5F', go: () => this.setState({ [k]: !this.state[k] }) });
+return { a: f('a'), b: f('b'), c: f('c') };
+}
+},
+NewReview: class extends Screen {
+state = { r: null };
+renderVals() {
+const opt = (label, on, pick) => ({ label, on, pick, bg: on ? '#1F3A5F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1C2B3A' });
+return { res: ['Helped', 'No change', 'Worse'].map((l) => opt(l, this.state.r === l, () => this.setState({ r: l }))) };
+}
+},
+Search: class extends Screen {
+state = { added: false };
+renderVals() {
+const on = this.state.added;
+return { add: () => this.setState({ added: !on }), addLabel: on ? 'Added to routine' : 'Add to routine', addBg: on ? '#1F3A5F' : 'transparent', addFg: on ? '#FFFFFF' : '#1F3A5F' };
+}
+},
+Product: class extends Screen {
+state = { on: false };
+renderVals() { return { label: this.state.on ? 'Added to routine' : 'Add to routine', add: () => this.setState({ on: !this.state.on }) }; }
+},
+Journal: class extends Screen {
+state = { rating: null, itch: null, flare: null, changed: [], saved: false };
+renderVals() {
+const s = this.state;
+const opt = (label, on, pick) => ({ label, on, pick, bg: on ? '#1F3A5F' : '#EDF2F6', fg: on ? '#FFFFFF' : '#1C2B3A' });
+const set = (patch) => () => this.setState({ ...patch, saved: false });
+return {
+asking: s.rating === null, rated: s.rating !== null,
+scale: [1, 2, 3, 4, 5].map((n) => {
+const on = s.rating === n, idle = s.rating === null;
+return { label: String(n), aria: n + ' out of 5', on, pick: set({ rating: n }), bg: on ? '#FFDCD4' : idle ? '#FFFFFF' : '#3B5577', fg: on ? '#1C2B3A' : idle ? '#1C2B3A' : '#FFFFFF' };
+}),
+itch: ['Low', 'Medium', 'High'].map((l) => opt(l, s.itch === l, set({ itch: l }))),
+flare: ['Yes', 'No'].map((l) => opt(l, s.flare === l, set({ flare: l }))),
+changed: ['New product', 'Food', 'Stress'].map((l) => { const on = s.changed.includes(l); return opt(l, on, set({ changed: on ? s.changed.filter((x) => x !== l) : [...s.changed, l] })); }),
+save: () => this.setState({ saved: true }), saveLabel: s.saved ? 'Saved' : 'Save entry'
+};
+}
+},
+JournalDetails: class extends Screen {
+state = { rating: 4, itch: 'Low', flare: 'No', changed: [], saved: false };
+renderVals() {
+const s = this.state;
+const opt = (label, on, pick) => ({ label, on, pick, bg: on ? '#1F3A5F' : '#EDF2F6', fg: on ? '#FFFFFF' : '#1C2B3A' });
+const set = (patch) => () => this.setState({ ...patch, saved: false });
+return {
+asking: s.rating === null, rated: s.rating !== null,
+scale: [1, 2, 3, 4, 5].map((n) => {
+const on = s.rating === n, idle = s.rating === null;
+return { label: String(n), aria: n + ' out of 5', on, pick: set({ rating: n }), bg: on ? '#FFDCD4' : idle ? '#FFFFFF' : '#3B5577', fg: on ? '#1C2B3A' : idle ? '#1C2B3A' : '#FFFFFF' };
+}),
+itch: ['Low', 'Medium', 'High'].map((l) => opt(l, s.itch === l, set({ itch: l }))),
+flare: ['Yes', 'No'].map((l) => opt(l, s.flare === l, set({ flare: l }))),
+changed: ['New product', 'Food', 'Stress'].map((l) => { const on = s.changed.includes(l); return opt(l, on, set({ changed: on ? s.changed.filter((x) => x !== l) : [...s.changed, l] })); }),
+save: () => this.setState({ saved: true }), saveLabel: s.saved ? 'Saved' : 'Save entry'
+};
+}
+},
+Routine: class extends Screen {
+state = { t: 'PM', saved: false, AM: [['Hydrating Cleanser', 'CeraVe'], ['Lip Balm', 'Aquaphor'], ['Eye Patches', 'Morning only']], PM: [['Hydrating Cleanser', 'CeraVe'], ['Retinol Serum', 'CeraVe'], ['Lip Balm', 'Aquaphor']] };
+renderVals() {
+const s = this.state; const list = s[s.t];
+const opt = (label, on, pick) => ({ label, on, pick, bg: on ? '#1F3A5F' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1C2B3A' });
+return {
+time: ['AM', 'PM'].map((l) => opt(l, s.t === l, () => this.setState({ t: l, saved: false }))),
+items: list.map(([name, brand], i) => ({ name, brand, aria: 'Remove ' + name, line: i === list.length - 1 ? 'transparent' : '#D5D9DE', drop: () => this.setState({ [s.t]: list.filter((_, j) => j !== i), saved: false }) })),
+save: () => this.setState({ saved: true }), saveLabel: s.saved ? 'Saved' : 'Save'
+};
+}
+}
+};
+const phone = document.getElementById('phone');
+let name, screen;
+const look = (path, vals) => path.trim().split('.').reduce((v, k) => v == null ? v : v[k], vals);
+const fill = (text, vals) => text.replace(/\{\{(.*?)\}\}/g, (_, p) => look(p, vals) ?? '');
+function build(from, to, vals) {
+  for (const node of from.childNodes) {
+    if (node.nodeType === 3) { to.append(fill(node.data, vals)); continue; }
+    if (node.nodeType !== 1) continue;
+    const tag = node.localName;
+    if (tag === 'sc-if') { if (look(node.getAttribute('value').slice(2, -2), vals)) build(node, to, vals); continue; }
+    if (tag === 'sc-for') {
+      for (const item of look(node.getAttribute('list').slice(2, -2), vals)) build(node, to, { ...vals, [node.getAttribute('as')]: item });
+      continue;
+    }
+    const el = document.importNode(node, false);
+    for (const { name: n, value } of [...el.attributes]) {
+      if (n === 'onclick') { el.removeAttribute(n); el.addEventListener('click', look(value.slice(2, -2), vals)); }
+      else if (value.includes('{{')) el.setAttribute(n, fill(value, vals));
+    }
+    build(node, el, vals);
+    to.append(el);
+  }
+}
+const all = (sel) => [...phone.querySelectorAll(sel)];
+function draw(keep) {
+  // Redrawing after a tap: hold on to typed text, scroll position and keyboard focus
+  const typed = keep ? all('input, textarea').map((i) => i.value) : [];
+  const top = keep ? phone.querySelector('main')?.scrollTop : 0;
+  const focus = keep ? all('a, button, input, textarea').indexOf(document.activeElement) : -1;
+  const page = document.createDocumentFragment();
+  build(document.querySelector(`template[data-screen="${name}"]`).content, page, screen.renderVals());
+  phone.replaceChildren(page);
+  all('input, textarea').forEach((i, n) => { if (typed[n]) i.value = typed[n]; });
+  const main = phone.querySelector('main'); if (main) main.scrollTop = top || 0;
+  if (focus >= 0) all('a, button, input, textarea')[focus]?.focus({ preventScroll: true });
+}
+function go() {
+  const want = location.hash.slice(1);
+  const t = document.querySelector(`template[data-screen="${CSS.escape(want)}"]`);
+  name = t ? want : 'Welcome';
+  screen = new (logic[name] || Screen)();
+  draw(false);
+}
+function fit() { phone.style.transform = `scale(${Math.min(1, (innerHeight - 64) / 876)})`; }
+addEventListener('hashchange', go);
+addEventListener('resize', fit);
+fit(); go();
+</script>
+</body>
+</html>
