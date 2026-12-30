@@ -189,6 +189,7 @@ a.card:hover .card__media { transform: translateY(-4px); }
   line-height: 26px;
   color: #000;
 }
+.intro__bio p + p { margin-top: 14px; }
 .intro__bio a { text-decoration: underline; }
 .intro__status {
   margin-top: 20px;
