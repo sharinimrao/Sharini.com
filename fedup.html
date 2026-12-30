@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FedUp — Sharini Rao</title>
+  <meta name="description" content="Case study: FedUp, an app that helps a group of friends agree on a restaurant, redesigned end to end.">
+  <link rel="icon" href="images/heart.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Courier+Prime&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Sharini Rao — home"><img src="images/logo-nav.webp" alt="Sharini Rao signature" width="76" height="72"></a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="play.html">Play</a></li>
+        <li><a href="Sharini_Rao_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cs cs--fedup">
+    <!-- Hero -->
+    <section class="cs-hero">
+      <div class="container">
+        <div class="reveal cs-cover cs-cover--skintwins cs-cover--fedup">
+          <div class="st-phone"><div class="st-phone__screen"><img src="images/fedup/home.webp" alt="FedUp home screen: What are we eating tonight?" width="786" height="1704"></div></div>
+          <div class="st-phone"><div class="st-phone__screen"><img src="images/fedup/swipe.webp" alt="A restaurant card to swipe on in a group room" width="786" height="1704"></div></div>
+          <div class="st-phone"><div class="st-phone__screen"><img src="images/fedup/match.webp" alt="It's a Match screen with directions and send to group chat" width="786" height="1704"></div></div>
+        </div>
+        <p class="reveal card__tag cs-hero__tag">Product Design + Development * Personal Project</p>
+        <h1 class="reveal cs-hero__title">FedUp</h1>
+        <p class="reveal cs-hero__lede">Settling the group restaurant debate, with everyone getting a say.</p>
+        <div class="reveal fu-links">
+          <a class="button cs-hero__button" href="https://forknife-it.vercel.app" target="_blank" rel="noopener">Open the live app →</a>
+          <a class="cs-link" href="https://github.com/sharinimrao/FedUp" target="_blank" rel="noopener">View the code</a>
+        </div>
+        <div class="reveal cs-tldr cs-tldr--solo">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>I built FedUp over the summer so my friends and I could stop spending 20 minutes deciding where to eat. It worked, but it looked and felt clunky. In December I redesigned it end to end: a new look built from my hand-drawn logo, a group flow where everyone gets a say, and Claude explaining why each pick fits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview strip -->
+    <section class="cs-overview" aria-label="Project overview">
+      <div class="container">
+        <dl class="reveal cs-overview__grid">
+          <div>
+            <dt class="cs-label">Role</dt>
+            <dd>Solo: research, design, front end, back end</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Timeline</dt>
+            <dd>v1: May – August 2026<br>Redesign: December 2026</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Tools</dt>
+            <dd>Claude Design, Claude Code, JavaScript, Vercel, Postgres (Neon), Pusher, Google Places API, Claude API</dd>
+          </div>
+          <div>
+            <dt class="cs-label">Outcome</dt>
+            <dd>A <a href="https://forknife-it.vercel.app" target="_blank" rel="noopener">live app</a>, redesigned end to end</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="cs-layout">
+      <!-- Sticky table of contents (desktop) -->
+      <nav class="cs-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#v1">Version 1</a></li>
+          <li><a href="#audit">What wasn't working</a></li>
+          <li><a href="#look">A new look</a></li>
+          <li><a href="#decisions">Key decisions</a></li>
+          <li><a href="#hood">Under the hood</a></li>
+          <li><a href="#next">Next steps</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ol>
+      </nav>
+
+      <div class="cs-body">
+
+        <section class="cs-section" id="problem">
+          <div class="cs-text">
+            <p class="cs-label">01 The problem</p>
+            <h2 class="cs-h2">Deciding where to eat as a group takes way too long.</h2>
+            <p>Someone asks "where do you want to go?", everyone says "idk, anything," and 20 minutes later you end up at the usual place.</p>
+            <p>I kept running into this with my friends, especially somewhere new. Most apps help one person search. None of them help a group actually agree.</p>
+            <p class="cs-callout">How might we help a group of friends agree on a restaurant in minutes, with everyone getting a say?</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="v1">
+          <div class="cs-text">
+            <p class="cs-label">02 Version 1: the summer build</p>
+            <h2 class="cs-h2">Two modes, built across 23 commits.</h2>
+            <ul class="cs-list">
+              <li><strong>Pick for me:</strong> tell it your craving, price and distance, and get a short list of real spots instead of endless scrolling.</li>
+              <li><strong>Group pick:</strong> the host makes a room with a 4-letter code, everyone joins on their own phone and swipes, and when everyone says yes to the same place, the match pops up on every phone at once.</li>
+            </ul>
+            <p>It worked, and it had real accounts, friends, and Been There and Wish List lists. Early on I used Claude to curate the picks, then swapped it for a simpler ranking based on rating and review count.</p>
+          </div>
+          <div class="cs-wide cs-phones cs-phones--3">
+            <figure class="cs-fig"><p class="cs-label">Home</p><img class="cs-zoom" src="images/fedup/v1-home.webp" alt="Version 1 home: two outlined cards, Pick for Me and Settle a Group Debate, on cream" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">Group filters</p><img class="cs-zoom" src="images/fedup/v1-group-setup.webp" alt="Version 1 group setup: location, search, quick picks and a wall of cuisine chips" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">Swiping</p><img class="cs-zoom" src="images/fedup/v1-swipe.webp" alt="Version 1 swipe card with a navy outline and hard shadow" loading="lazy" width="786" height="1704"></figure>
+          </div>
+          <p class="cs-wide cs-caption fu-caption">Version 1, August 2026. Restaurants in all screens on this page are sample data.</p>
+        </section>
+
+        <section class="cs-section" id="audit">
+          <div class="cs-text">
+            <p class="cs-label">03 What wasn't working</p>
+            <h2 class="cs-h2">Looking at v1 again in December, the problems were mostly UX, not code.</h2>
+          </div>
+          <div class="cs-text cs-table-wrap fu-audit">
+            <table class="cs-table">
+              <thead><tr><th>Problem</th><th>Why it mattered</th></tr></thead>
+              <tbody>
+                <tr><td>Only the host picked the filters</td><td>Friends just swiped on the host's choices, so the "group" decision wasn't really a group's</td></tr>
+                <tr><td>26 cuisine chips on one screen, plus duplicate diet options</td><td>Choice overload: more time picking filters than restaurants</td></tr>
+                <tr><td>Both home cards looked the same</td><td>The group mode, the app's unique part, didn't stand out</td></tr>
+                <tr><td>Dark teal with peach, coral and mint</td><td>Too many colors fighting each other; nothing led the eye</td></tr>
+                <tr><td>A login wall before anything</td><td>Opening the app meant making an account before you could type in a friend's room code</td></tr>
+                <tr><td>"Nothing matched" when Google was actually down</td><td>The app blamed the user's search for a server problem</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cs-section" id="look">
+          <div class="cs-text">
+            <p class="cs-label">04 A new look, built from my logo</p>
+            <h2 class="cs-h2">The logo was the one thing I loved about v1, so I built around it.</h2>
+            <p>I hand-drew the FedUp logo, a plate of spaghetti twirled up into the "d."</p>
+          </div>
+          <div class="cs-wide cs-pair fu-logos">
+            <figure class="cs-fig"><div class="fu-logo fu-logo--v1"><img src="images/fedup/logo-v1.webp" alt="Version 1 FedUp logo: outlined cream letters with a hand-drawn plate of spaghetti as the d" loading="lazy" width="803" height="475"></div><figcaption>Before: v1 logo</figcaption></figure>
+            <figure class="cs-fig"><div class="fu-logo"><div class="fu-badge" role="img" aria-label="New FedUp logo: cream letters on an orange badge, with the same spaghetti d"><span aria-hidden="true">Fe</span><img src="images/fedup/spaghetti.webp" alt="" width="348" height="220"><span aria-hidden="true">Up</span></div></div><figcaption>After: same spaghetti, new letters</figcaption></figure>
+          </div>
+          <div class="cs-text">
+            <p><strong>Logo.</strong> I kept my spaghetti "d" and reset "Fe" and "Up" in Bagel Fat One, a chunky, friendly font that matches the drawing.</p>
+            <p><strong>Color.</strong> Mandarin and Electricity both come from a Mediterranean street-market palette I saved.</p>
+            <table class="cs-table cs-table--colors">
+              <thead><tr><th>Color</th><th>Hex</th><th>Used for</th></tr></thead>
+              <tbody>
+                <tr><td><span class="cs-swatch" style="background:#D8631F"></span>Mandarin</td><td class="mono">#D8631F</td><td>Logo badge and the main group card</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#FFBB33"></span>Electricity</td><td class="mono">#FFBB33</td><td>Highlights and matches</td></tr>
+                <tr><td><span class="cs-swatch" style="background:#22160F"></span>Espresso</td><td class="mono">#22160F</td><td>Text and buttons, on plain white</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Type.</strong> Instrument Sans for everything else. It stays quiet so the logo gets to be the fun part.</p>
+            <p><strong>Shape.</strong> No outlines or hard shadows. Soft rounded cards, pill buttons, and a floating nav bar.</p>
+            <p>I explored four directions with Claude Design, then chose and refined one. I dropped the beige backgrounds and the first font I tried because they felt generic, like every other AI-made app.</p>
+          </div>
+          <div class="cs-wide cs-phones cs-phones--2">
+            <figure class="cs-fig"><p class="cs-label">Before</p><img class="cs-zoom" src="images/fedup/v1-home.webp" alt="Version 1 home screen" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">After</p><img class="cs-zoom" src="images/fedup/home.webp" alt="Redesigned home: a large orange group card with the spaghetti drawing, and a smaller yellow Pick for me card" loading="lazy" width="786" height="1704"></figure>
+          </div>
+          <p class="cs-wide cs-caption fu-caption">Home now leads with the group card, the part of the app that is actually different.</p>
+        </section>
+
+        <section class="cs-section" id="decisions">
+          <div class="cs-text">
+            <p class="cs-label">05 Key UX decisions</p>
+            <h2 class="cs-h2">Every decision was about getting a group to "yes" faster.</h2>
+          </div>
+          <div class="cs-wide cs-decisions cs-decisions--2">
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 1</p>
+              <h3 class="cs-decision__title">Everyone gets a say, not just the host</h3>
+              <p class="cs-decision__text">The host now sets only location, price and distance. Everyone who joins answers "What are you in the mood for?" with a few chips, an optional note like "something spicy," and their diet needs from their profile. The search uses the whole group&#39;s answers.</p>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 2</p>
+              <h3 class="cs-decision__title">No account needed to join</h3>
+              <p class="cs-decision__text">Friends who open an invite link can join as a guest with just a name. One login wall is enough to lose a friend before they swipe once.</p>
+            </article>
+          </div>
+          <div class="cs-wide cs-phones cs-phones--3">
+            <figure class="cs-fig"><p class="cs-label">Join as a guest</p><img class="cs-zoom" src="images/fedup/guest.webp" alt="Join Sharini's room: one name field and a Join the room button, no account needed" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">Add your cravings</p><img class="cs-zoom" src="images/fedup/mood.webp" alt="What are you in the mood for? Cuisine chips, an optional note and dietary needs" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">See who's in</p><img class="cs-zoom" src="images/fedup/lobby.webp" alt="Lobby showing who is ready and who is still choosing" loading="lazy" width="786" height="1704"></figure>
+          </div>
+          <div class="cs-wide cs-decisions cs-decisions--2">
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 3</p>
+              <h3 class="cs-decision__title">Fewer choices, faster decisions</h3>
+              <p class="cs-decision__text">Pick for me went from 26 cuisine chips and a slider to three quick questions: where, what you&#39;re craving (8 options + More), and budget and distance as two simple toggles.</p>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 4</p>
+              <h3 class="cs-decision__title">Claude explains why each pick fits</h3>
+              <p class="cs-decision__text">I brought AI back where it actually helps someone decide. Each Pick for me result has a short "Why it fits" line based on your craving, budget and diet. If Claude is slow or down, the card shows plain facts instead.</p>
+            </article>
+          </div>
+          <div class="cs-wide cs-phones cs-phones--3">
+            <figure class="cs-fig"><p class="cs-label">Before</p><img class="cs-zoom" src="images/fedup/v1-solo.webp" alt="Version 1 Pick for me: 26 cuisine chips above the fold" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">After</p><img class="cs-zoom" src="images/fedup/solo.webp" alt="Redesigned Pick for me: location, eight cuisine chips, price and distance toggles" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">Why it fits</p><img class="cs-zoom" src="images/fedup/results.webp" alt="Three results, each with a photo, hours and a Why it fits line" loading="lazy" width="786" height="1704"></figure>
+          </div>
+          <div class="cs-wide cs-decisions cs-decisions--2">
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 5</p>
+              <h3 class="cs-decision__title">Every ending has a next step</h3>
+              <p class="cs-decision__text">If nobody agrees, the app shows the closest spot ("3 of 4 liked it") with "Go with it" or "Swipe 6 more." If someone leaves mid-swipe, the group can finish without them. A match ends with directions and a button to send it to the group chat.</p>
+            </article>
+            <article class="cs-decision">
+              <p class="cs-decision__num">Decision 6</p>
+              <h3 class="cs-decision__title">Small motion, so it feels alive</h3>
+              <p class="cs-decision__text">Cards tilt and fly off as you swipe, the match screen drops in the spaghetti with confetti, and buttons give a little press. Everything respects reduced-motion settings.</p>
+            </article>
+          </div>
+          <div class="cs-wide cs-phones cs-phones--3">
+            <figure class="cs-fig"><p class="cs-label">Swipe to match</p><video class="js-tour" src="images/fedup/swipe-to-match.mp4" poster="images/fedup/swipe-poster.webp" width="590" height="1280" muted loop playsinline preload="none" aria-label="Swiping no on one restaurant, then yes on the next, which turns into a match with confetti"></video></figure>
+            <figure class="cs-fig"><p class="cs-label">No perfect match</p><img class="cs-zoom" src="images/fedup/nomatch.webp" alt="No perfect match: the closest spot, liked by 3 of 4, with Go with it and Swipe 6 more" loading="lazy" width="786" height="1704"></figure>
+            <figure class="cs-fig"><p class="cs-label">It&#39;s a match</p><img class="cs-zoom" src="images/fedup/match.webp" alt="It's a Match: the restaurant with Get directions and Send to group chat" loading="lazy" width="786" height="1704"></figure>
+          </div>
+        </section>
+
+        <section class="cs-section" id="hood">
+          <div class="cs-text">
+            <p class="cs-label">06 Under the hood</p>
+            <h2 class="cs-h2">When I came back to the app, rooms and search were both broken.</h2>
+            <p>Fixing them shaped a few product decisions.</p>
+            <ul class="cs-list">
+              <li><strong>Fewer moving parts:</strong> my Redis database had shut down while the app sat unused. Instead of replacing it, I moved rooms into the Postgres database I already had. One less service to break.</li>
+              <li><strong>Honest errors:</strong> when Google search was down, v1 said "Nothing matched," which made people think there was no food nearby. Now it says search is down and logs the real reason.</li>
+              <li><strong>Cost guardrails:</strong> daily caps on the Google and Claude APIs and budget alerts, so a bug can pause search but never run up a bill.</li>
+            </ul>
+            <p class="cs-callout"><span class="cs-label">How I work</span>I design in Claude Design, then build with Claude Code. I write the specs and the style guide, review every change, and test it on my phone before it goes live.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="next">
+          <div class="cs-text">
+            <p class="cs-label">07 Where it stands and next steps</p>
+            <h2 class="cs-h2">The redesign is live. Next, I need to watch real groups use it.</h2>
+            <p>You can try it at <a class="cs-link" href="https://forknife-it.vercel.app" target="_blank" rel="noopener">forknife-it.vercel.app</a>. I want real testing data before I make claims about speed or usage, so here's the plan:</p>
+            <ul class="cs-list">
+              <li>Test with 3–5 friend groups the next time they're deciding where to eat</li>
+              <li>Time how long it takes from opening the app to a match, compared with the group chat</li>
+              <li>Count how many groups finish and actually go to the place</li>
+              <li>Note whether anyone uses it again without being asked</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section" id="learned">
+          <div class="cs-text">
+            <p class="cs-label">08 What I learned</p>
+            <h2 class="cs-h2">Design for the friend with the least patience.</h2>
+            <p><strong>Use AI where it helps the decision, not everywhere.</strong> I removed Claude in v1 because it wasn't earning its place, then brought it back for one job: explaining why a pick fits what you asked for.</p>
+            <p><strong>A group app has to work for the least-invested person.</strong> The friend who joins from a link with no account and no patience is the real user.</p>
+            <p><strong>A brand can start from one drawing.</strong> Building the whole system from my hand-drawn logo made the app feel like mine, not like a template.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="cs-next">
+      <div class="container">
+        <a class="cs-next__link" href="index.html">
+          <span class="cs-next__title">← Back to work</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo-img" src="images/logo-footer.webp" alt="Sharini Rao logo" width="101" height="118">
+        <p class="footer__thanks">Thanks for visiting!</p>
+        <p class="footer__note">Let's create together</p>
+        <p class="footer__made">Made with<img src="images/heart.webp" alt="heart" width="15" height="20">by Sharini · © 2026</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Pages</h2>
+        <ul class="footer__list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Work</a></li>
+          <li><a href="play.html">Play</a></li>
+          <li><a href="Sharini_Rao_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </div>
+      <div id="contact">
+        <h2 class="footer__heading">Contact</h2>
+        <ul class="footer__list footer__list--contact">
+          <li><a class="js-email" href="#contact">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/sharini-rao" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://sharinir.substack.com" target="_blank" rel="noopener">Substack</a></li>
+        </ul>
+        <!-- Builds the mailto at runtime so the address isn't plain text in the HTML -->
+        <script>document.querySelectorAll(".js-email").forEach(function (a) { a.href = "mailto:" + ["sharinimrao", "gmail.com"].join("@"); });</script>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      // Fade-up on scroll
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-visible"); }); }
+      else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      // Table of contents: highlight the section in view
+      var links = {};
+      document.querySelectorAll(".cs-toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+      var sections = document.querySelectorAll(".cs-section");
+      function update() {
+        var current = sections[0].id;
+        var line = window.innerHeight * 0.3;
+        sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
+        Object.keys(links).forEach(function (id) {
+          if (id === current) links[id].setAttribute("aria-current", "true");
+          else links[id].removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+
+      // Click to enlarge
+      // Built here, not in the HTML, so the close "×" never shows up as stray page text
+      var box = document.createElement("dialog");
+      box.className = "cs-lightbox";
+      box.setAttribute("aria-label", "Enlarged image");
+      box.innerHTML = '<button class="cs-lightbox__close" type="button" aria-label="Close">×</button><img src="" alt="">';
+      document.body.appendChild(box);
+      var big = box.querySelector("img");
+      document.querySelectorAll(".cs-zoom").forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "Enlarge: " + img.alt);
+        function open() {
+          big.style.width = big.style.height = "";
+          big.onload = size;
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          box.showModal();
+          if (big.complete) size();
+        }
+        img.addEventListener("click", open);
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+      // Fill most of the screen: fit 95vw x 90vh, but tall full-page shots go wide and scroll
+      function size() {
+        var w = big.naturalWidth, h = big.naturalHeight;
+        if (!w) return;
+        var vw = window.innerWidth * 0.95, vh = window.innerHeight * 0.9;
+        var s = h / w > 1.6 ? Math.min(vw, 1200) / w : Math.min(vw / w, vh / h);
+        s = Math.min(s, 2);
+        big.style.width = Math.round(w * s) + "px";
+        big.style.height = Math.round(h * s) + "px";
+        box.scrollTop = 0;
+      }
+      window.addEventListener("resize", function () { if (box.open) size(); });
+      box.addEventListener("click", function () { box.close(); });
+      box.querySelector(".cs-lightbox__close").addEventListener("click", function () { box.close(); });
+    })();
+
+    // Swipe video: play only while it's on screen; people who prefer reduced motion get the still and the controls
+    (function () {
+      var v = document.querySelector(".js-tour");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { v.controls = true; return; }
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+        else v.pause();
+      }, { threshold: 0.25 }).observe(v);
+    })();
+  </script>
+</body>
+</html>
