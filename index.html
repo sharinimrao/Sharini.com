@@ -88,7 +88,7 @@
         <a class="reveal card" href="fedup.html" id="fedup">
           <div class="card__media card__media--skintwins card__media--fedup">
             <div class="st-phone"><div class="st-phone__screen"><img src="images/fedup/home.webp" alt="FedUp home screen on a phone" loading="lazy"></div></div>
-            <div class="st-phone"><div class="st-phone__screen"><img src="images/fedup/swipe.webp" alt="FedUp restaurant swipe card on a phone" loading="lazy"></div></div>
+            <div class="st-phone"><div class="st-phone__screen"><video class="js-tour" src="images/fedup/tour.mp4" poster="images/fedup/swipe.webp" width="590" height="1280" muted loop playsinline preload="none" aria-label="Clicking through FedUp on a phone: starting a room, adding cravings, waiting for friends, swiping, and getting a match"></video></div></div>
             <div class="st-phone"><div class="st-phone__screen"><img src="images/fedup/match.webp" alt="FedUp match screen on a phone" loading="lazy"></div></div>
           </div>
           <h3 class="card__title">FedUp</h3>
@@ -153,15 +153,16 @@
       els.forEach(function (el) { io.observe(el); });
     })();
 
-    // Laya card: play the site tour only while it's on screen; people who prefer reduced motion keep the still
+    // Laya and FedUp cards: play each tour only while it's on screen; people who prefer reduced motion keep the still
     (function () {
-      var v = document.querySelector(".js-tour");
       if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      v.muted = true;
-      new IntersectionObserver(function (entries) {
-        if (entries[entries.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
-        else v.pause();
-      }, { threshold: 0.25 }).observe(v);
+      document.querySelectorAll(".js-tour").forEach(function (v) {
+        v.muted = true;
+        new IntersectionObserver(function (entries) {
+          if (entries[entries.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+          else v.pause();
+        }, { threshold: 0.25 }).observe(v);
+      });
     })();
   </script>
 </body>

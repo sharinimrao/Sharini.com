@@ -175,6 +175,13 @@ a.card:hover .card__media { transform: translateY(-4px); }
   object-fit: cover;
   border-radius: 8px;
 }
+/* Desktop: the photo runs the full height of the blurb. Tablet: centered beside it */
+@media (min-width: 1000px) {
+  .intro__photo { aspect-ratio: auto; height: 0; min-height: 100%; }
+}
+@media (min-width: 761px) and (max-width: 999.98px) {
+  .intro__photo { align-self: center; }
+}
 .intro__text { padding-top: 11px; }
 .intro__title {
   font-weight: 500;
@@ -1118,7 +1125,9 @@ figure { margin: 0; }
   border-radius: 13% / 6%;
   background: #fff;
 }
-.st-phone__screen img {
+.st-phone__screen img,
+.st-phone__screen video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
