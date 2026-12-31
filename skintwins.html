@@ -8,7 +8,7 @@
   <link rel="icon" href="images/heart.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600;700&family=Reddit+Sans:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add("js")</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -40,8 +40,8 @@
         <p class="reveal cs-hero__lede">A community app for people with chronic skin conditions like eczema and psoriasis, to find what actually worked for people with skin like theirs.</p>
         <a class="reveal button cs-hero__button" href="skintwins-prototype.html" target="_blank" rel="noopener">View prototype →</a>
         <div class="reveal cs-tldr">
-          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Skin Twins helps people with chronic skin conditions find what worked for people with skin like theirs, spot patterns in their own flares, and feel less alone, while complementing their dermatologist instead of replacing them. I took it from research to a clickable hi-fi prototype on my own, starting from my own experience with atopic dermatitis.</p>
-          <img class="cs-tldr__img cs-tldr__img--phone cs-bordered" src="images/skintwins/feed-twins.webp" alt="Skin Twins feed, Skin Twins view" width="786" height="1704">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Skin Twins helps people with chronic skin conditions find what worked for people with skin like theirs, navigate everyday struggles with eczema, spot patterns in their own flares, and feel less alone, while complementing their dermatologist instead of replacing them. I took it from research to a clickable hi-fi prototype on my own, starting from my own experience with atopic dermatitis.</p>
+          <a class="cs-tldr__phone st-phone" href="skintwins-prototype.html" target="_blank" rel="noopener" aria-label="Open the clickable Skin Twins prototype"><span class="st-phone__screen"><video class="js-tour" src="images/skintwins/tour.mp4" poster="images/skintwins/tour-poster.webp" width="590" height="1278" muted loop playsinline preload="none" aria-label="Clicking through Skin Twins on a phone: welcome, feed, reviews, situation search, journal and profile"></video></span></a>
         </div>
       </div>
     </section>
@@ -112,7 +112,7 @@
         <section class="cs-section" id="final">
           <div class="cs-text">
             <p class="cs-label">01 Final design</p>
-            <h2 class="cs-h2">Four tabs, one goal: find what works for skin like yours.</h2>
+            <h2 class="cs-h2">Mobile app designed to find what works for skin like yours.</h2>
             <ul class="cs-list">
               <li><strong>Feed:</strong> posts from your Skin Twins (people with your condition and triggers) or from everyone, with a tab for each.</li>
               <li><strong>Reviews:</strong> products rated by people like you, with a match score and a Helped / No change / Worse breakdown.</li>
@@ -157,7 +157,7 @@
         <section class="cs-section" id="problem">
           <div class="cs-text">
             <p class="cs-label">02 Problem</p>
-            <h2 class="cs-h2">Doctors give everyone the same answer, and the internet gives everyone a different one.</h2>
+            <h2 class="cs-h2">Doctors give everyone the same solution, trial and error with products is expensive and risky, and preventative solutions are hard to find.</h2>
             <p>People with chronic skin conditions usually get the same prescription: a steroid ointment. It helps for a day or two, then the skin flares again. So they go looking elsewhere, on TikTok, Reddit, and from family remedies, and end up sorting through advice from people whose skin is nothing like theirs.</p>
             <p>I know this firsthand. I've had atopic dermatitis my whole life. Steroid creams only ever helped for a day. Aveeno, a brand known for soothing irritated skin, made mine worse, probably because of the oatmeal in it. I wore pants to hide my legs and stopped exercising as much as I wanted to. And I didn't know anyone else with the same condition to talk to.</p>
             <p class="cs-callout"><span class="cs-label">Problem statement</span>People with chronic skin conditions don't have a trusted way to learn what worked for people like them, so they're stuck reacting to flares alone instead of preventing them.</p>
@@ -236,7 +236,7 @@
         <section class="cs-section" id="define">
           <div class="cs-text">
             <p class="cs-label">04 Define</p>
-            <h2 class="cs-h2">Five needs, one main question.</h2>
+            <h2 class="cs-h2">Narrowed 5 needs to one question.</h2>
             <p>I clustered notes from the survey, interviews and Reddit on an affinity map, then mapped one persona's journey from a flare-up to a doctor visit.</p>
           </div>
           <figure class="cs-wide cs-fig cs-fig--narrow">
@@ -308,28 +308,106 @@
         <section class="cs-section" id="visual">
           <div class="cs-text">
             <p class="cs-label">06 Visual direction</p>
-            <h2 class="cs-h2">Soft enough to feel safe, strong enough to feel trustworthy.</h2>
+            <h2 class="cs-h2">SkinTwins Design Palette</h2>
             <p>My first palette, a muted slate and lavender with a serif plus sans pairing, felt generic, like something AI would generate. I pushed through several rounds until it felt like mine.</p>
           </div>
-          <div class="cs-text cs-table-wrap">
-            <table class="cs-table cs-table--colors">
-              <thead><tr><th>Color</th><th>Hex</th><th>Use</th></tr></thead>
-              <tbody>
-                <tr><td><span class="cs-swatch" style="background:#1F3A5F"></span>Navy</td><td class="mono">#1F3A5F</td><td>Buttons, AI cards, selected states, welcome screen</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#D5756D"></span>Rose</td><td class="mono">#D5756D</td><td>"Worse" in review bars</td></tr>
-                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#E3EDF5"></span>Sky tint</td><td class="mono">#E3EDF5</td><td>Small tints</td></tr>
-                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#FFDCD4"></span>Pink clouds</td><td class="mono">#FFDCD4</td><td>Match %, flare days, journal rating</td></tr>
-                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#F2F3F5"></span>Dawn mist</td><td class="mono">#F2F3F5</td><td>Background</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#1C2B3A"></span>Ink</td><td class="mono">#1C2B3A</td><td>Text</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Type.</strong> Reddit Sans for everything. One font, with hierarchy from size and weight, from 52 for the big questions down to 13 for tab labels.</p>
-            <p><strong>Logo.</strong> I drew two hands making a pinky promise, a small promise between people who get it.</p>
+          <div class="cs-wide lp lp--skintwins">
+            <div class="lp__head">
+              <img class="lp__logo" src="images/skintwins/prototype/hands.webp" alt="" loading="lazy" width="528" height="376">
+              <p class="lp__intro">Color, type and logo for SkinTwins</p>
+            </div>
+            <section class="lp-card lp-card--wide">
+              <h3 class="lp-card__title"><span class="lp-card__num">01</span>Color</h3>
+              <p class="lp-card__sub">Each color's job in the app</p>
+              <div class="lp-color-row">
+                <ul class="lp-strips">
+                  <li><span class="lp-strip" style="background:#1F3A5F"></span><span class="lp-strips__hex">#1F3A5F</span></li>
+                  <li><span class="lp-strip" style="background:#1C2B3A"></span><span class="lp-strips__hex">#1C2B3A</span></li>
+                  <li><span class="lp-strip" style="background:#D5756D"></span><span class="lp-strips__hex">#D5756D</span></li>
+                  <li><span class="lp-strip" style="background:#FFDCD4"></span><span class="lp-strips__hex">#FFDCD4</span></li>
+                  <li><span class="lp-strip" style="background:#E3EDF5"></span><span class="lp-strips__hex">#E3EDF5</span></li>
+                  <li><span class="lp-strip" style="background:#F2F3F5"></span><span class="lp-strips__hex">#F2F3F5</span></li>
+                  <li><span class="lp-strip" style="background:#FFFFFF"></span><span class="lp-strips__hex">#FFFFFF</span></li>
+                </ul>
+                <div class="lp-preview lp-preview--phones" role="img" aria-label="The palette in use on the feed, journal and situation search screens">
+                  <img src="images/skintwins/feed-twins.webp" alt="" loading="lazy" width="786" height="1704">
+                  <img src="images/skintwins/journal.webp" alt="" loading="lazy" width="786" height="1704">
+                  <img src="images/skintwins/search.webp" alt="" loading="lazy" width="786" height="1704">
+                </div>
+              </div>
+              <ul class="lp-uses">
+                <li><span class="lp-dot" style="background:#1F3A5F"></span><span><span class="lp-uses__name">Navy</span><span class="lp-uses__hex">#1F3A5F</span><span class="lp-uses__use">Buttons, AI cards, selected states, welcome screen</span></span></li>
+                <li><span class="lp-dot" style="background:#1C2B3A"></span><span><span class="lp-uses__name">Ink</span><span class="lp-uses__hex">#1C2B3A</span><span class="lp-uses__use">Text</span></span></li>
+                <li><span class="lp-dot" style="background:#D5756D"></span><span><span class="lp-uses__name">Rose</span><span class="lp-uses__hex">#D5756D</span><span class="lp-uses__use">"Worse" in review bars</span></span></li>
+                <li><span class="lp-dot" style="background:#FFDCD4"></span><span><span class="lp-uses__name">Pink clouds</span><span class="lp-uses__hex">#FFDCD4</span><span class="lp-uses__use">Match %, flare days, journal rating</span></span></li>
+                <li><span class="lp-dot" style="background:#E3EDF5"></span><span><span class="lp-uses__name">Sky tint</span><span class="lp-uses__hex">#E3EDF5</span><span class="lp-uses__use">Small tints</span></span></li>
+                <li><span class="lp-dot" style="background:#F2F3F5"></span><span><span class="lp-uses__name">Dawn mist</span><span class="lp-uses__hex">#F2F3F5</span><span class="lp-uses__use">Background</span></span></li>
+                <li><span class="lp-dot" style="background:#FFFFFF"></span><span><span class="lp-uses__name">White</span><span class="lp-uses__hex">#FFFFFF</span><span class="lp-uses__use">Cards, tab bar</span></span></li>
+              </ul>
+            </section>
+            <section class="lp-card">
+              <h3 class="lp-card__title"><span class="lp-card__num">02</span>Type</h3>
+              <p class="lp-card__sub">Reddit Sans for everything, with hierarchy from size and weight</p>
+              <ul class="lp-types">
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:52px;line-height:54px;font-weight:700">Display</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 52 / 54</span>
+                  <span class="lp-type__use">Big questions, welcome</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:32px;line-height:38px;font-weight:700">Title</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 32 / 38</span>
+                  <span class="lp-type__use">Onboarding titles</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:26px;line-height:32px;font-weight:700">Heading</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 26 / 32</span>
+                  <span class="lp-type__use">AI summaries</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:20px;line-height:26px;font-weight:700">Section</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 20 / 26</span>
+                  <span class="lp-type__use">Section headings</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:18px;line-height:26px;font-weight:500">Post</span>
+                  <span class="lp-type__spec"><strong>Medium</strong> 18 / 26</span>
+                  <span class="lp-type__use">Community posts</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:16px;line-height:23px;font-weight:400">Body</span>
+                  <span class="lp-type__spec"><strong>Regular</strong> 16 / 23</span>
+                  <span class="lp-type__use">Supporting text</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:14px;line-height:20px;font-weight:400">Caption</span>
+                  <span class="lp-type__spec"><strong>Regular</strong> 14 / 20</span>
+                  <span class="lp-type__use">Usernames, details</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:13px;line-height:18px;font-weight:500">Tab</span>
+                  <span class="lp-type__spec"><strong>Medium</strong> 13</span>
+                  <span class="lp-type__use">Tab bar labels</span>
+                </li>
+              </ul>
+            </section>
+            <section class="lp-card">
+              <h3 class="lp-card__title"><span class="lp-card__num">03</span>Logo</h3>
+              <p class="lp-card__sub">Two hands making a pinky promise</p>
+              <ul class="lp-motifs">
+                <li>
+                  <div class="lp-motif lp-motif--logo"><img class="cs-zoom" src="images/skintwins/logo.webp" alt="Skin Twins logo: two hand-drawn hands making a pinky promise under a small heart, with the SkinTwins wordmark, cream on navy" loading="lazy" width="984" height="1136"></div>
+                  <p class="lp-motif__name">Pinky promise</p>
+                  <p class="lp-motif__use">I drew it as a small promise between people who get it</p>
+                </li>
+                <li>
+                  <div class="lp-motif lp-motif--hands"><img src="images/skintwins/prototype/hands.webp" alt="The pinky promise as a dark line drawing" loading="lazy" width="528" height="376"></div>
+                  <p class="lp-motif__name">Line drawing</p>
+                  <p class="lp-motif__use">App header and sign-up</p>
+                </li>
+              </ul>
+            </section>
           </div>
-          <figure class="cs-wide cs-fig st-logo">
-            <img class="cs-zoom" src="images/skintwins/logo.webp" alt="Skin Twins logo: two hand-drawn hands making a pinky promise under a small heart, with the SkinTwins wordmark, cream on navy" loading="lazy" width="492" height="568">
-            <figcaption>The Skin Twins logo: a pinky promise.</figcaption>
-          </figure>
         </section>
 
         <!-- 07 Iterations + key decisions -->
@@ -501,6 +579,16 @@
         }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
         els.forEach(function (el) { io.observe(el); });
       }
+
+      // Click-through video: play only while on screen; stay on the poster if reduced motion is on
+      document.querySelectorAll(".js-tour").forEach(function (v) {
+        v.muted = true;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { v.controls = true; return; }
+        new IntersectionObserver(function (entries) {
+          if (entries[entries.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+          else v.pause();
+        }, { threshold: 0.25 }).observe(v);
+      });
 
       // Table of contents: highlight the section in view
       var links = {};
