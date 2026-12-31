@@ -8,7 +8,7 @@
   <link rel="icon" href="images/heart.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Courier+Prime&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Courier+Prime&family=Figtree:wght@400;500;600;700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add("js")</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -54,19 +54,19 @@
         <dl class="reveal cs-overview__grid">
           <div>
             <dt class="cs-label">Role</dt>
-            <dd>Solo: research, design, front end, back end</dd>
+            <dd>UX research, product design, and software engineering (front end and back end)</dd>
           </div>
           <div>
             <dt class="cs-label">Timeline</dt>
-            <dd>v1: May – August 2026<br>Redesign: December 2026</dd>
+            <dd>v1: March – August 2026<br>Redesign: December 2026</dd>
           </div>
           <div>
             <dt class="cs-label">Tools</dt>
             <dd>Claude Design, Claude Code, JavaScript, Vercel, Postgres (Neon), Pusher, Google Places API, Claude API</dd>
           </div>
           <div>
-            <dt class="cs-label">Outcome</dt>
-            <dd>A <a href="https://forknife-it.vercel.app" target="_blank" rel="noopener">live app</a>, redesigned end to end</dd>
+            <dt class="cs-label">Links</dt>
+            <dd><a href="https://forknife-it.vercel.app/" target="_blank" rel="noopener">Live app</a> · <a href="https://github.com/sharinimrao/FedUp" target="_blank" rel="noopener">Code</a></dd>
           </div>
         </dl>
       </div>
@@ -77,9 +77,13 @@
       <nav class="cs-toc" aria-label="On this page">
         <ol>
           <li><a href="#problem">Problem</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#define">Define</a></li>
+          <li><a href="#ideation">Ideation</a></li>
+          <li><a href="#sketches">Lo-fi sketches</a></li>
           <li><a href="#v1">Version 1</a></li>
           <li><a href="#audit">What wasn't working</a></li>
-          <li><a href="#look">A new look</a></li>
+          <li><a href="#look">Visual direction</a></li>
           <li><a href="#decisions">Key decisions</a></li>
           <li><a href="#hood">Under the hood</a></li>
           <li><a href="#next">Next steps</a></li>
@@ -94,14 +98,296 @@
             <p class="cs-label">01 The problem</p>
             <h2 class="cs-h2">Deciding where to eat as a group takes way too long.</h2>
             <p>Someone asks "where do you want to go?", everyone says "idk, anything," and 20 minutes later you end up at the usual place.</p>
-            <p>I kept running into this with my friends, especially somewhere new. Most apps help one person search. None of them help a group actually agree.</p>
+            <p>I kept running into this with my friends, especially somewhere new. Most apps help one person search. None of them help a group actually agree. And when I wanted to discover new restaurants, apps like Google Maps and Beli had plenty of options, but I had to sort through them myself, and I kept hitting option fatigue.</p>
             <p class="cs-callout">How might we help a group of friends agree on a restaurant in minutes, with everyone getting a say?</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="research">
+          <div class="cs-text">
+            <p class="cs-label">02 Research</p>
+            <h2 class="cs-h2">Everyone wants a say, but nobody wants to be the one who decides.</h2>
+            <p>Before redesigning, I checked whether the problem was just mine.</p>
+            <h3 class="cs-h3">Desk research</h3>
+            <ul class="cs-list">
+              <li><strong><a class="cs-link" href="https://www.ama.org/2021/04/27/where-do-you-want-to-go-for-dinner-the-true-costs-of-attempting-to-seem-easygoing/" target="_blank" rel="noopener">Where Do You Want to Go for Dinner?</a></strong> (Journal of Marketing Research, 2020): when one person asks "where do you want to go?", they want a real answer, but the other person usually says "anywhere is fine." That gap makes group decisions harder, and people share preferences more when the asker says they don't like deciding either.</li>
+              <li><strong><a class="cs-link" href="https://www.eurekalert.org/news-releases/723402" target="_blank" rel="noopener">Why You Can't Decide What to Order for Lunch</a></strong> (Caltech, 2018): in a brain-scan study published in Nature Human Behaviour, people chose from sets of 6, 12 or 24 options. Brain activity peaked around 12, because each extra option adds effort to compare while the payoff of a better pick levels off. The lead researcher puts the sweet spot at roughly 8 to 15 options.</li>
+            </ul>
+            <p class="cs-callout"><span class="cs-label">Takeaway</span>Groups stall because no one wants to state a preference, and too many options make it worse. FedUp should ask everyone for a quick, low-pressure input, then show a short list instead of everything nearby. It's also why Pick for me went from 26 cuisine chips to 8 plus "More."</p>
+            <h3 class="cs-h3">User interviews</h3>
+            <p>To learn how people decide where to eat, I interviewed 2 young adults aged 18–25. I asked how they discover new places, how they choose when they don't know what they want, and how their friend groups make the call. Key questions:</p>
+            <ol class="cs-hmw">
+              <li>Tell me about the last time you and your friends had to pick somewhere to eat. How did it go?</li>
+              <li>Who usually ends up deciding, and how do you feel about that?</li>
+              <li>Walk me through how you found the last new restaurant you tried.</li>
+              <li>What makes it hard to agree? (diets, budget, distance, nobody wants to choose)</li>
+              <li>What do you do when there are too many options to look through?</li>
+            </ol>
+            <!-- [ADD: What I heard — 2–3 findings, each with a short quote] -->
+            <!-- [ADD: Survey — number of responses and 3 results] -->
+            <h3 class="cs-h3">What people use today</h3>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Tool</th><th>What it's good at</th><th>What it misses for groups</th></tr></thead>
+              <tbody>
+                <tr><td>Yelp</td><td>Reviews and search for one person</td><td>Nothing to help a group agree</td></tr>
+                <tr><td>Google Maps</td><td>Finding what's nearby</td><td>Sharing a list still means debating in chat</td></tr>
+                <tr><td>Beli</td><td>Ranking places you've been, seeing friends' picks</td><td>Built for tracking, not deciding together tonight</td></tr>
+                <tr><td>The group chat</td><td>Where the decision actually happens</td><td>No structure, so it drags on</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cs-text">
+            <h3 class="cs-h3">Competitive analysis</h3>
+            <p>Searching the App Store, I found more than a dozen "Tinder for restaurants" apps. Almost all share the same core: start a room, invite friends with a code or link, swipe on nearby spots, and get a match when everyone agrees. I compared two of them with FedUp, based on their App Store listings.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><td></td><th><a class="cs-link" href="https://apps.apple.com/us/app/where2eat-swipe-match/id6757765189" target="_blank" rel="noopener">Where2Eat</a></th><th><a class="cs-link" href="https://apps.apple.com/us/app/tonights-bite-happy-hour/id6757810400" target="_blank" rel="noopener">Tonight's Bite</a></th><th>FedUp</th></tr></thead>
+              <tbody>
+                <tr><td>Joining</td><td>Lobby with a link; friends can join from a browser, no account</td><td>Session with a code</td><td>Room code or link; guests join with just a name</td></tr>
+                <tr><td>How it learns what you want</td><td>Through swipes; cuisine filters are Premium</td><td>Filters for distance, price, minimum rating</td><td>Everyone adds cravings, a note and diet needs before swiping</td></tr>
+                <tr><td>Swipe choices</td><td>Like or skip</td><td>Yes, no or maybe</td><td>Like, pass, undo</td></tr>
+                <tr><td>Explains its picks</td><td>Not mentioned</td><td>Not mentioned</td><td>Claude writes "Why it fits" in Pick for me</td></tr>
+                <tr><td>When nobody agrees</td><td>Not mentioned</td><td>Not mentioned</td><td>Shows the closest spot, or swipe 6 more</td></tr>
+                <tr><td>After the match</td><td>Vote again between matches (Premium)</td><td>Menus, hours, directions</td><td>Directions and send to the group chat</td></tr>
+                <tr><td>Extras</td><td>Saved favorites (Premium)</td><td>Happy hour deals, saved favorites</td><td>Been There and Wish List lists, free</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cs-text">
+            <p><strong>What I took from it:</strong> the swipe-and-match idea is already common, so swiping alone isn't a reason to choose FedUp. The gap is before and after the swipe: none of these listings mention asking each person what they want, explaining a pick, or handling a group that doesn't agree. That's where FedUp focuses.</p>
+            <!-- [ADD: Testing the old version — where 1–2 friends got stuck in v1] -->
+            <h3 class="cs-h3">Synthesis: 3 themes</h3>
+            <p>I grouped my notes into six clusters, then pulled out three themes.</p>
+          </div>
+          <div class="cs-wide fb-board fb-board--2" role="group" aria-label="Affinity map grouping research into six clusters">
+            <section class="fb-group fb-group--green">
+              <h3 class="fb-title">“Anywhere is fine”</h3>
+              <p class="fb-text">Responders sidestep preferences, then one person ends up owning the choice anyway.</p>
+              <ul class="fb-notes">
+                <li>“I always say I'm fine with anything”</li>
+                <li>One person ends up deciding for everyone</li>
+                <li>People share more when the asker admits they hate deciding</li>
+                <li>Who usually decides in their group?</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--purple">
+              <h3 class="fb-title">Option overload</h3>
+              <p class="fb-text">Interest peaks around 12 options, then drops. Apps like Google Maps and Beli dump everything on you to sort yourself.</p>
+              <ul class="fb-notes">
+                <li>v1 had 26 cuisine chips on one screen</li>
+                <li>“I hit option fatigue looking for new places”</li>
+                <li>What do you do when there are too many choices?</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--teal">
+              <h3 class="fb-title">Discovering new places</h3>
+              <p class="fb-text">Hard to find new spots, especially in a new city. People fall back on familiar places instead of exploring.</p>
+              <ul class="fb-notes">
+                <li>People default to “the usual place”</li>
+                <li>Where do you find new restaurants? (TikTok, friends, Maps?)</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--yellow">
+              <h3 class="fb-title">Group friction</h3>
+              <p class="fb-text">Different diets, budgets, and distances. The group chat drags on with no structure.</p>
+              <ul class="fb-notes">
+                <li>Different diets and budgets in one group</li>
+                <li>The last group decision: how long did it take?</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--green">
+              <h3 class="fb-title">Gaps in competitors</h3>
+              <p class="fb-text">12+ swipe apps all run the same loop. None explain why a place fits, and there's no fallback when nobody matches.</p>
+              <ul class="fb-notes">
+                <li>Only swipes or filters, no “what are you craving?”</li>
+                <li>No explanation for picks</li>
+                <li>No plan when nobody matches</li>
+                <li>AI picks locked behind a paywall</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--blue">
+              <h3 class="fb-title">What people want</h3>
+              <p class="fb-text">People want a decision in minutes, not a 20-minute chat, with a short list, a reason, and a clear next step.</p>
+              <ul class="fb-notes">
+                <li>Fast: minutes, not a 20-minute chat</li>
+                <li>Everyone gets a say, low pressure</li>
+                <li>A short list, not everything nearby</li>
+                <li>Know why a place fits</li>
+                <li>A clear next step: directions, tell the group</li>
+              </ul>
+            </section>
+          </div>
+          <ol class="cs-wide cs-insights">
+            <li class="cs-insight">
+              <span class="cs-insight__num">01</span>
+              <p class="cs-insight__text">Nobody wants to be the one who decides.</p>
+              <p class="cs-insight__note">People say "anywhere is fine" to seem easygoing, which leaves one person stuck choosing.</p>
+              <p class="cs-insight__note"><strong>Design response:</strong> every friend gives a quick, low-pressure input (a few craving chips and an optional note) instead of a full opinion.</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">02</span>
+              <p class="cs-insight__text">Too many options stall the decision.</p>
+              <p class="cs-insight__note">Choice overload sets in past roughly 8–15 options, and today's apps leave the sorting to you.</p>
+              <p class="cs-insight__note"><strong>Design response:</strong> a short, ranked list and only 8 cuisine chips plus "More."</p>
+            </li>
+            <li class="cs-insight">
+              <span class="cs-insight__num">03</span>
+              <p class="cs-insight__text">Swiping alone doesn't settle it.</p>
+              <p class="cs-insight__note">Competitors stop at the match. Groups still need to know why a place fits, and what to do when nobody agrees.</p>
+              <p class="cs-insight__note"><strong>Design response:</strong> Claude's "Why it fits" line, a closest-match fallback, and directions plus a group-chat share at the end.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="cs-section" id="define">
+          <div class="cs-text">
+            <p class="cs-label">03 Define</p>
+            <h2 class="cs-h2">Groups need a fast way to weigh in and land on one place.</h2>
+            <p class="cs-callout"><span class="cs-label">Problem statement</span>Friend groups of 18–25 year olds spend too long deciding where to eat, often ending up at the usual place. Nobody wants to be the one who picks, everyone's needs (diet, budget, distance) live in their heads, and search apps hand them dozens of options to sort through alone. They need a fast way for everyone to weigh in and land on one place the whole group is happy with.</p>
+            <h3 class="cs-h3">How might we…</h3>
+            <ol class="cs-hmw">
+              <li>…get everyone's input without anyone having to be "the decider"?</li>
+              <li>…turn dozens of nearby options into a short list a group can agree on?</li>
+              <li>…help a group trust a pick, and know what to do when nobody agrees?</li>
+            </ol>
+            <h3 class="cs-h3">Design goals</h3>
+            <ul class="cs-list">
+              <li>Getting to a match takes minutes, not a long group chat.</li>
+              <li>Every person's cravings and diet count, with very little effort.</li>
+              <li>Every result comes with a reason and a clear next step.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-section" id="ideation">
+          <div class="cs-text">
+            <p class="cs-label">04 Ideation</p>
+            <h2 class="cs-h2">Three questions, 25 ideas, one core flow.</h2>
+            <h3 class="cs-h3">HMW brainstorm + dot voting</h3>
+            <p>I brainstormed 8 to 9 ideas for each How Might We, then dot-voted on the ones that best answered the research. Stars mark my votes.</p>
+          </div>
+          <div class="cs-wide fb-board fb-board--3" role="group" aria-label="HMW brainstorm with dot votes">
+            <section class="fb-group fb-group--teal">
+              <h3 class="fb-title">Getting everyone's input</h3>
+              <p class="fb-text">How might we get everyone's input without anyone having to be “the decider”?</p>
+              <ul class="fb-notes">
+                <li>Each person picks 3 craving chips before swiping<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Optional “anything else?” note (“something spicy”)<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Diet needs pulled from your profile automatically<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Anonymous votes, so no one feels judged</li>
+                <li>A “veto one cuisine” card for each person</li>
+                <li>Rotate who's the host each time</li>
+                <li>The app suggests a cuisine, everyone thumbs up or down</li>
+                <li>A mood slider: cheap and quick ↔ sit-down treat</li>
+                <li>Guest join with just a name<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--blue">
+              <h3 class="fb-title">Narrowing the options</h3>
+              <p class="fb-text">How might we turn dozens of nearby options into a short list a group can agree on?</p>
+              <ul class="fb-notes">
+                <li>Show only 12 spots per room<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>8 cuisine chips + “More” instead of 26<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Rank by the group's combined cravings</li>
+                <li>Hide places that break anyone's diet<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Budget and distance as 2 simple toggles</li>
+                <li>“Open now” only by default</li>
+                <li>Weight review count so hidden gems can compete</li>
+                <li>A shuffle button for a fresh set</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--purple">
+              <h3 class="fb-title">Building trust in the pick</h3>
+              <p class="fb-text">How might we help a group trust a pick, and know what to do when nobody agrees?</p>
+              <ul class="fb-notes">
+                <li>A Claude “Why it fits” line on each card<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Show who liked each spot</li>
+                <li>No match → show closest spot (“3 of 4 liked it”)<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>“Swipe 6 more” round</li>
+                <li>Quick tiebreaker vote between the top 2<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>“Finish without them” if someone leaves<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Directions + “send to group chat” after the match<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+                <li>Undo for accidental swipes<span class="fb-star" role="img" aria-label="Voted for">★</span></li>
+              </ul>
+            </section>
+          </div>
+          <div class="cs-text">
+            <h3 class="cs-h3">Impact vs. effort</h3>
+            <p>I placed the top ideas on a 2x2 to decide what to build now and what to save for later.</p>
+          </div>
+          <div class="cs-wide fb-matrix" role="group" aria-label="Impact vs. effort matrix">
+            <p class="fb-axis fb-axis--y" aria-hidden="true">Impact →</p>
+            <div class="fb-board fb-board--2">
+            <section class="fb-group fb-group--teal">
+              <h3 class="fb-title">Quick wins <span>high impact, low effort</span></h3>
+              <ul class="fb-notes">
+                <li>Undo accidental swipes</li>
+                <li>Directions + share to group chat</li>
+                <li>Show 10 spots per room</li>
+                <li>Budget &amp; distance toggles</li>
+                <li>8 chips + “More”</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--teal">
+              <h3 class="fb-title">Big bets <span>high impact, high effort</span></h3>
+              <ul class="fb-notes">
+                <li>Everyone adds cravings before swiping</li>
+                <li>Claude “Why it fits” on Pick for me</li>
+                <li>Closest match + swipe 6 more</li>
+                <li>Guest join with just a name</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--grey">
+              <h3 class="fb-title">Fill-ins <span>low impact, low effort</span></h3>
+              <ul class="fb-notes">
+                <li>Shuffle button</li>
+                <li>“Open now” by default</li>
+                <li>Show who liked each spot</li>
+              </ul>
+            </section>
+            <section class="fb-group fb-group--grey">
+              <h3 class="fb-title">Skip for now <span>low impact, high effort</span></h3>
+              <ul class="fb-notes">
+                <li>Rotating host</li>
+                <li>Mood slider</li>
+                <li>Anonymous veto cards</li>
+                <li>Tiebreaker vote</li>
+              </ul>
+            </section>
+            </div>
+            <p class="fb-axis fb-axis--x" aria-hidden="true">Effort →</p>
+          </div>
+          <div class="cs-text">
+            <h3 class="cs-h3">Developing the solution</h3>
+            <p>The quick wins and big bets added up to one core flow: start a room, let everyone add their cravings, swipe on a short list of 10 spots, and land on a match with a clear next step.</p>
+            <p>I kept the swipe that people already know from dating apps, since it's fast and fun, and focused my effort on the parts competitors skip: what happens before the swipe (everyone's input) and after it (a fallback when nobody agrees, and directions). Ideas like a rotating host and veto cards went into the "skip for now" pile, because they added steps without solving a problem I saw in the research.</p>
+          </div>
+        </section>
+
+        <section class="cs-section" id="sketches">
+          <div class="cs-text">
+            <p class="cs-label">05 Lo-fi sketches</p>
+            <h2 class="cs-h2">Four screens, and one person doing all the choosing.</h2>
+            <p>My first sketches mapped four screens: a home page with two paths (Pick for me and Group pick), a filter screen, the group room with a swipeable restaurant card, and a profile.</p>
+          </div>
+          <div class="cs-wide cs-phones">
+            <figure class="cs-fig"><p class="cs-label">Main page</p><img class="cs-zoom" src="images/fedup/sketch-home.webp" alt="Sketch of the main page: What's your next big eats, two large cards and a bottom nav bar" loading="lazy" width="760" height="1480"></figure>
+            <figure class="cs-fig"><p class="cs-label">Selection</p><img class="cs-zoom" src="images/fedup/sketch-group.webp" alt="Sketch of the group pick filters: location, preferences, quick options, what sounds good and dietary" loading="lazy" width="760" height="1480"></figure>
+            <figure class="cs-fig"><p class="cs-label">Group pick room</p><img class="cs-zoom" src="images/fedup/sketch-room.webp" alt="Sketch of the group room: room code, share, counts for here, swiped and matches, and a restaurant card" loading="lazy" width="760" height="1480"></figure>
+            <figure class="cs-fig"><p class="cs-label">Profile</p><img class="cs-zoom" src="images/fedup/sketch-profile.webp" alt="Sketch of the profile page: photo, edit profile, three menu rows and log out" loading="lazy" width="760" height="1480"></figure>
+          </div>
+          <div class="cs-text">
+            <p><strong>What changed after the research:</strong> the selection screen asked one person (the host) for every filter: location, preferences, quick options, cuisines and diet. In the redesign, the host only sets location, price and distance, and each friend adds their own cravings.</p>
+            <p>The room kept the card-and-swipe layout but gained undo and an ending for when nobody matches. Pick for me results gained a "Why it fits" line.</p>
           </div>
         </section>
 
         <section class="cs-section" id="v1">
           <div class="cs-text">
-            <p class="cs-label">02 Version 1: the summer build</p>
+            <p class="cs-label">06 Version 1: the summer build</p>
             <h2 class="cs-h2">Two modes, built across 23 commits.</h2>
             <ul class="cs-list">
               <li><strong>Pick for me:</strong> tell it your craving, price and distance, and get a short list of real spots instead of endless scrolling.</li>
@@ -119,7 +405,7 @@
 
         <section class="cs-section" id="audit">
           <div class="cs-text">
-            <p class="cs-label">03 What wasn't working</p>
+            <p class="cs-label">07 What wasn't working</p>
             <h2 class="cs-h2">Looking at v1 again in December, the problems were mostly UX, not code.</h2>
           </div>
           <div class="cs-text cs-table-wrap fu-audit">
@@ -139,26 +425,113 @@
 
         <section class="cs-section" id="look">
           <div class="cs-text">
-            <p class="cs-label">04 A new look, built from my logo</p>
-            <h2 class="cs-h2">The logo was the one thing I loved about v1, so I built around it.</h2>
-            <p>I hand-drew the FedUp logo, a plate of spaghetti twirled up into the "d."</p>
+            <p class="cs-label">08 Visual direction</p>
+            <h2 class="cs-h2">FedUp Design Palette</h2>
+            <p>The logo was the one thing I loved about v1, so I built around it. I hand-drew it, with a plate of spaghetti twirled up into the "d," then reset "Fe" and "Up" in Bagel Fat One, a chunky, friendly font that matches the drawing.</p>
           </div>
           <div class="cs-wide cs-pair fu-logos">
             <figure class="cs-fig"><div class="fu-logo fu-logo--v1"><img src="images/fedup/logo-v1.webp" alt="Version 1 FedUp logo: outlined cream letters with a hand-drawn plate of spaghetti as the d" loading="lazy" width="803" height="475"></div><figcaption>Before: v1 logo</figcaption></figure>
             <figure class="cs-fig"><div class="fu-logo"><div class="fu-badge" role="img" aria-label="New FedUp logo: cream letters on an orange badge, with the same spaghetti d"><span aria-hidden="true">Fe</span><img src="images/fedup/spaghetti.webp" alt="" width="348" height="220"><span aria-hidden="true">Up</span></div></div><figcaption>After: same spaghetti, new letters</figcaption></figure>
           </div>
+          <div class="cs-wide lp lp--fedup">
+            <div class="lp__head">
+              <img class="lp__logo" src="images/fedup/spaghetti.webp" alt="" loading="lazy" width="348" height="220">
+              <p class="lp__intro">Color, type and logo for FedUp</p>
+            </div>
+            <section class="lp-card lp-card--wide">
+              <h3 class="lp-card__title"><span class="lp-card__num">01</span>Color</h3>
+              <p class="lp-card__sub">Each color's job in the app</p>
+              <div class="lp-color-row">
+                <ul class="lp-strips">
+                  <li><span class="lp-strip" style="background:#D8631F"></span><span class="lp-strips__hex">#D8631F</span></li>
+                  <li><span class="lp-strip" style="background:#FFBB33"></span><span class="lp-strips__hex">#FFBB33</span></li>
+                  <li><span class="lp-strip" style="background:#22160F"></span><span class="lp-strips__hex">#22160F</span></li>
+                  <li><span class="lp-strip" style="background:#5E5E5E"></span><span class="lp-strips__hex">#5E5E5E</span></li>
+                  <li><span class="lp-strip" style="background:#FFF6E3"></span><span class="lp-strips__hex">#FFF6E3</span></li>
+                  <li><span class="lp-strip" style="background:#F4F4F4"></span><span class="lp-strips__hex">#F4F4F4</span></li>
+                  <li><span class="lp-strip" style="background:#FFFFFF"></span><span class="lp-strips__hex">#FFFFFF</span></li>
+                </ul>
+                <div class="lp-preview lp-preview--phones" role="img" aria-label="The palette in use on the home, Pick for me and match screens">
+                  <img src="images/fedup/home.webp" alt="" loading="lazy" width="786" height="1704">
+                  <img src="images/fedup/solo.webp" alt="" loading="lazy" width="786" height="1704">
+                  <img src="images/fedup/match.webp" alt="" loading="lazy" width="786" height="1704">
+                </div>
+              </div>
+              <ul class="lp-uses">
+                <li><span class="lp-dot" style="background:#D8631F"></span><span><span class="lp-uses__name">Mandarin</span><span class="lp-uses__hex">#D8631F</span><span class="lp-uses__use">Logo badge, main group card, progress</span></span></li>
+                <li><span class="lp-dot" style="background:#FFBB33"></span><span><span class="lp-uses__name">Electricity</span><span class="lp-uses__hex">#FFBB33</span><span class="lp-uses__use">Pick for me card, selected chips, match screen</span></span></li>
+                <li><span class="lp-dot" style="background:#22160F"></span><span><span class="lp-uses__name">Espresso</span><span class="lp-uses__hex">#22160F</span><span class="lp-uses__use">Text, main buttons</span></span></li>
+                <li><span class="lp-dot" style="background:#5E5E5E"></span><span><span class="lp-uses__name">Gray</span><span class="lp-uses__hex">#5E5E5E</span><span class="lp-uses__use">Secondary text</span></span></li>
+                <li><span class="lp-dot" style="background:#FFF6E3"></span><span><span class="lp-uses__name">Cream</span><span class="lp-uses__hex">#FFF6E3</span><span class="lp-uses__use">Logo lettering, icon fills</span></span></li>
+                <li><span class="lp-dot" style="background:#F4F4F4"></span><span><span class="lp-uses__name">Surface</span><span class="lp-uses__hex">#F4F4F4</span><span class="lp-uses__use">Inputs, chips, list rows</span></span></li>
+                <li><span class="lp-dot" style="background:#FFFFFF"></span><span><span class="lp-uses__name">White</span><span class="lp-uses__hex">#FFFFFF</span><span class="lp-uses__use">Background</span></span></li>
+              </ul>
+            </section>
+            <section class="lp-card">
+              <h3 class="lp-card__title"><span class="lp-card__num">02</span>Type</h3>
+              <p class="lp-card__sub">Instrument Sans stays quiet so the logo gets to be the fun part</p>
+              <ul class="lp-types">
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-family:'Bagel Fat One',var(--sans);font-size:40px;line-height:48px">PSTA</span>
+                  <span class="lp-type__spec"><strong>Bagel Fat One</strong> 40</span>
+                  <span class="lp-type__use">Logo, room codes</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:44px;line-height:45px;font-weight:700">Display</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 44 / 45</span>
+                  <span class="lp-type__use">Home question</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:38px;line-height:40px;font-weight:700">Page title</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 38 / 40</span>
+                  <span class="lp-type__use">Pick for me, match screen</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:32px;line-height:35px;font-weight:700">Title</span>
+                  <span class="lp-type__spec"><strong>Bold</strong> 32 / 35</span>
+                  <span class="lp-type__use">Screen titles</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:16px;line-height:24px;font-weight:600">Button</span>
+                  <span class="lp-type__spec"><strong>SemiBold</strong> 16 / 24</span>
+                  <span class="lp-type__use">Main buttons</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:16px;line-height:24px;font-weight:400">Body</span>
+                  <span class="lp-type__spec"><strong>Regular</strong> 16 / 24</span>
+                  <span class="lp-type__use">Supporting text</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:15px;line-height:22px;font-weight:600">Label</span>
+                  <span class="lp-type__spec"><strong>SemiBold</strong> 15 / 22</span>
+                  <span class="lp-type__use">Field labels</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample" style="font-size:14px;line-height:20px;font-weight:400">Detail</span>
+                  <span class="lp-type__spec"><strong>Regular</strong> 14 / 20</span>
+                  <span class="lp-type__use">Hours, distance, reviews</span>
+                </li>
+              </ul>
+            </section>
+            <section class="lp-card">
+              <h3 class="lp-card__title"><span class="lp-card__num">03</span>Logo</h3>
+              <p class="lp-card__sub">Built around my hand-drawn spaghetti</p>
+              <div class="lp-motifs">
+                <div>
+                  <div class="lp-motif lp-motif--badge"><div class="fu-badge" role="img" aria-label="FedUp logo"><span aria-hidden="true">Fe</span><img src="images/fedup/spaghetti.webp" alt="" width="348" height="220"><span aria-hidden="true">Up</span></div></div>
+                  <p class="lp-motif__name">Logo badge</p>
+                  <p class="lp-motif__use">Top of the home, room and match screens</p>
+                </div>
+                <div>
+                  <div class="lp-motif lp-motif--hands"><img src="images/fedup/spaghetti.webp" alt="Hand-drawn plate of spaghetti being twirled up by a fork" loading="lazy" width="348" height="220"></div>
+                  <p class="lp-motif__name">Spaghetti "d"</p>
+                  <p class="lp-motif__use">Group card, loading and match screens</p>
+                </div>
+              </div>
+            </section>
+          </div>
           <div class="cs-text">
-            <p><strong>Logo.</strong> I kept my spaghetti "d" and reset "Fe" and "Up" in Bagel Fat One, a chunky, friendly font that matches the drawing.</p>
-            <p><strong>Color.</strong> Mandarin and Electricity both come from a Mediterranean street-market palette I saved.</p>
-            <table class="cs-table cs-table--colors">
-              <thead><tr><th>Color</th><th>Hex</th><th>Used for</th></tr></thead>
-              <tbody>
-                <tr><td><span class="cs-swatch" style="background:#D8631F"></span>Mandarin</td><td class="mono">#D8631F</td><td>Logo badge and the main group card</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#FFBB33"></span>Electricity</td><td class="mono">#FFBB33</td><td>Highlights and matches</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#22160F"></span>Espresso</td><td class="mono">#22160F</td><td>Text and buttons, on plain white</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Type.</strong> Instrument Sans for everything else. It stays quiet so the logo gets to be the fun part.</p>
+            <p>Mandarin and Electricity both come from a Mediterranean street-market palette I saved.</p>
             <p><strong>Shape.</strong> No outlines or hard shadows. Soft rounded cards, pill buttons, and a floating nav bar.</p>
             <p>I explored four directions with Claude Design, then chose and refined one. I dropped the beige backgrounds and the first font I tried because they felt generic, like every other AI-made app.</p>
           </div>
@@ -172,7 +545,7 @@
 
         <section class="cs-section" id="decisions">
           <div class="cs-text">
-            <p class="cs-label">05 Key UX decisions</p>
+            <p class="cs-label">09 Key UX decisions</p>
             <h2 class="cs-h2">Every decision was about getting a group to "yes" faster.</h2>
           </div>
           <div class="cs-wide cs-decisions cs-decisions--2">
@@ -217,6 +590,11 @@
             </article>
             <article class="cs-decision">
               <p class="cs-decision__num">Decision 6</p>
+              <h3 class="cs-decision__title">Undo an accidental swipe</h3>
+              <p class="cs-decision__text">Swiping is fast, so it&#39;s easy to slip. One tap on undo brings back your last card and takes back the vote, so a slip doesn&#39;t count for or against a place.</p>
+            </article>
+            <article class="cs-decision fu-span">
+              <p class="cs-decision__num">Decision 7</p>
               <h3 class="cs-decision__title">Small motion, so it feels alive</h3>
               <p class="cs-decision__text">Cards tilt and fly off as you swipe, the match screen drops in the spaghetti with confetti, and buttons give a little press. Everything respects reduced-motion settings.</p>
             </article>
@@ -230,7 +608,7 @@
 
         <section class="cs-section" id="hood">
           <div class="cs-text">
-            <p class="cs-label">06 Under the hood</p>
+            <p class="cs-label">10 Under the hood</p>
             <h2 class="cs-h2">When I came back to the app, rooms and search were both broken.</h2>
             <p>Fixing them shaped a few product decisions.</p>
             <ul class="cs-list">
@@ -244,7 +622,7 @@
 
         <section class="cs-section" id="next">
           <div class="cs-text">
-            <p class="cs-label">07 Where it stands and next steps</p>
+            <p class="cs-label">11 Where it stands and next steps</p>
             <h2 class="cs-h2">The redesign is live. Next, I need to watch real groups use it.</h2>
             <p>You can try it at <a class="cs-link" href="https://forknife-it.vercel.app" target="_blank" rel="noopener">forknife-it.vercel.app</a>. I want real testing data before I make claims about speed or usage, so here's the plan:</p>
             <ul class="cs-list">
@@ -258,7 +636,7 @@
 
         <section class="cs-section" id="learned">
           <div class="cs-text">
-            <p class="cs-label">08 What I learned</p>
+            <p class="cs-label">12 What I learned</p>
             <h2 class="cs-h2">Design for the friend with the least patience.</h2>
             <p><strong>Use AI where it helps the decision, not everywhere.</strong> I removed Claude in v1 because it wasn't earning its place, then brought it back for one job: explaining why a pick fits what you asked for.</p>
             <p><strong>A group app has to work for the least-invested person.</strong> The friend who joins from a link with no account and no patience is the real user.</p>

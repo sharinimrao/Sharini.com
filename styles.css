@@ -1345,4 +1345,48 @@ figure { margin: 0; }
   .lf-flow { grid-template-columns: minmax(0, 1fr); }
   .lf-col + .lf-col::before { content: "↓"; top: -32px; left: 0; width: 100%; transform: none; }
 }
-.cs--lotus .cs-text + .cs-table-wrap, .cs--lotus .cs-table-wrap + .cs-text { margin-top: 28px; }
+.cs--lotus .cs-text + .cs-table-wrap, .cs--lotus .cs-table-wrap + .cs-text, .cs--fedup .cs-text + .cs-table-wrap, .cs--fedup .cs-table-wrap + .cs-text { margin-top: 28px; }
+
+/* FedUp: FigJam boards (affinity map, how might we, impact vs. effort) rebuilt at a readable size */
+.fu-span { grid-column: 1 / -1; }
+.fb-board { display: grid; gap: 16px; }
+.fb-board--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fb-board--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fb-group { --board: #f4fffd; --note: #c2f3ed; padding: 24px; border-radius: 16px; background: var(--board); border: 1px solid var(--note); }
+.fb-group--green { --board: #effff0; --note: #c0eec2; }
+.fb-group--purple { --board: #f7f4ff; --note: #d2bffb; }
+.fb-group--yellow { --board: #fffcf0; --note: #fbe3a2; }
+.fb-group--blue { --board: #f5fbff; --note: #b2d9ff; }
+.fb-group--grey { --board: #f6f6f6; --note: #e3e3e3; }
+.fb-title { font-weight: 600; font-size: 20px; line-height: 28px; }
+.fb-title span { display: block; font-weight: 400; font-size: 16px; line-height: 24px; }
+.fb-text { margin-top: 8px; font-size: 16px; line-height: 24px; }
+.fb-notes { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px; }
+.fb-notes li { display: flex; flex-direction: column; justify-content: space-between; min-height: 116px; padding: 12px; background: var(--note); box-shadow: 0 3px 6px rgba(0, 0, 0, .1); font-size: 16px; line-height: 22px; overflow-wrap: break-word; }
+.fb-star { align-self: flex-end; margin-top: 4px; color: #ffbb33; font-size: 24px; line-height: 24px; -webkit-text-stroke: 4px #fff; paint-order: stroke fill; }
+.fb-matrix { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
+.fb-axis { font-weight: 600; font-size: 16px; line-height: 24px; text-align: center; }
+.fb-axis--y { writing-mode: vertical-rl; transform: rotate(180deg); }
+.fb-axis--x { grid-column: 2; }
+@media (max-width: 760px) {
+  .fb-board--2, .fb-board--3 { grid-template-columns: minmax(0, 1fr); }
+  .fb-group { padding: 20px; }
+  .fb-matrix { grid-template-columns: minmax(0, 1fr); }
+  .fb-axis { display: none; }
+}
+.cs--fedup .cs-insight__note strong { font-weight: 600; color: var(--ink); }
+
+/* FedUp palette board: same layout as Laya and Skin Twins */
+.lp--fedup { background: #fff6e3; color: #22160f; }
+.lp--fedup, .lp--fedup .lp__intro, .lp--fedup .lp-card__title, .lp--fedup .lp-uses__name, .lp--fedup .lp-motif__name { font-family: "Instrument Sans", var(--sans); }
+.lp--fedup .lp__intro, .lp--fedup .lp-card__title { font-weight: 700; }
+.lp--fedup .lp-uses__name, .lp--fedup .lp-motif__name { font-weight: 600; }
+.lp--fedup .lp-card { box-shadow: 0 2px 10px rgba(34, 22, 15, .08); }
+.lp--fedup .lp-card__num, .lp--fedup .lp-type__spec strong { color: #b54f14; }
+.lp--fedup .lp-type__spec strong { font-weight: 600; }
+.lp--fedup .lp-type + .lp-type { border-top-color: #e6ddd0; }
+.lp--fedup .lp-preview--phones { background: #d8631f; }
+.lp-motif--badge { display: flex; align-items: center; justify-content: center; height: 200px; background: #f4f4f4; }
+.lp-motif--badge .fu-badge { font-size: 56px; }
+.lp-motif--badge .fu-badge img { position: relative; z-index: 1; width: auto; max-width: none; height: .84em; margin: 0 -.62em 0 -.02em; }
+.lp--fedup .lp-motif--hands { background: #f4f4f4; }
