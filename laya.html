@@ -8,7 +8,7 @@
   <link rel="icon" href="images/heart.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Figtree:wght@400;500;600&family=Josefin+Sans&family=Lato&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add("js")</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -38,8 +38,8 @@
         <h1 class="reveal cs-hero__title">Laya at Berkeley</h1>
         <p class="reveal cs-hero__lede">Laya is UC Berkeley's Carnatic (South Indian classical) music club. I designed and launched its first website in 2 days, so sponsors, donors, partners and new members could finally find it.</p>
         <div class="reveal cs-tldr">
-          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Laya had no working website, and recruiting, bookings, and donations all ran through Instagram DMs. I interviewed 5 people across the club's audiences, then designed and launched a 4-page site that gives each group one clear next step: auditions, booking, donating, or sponsoring. The board now has one link to send to sponsors and donors.</p>
-          <img class="cs-tldr__img cs-bordered" src="images/laya/final-index-full.webp" alt="Top of the final Laya at Berkeley Home page" width="960" height="2547">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Laya had no working website, and recruiting, bookings, and donations all ran through Instagram DMs. Potential donors had no way to know about the club or what they were donating for. I interviewed 5 people across the club's audiences, then designed and launched a 4-page site that gives each group one clear next step: auditions, booking, donating, or sponsoring.</p>
+          <video class="cs-tldr__img cs-bordered js-tour" src="images/laya/pages-scroll.mp4" poster="images/laya/pages-scroll-poster.webp" width="1120" height="700" muted loop playsinline preload="none" aria-label="Scrolling through the four pages of the Laya at Berkeley site: Home, About, Collaborate and Support"></video>
         </div>
       </div>
     </section>
@@ -80,10 +80,6 @@
               </ul>
             </dd>
           </div>
-          <div class="cs-overview__full">
-            <dt class="cs-label">Constraint</dt>
-            <dd>The board needed a link to send to sponsors within days, so I scoped tightly. I launched the essentials and pushed the calendar, member login, and newsletter to later.</dd>
-          </div>
         </dl>
       </div>
     </section>
@@ -111,8 +107,8 @@
         <section class="cs-section" id="final">
           <div class="cs-text">
             <p class="cs-label">01 Final design</p>
-            <h2 class="cs-h2">Four pages, on desktop and mobile, live on Vercel.</h2>
-            <p>The final site has 4 pages (Home, About, Collaborate, Support) on desktop and mobile, built from my Figma frames and live on Vercel.</p>
+            <h2 class="cs-h2">Web app compatible with desktop and mobile, live on Vercel.</h2>
+            <p>The final site has 4 pages (Home, About, Collaborate, Support), built from my Figma frames.</p>
             <ul class="cs-list">
               <li><strong>Home:</strong> a full-bleed group photo with three paths (Support, Auditions, Book Us), a teal highlights strip, and previews of every page.</li>
               <li><strong>About:</strong> what Carnatic music is, the club story, the board, culture, and the Auditions banner.</li>
@@ -144,7 +140,6 @@
               <ul class="cs-list">
                 <li><a class="cs-link" href="#ai">Launched in 2 days with Figma → Figma MCP → Claude Code</a></li>
                 <li><a class="cs-link" href="#design-system">Built a design system: 5 components, each tied to a research insight</a></li>
-                <li><a class="cs-link" href="#audit">Audit found 8 inconsistencies between Figma and the live code</a></li>
               </ul>
             </div>
           </div>
@@ -154,7 +149,7 @@
         <section class="cs-section" id="problem">
           <div class="cs-text">
             <p class="cs-label">02 Problem</p>
-            <h2 class="cs-h2">Laya's website was down, so the club lived in an Instagram bio.</h2>
+            <h2 class="cs-h2">Laya had no working website and no way to communicate their brand and purpose, especially to potential donors.</h2>
             <p>Laya's old website, laya.berkeley.edu, no longer loads; it only shows "The site is experiencing technical difficulties." Even when it worked, it was hard to maintain and the UI wasn't intuitive.</p>
             <p>So Laya lived on Instagram (1,016 followers) and a link list in its bio. Recruiting, gig bookings, donations and sponsor outreach all depended on word of mouth and DMs, and donors and sponsors who aren't on Instagram couldn't find the club at all.</p>
           </div>
@@ -310,7 +305,7 @@
         <section class="cs-section" id="ideation">
           <div class="cs-text">
             <p class="cs-label">05 Ideation</p>
-            <h2 class="cs-h2">With 2 days, I scoped hard: one page per audience.</h2>
+            <h2 class="cs-h2">It was clear that the web page would have 4 main purposes, one per target audience.</h2>
             <p>One page per audience, plus a Home page that previews each one.</p>
             <p><strong>Sitemap.</strong> Home previews About, Collaborate and Support, and each has its own page. About covers what Carnatic music is, the club story, the board and culture. Collaborate covers past performances, videos, upcoming events and booking. Support covers donor impact, the Berkeley Crowdfunding link and sponsor tiers. The footer holds contact, Instagram and the OCF disclaimer.</p>
           </div>
@@ -360,37 +355,101 @@
         <section class="cs-section" id="visual">
           <div class="cs-text">
             <p class="cs-label">06 Visual direction</p>
-            <h2 class="cs-h2">A palette, type and motifs that feel like Laya.</h2>
-            <p>Every color comes from Laya's existing mandala logo, so the site feels like the club and not a template.</p>
+            <h2 class="cs-h2">Laya Website Design Palette</h2>
+            <p>Every color came from Laya's existing logo because it made the website feel more cohesive and adhered to the brand.</p>
           </div>
-          <div class="cs-text cs-table-wrap">
-            <table class="cs-table cs-table--colors">
-              <thead><tr><th>Color</th><th>Hex</th><th>Use</th></tr></thead>
-              <tbody>
-                <tr><td><span class="cs-swatch" style="background:#317C6E"></span>Mandala Teal</td><td class="mono">#317C6E</td><td>Primary buttons, links</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#923729"></span>Brick Red</td><td class="mono">#923729</td><td>Secondary buttons, highlights</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#3F1F15"></span>Deep Brown</td><td class="mono">#3F1F15</td><td>Dark sections</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#845436"></span>Copper</td><td class="mono">#845436</td><td>Footer, dividers, icons</td></tr>
-                <tr><td><span class="cs-swatch" style="background:#909A74"></span>Sage</td><td class="mono">#909A74</td><td>Soft section backgrounds</td></tr>
-                <tr><td><span class="cs-swatch cs-swatch--light" style="background:#F8F4EF"></span>Off-white</td><td class="mono">#F8F4EF</td><td>Page background</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Type.</strong> Marcellus for headings (classical, slightly carved), Josefin Sans for uppercase labels and nav, and Lato for body text.</p>
-            <p><strong>Motifs.</strong> I added South Indian folk art at low intensity so it supports the content instead of competing with it: kolam borders between sections, low-opacity mandalas behind Performances and About, and a Warli band of musicians along the footer.</p>
-          </div>
-          <div class="cs-wide cs-trio">
-            <figure class="cs-fig">
-              <img class="cs-zoom" src="images/laya/style-guide.png" alt="One-page style guide with heading styles and the six-color palette" loading="lazy" width="548" height="840">
-              <figcaption>Style guide.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <img class="cs-zoom" src="images/laya/kolam-motif.png" alt="Red kolam border and diamond motif on black" loading="lazy" width="900" height="1287">
-              <figcaption>Kolam border and diamond.</figcaption>
-            </figure>
-            <figure class="cs-fig">
-              <img class="cs-zoom" src="images/laya/warli-motif.png" alt="Warli-style figures of musicians playing instruments" loading="lazy" width="1200" height="669">
-              <figcaption>Warli band of musicians for the footer.</figcaption>
-            </figure>
+          <div class="cs-wide lp">
+            <div class="lp__head">
+              <img class="lp__logo" src="images/laya/laya-logo.webp" alt="Laya at UC Berkeley logo: musicians in silhouette above a mandala" loading="lazy" width="164" height="174">
+              <p class="lp__intro">Color, type and motifs for Laya at UC Berkeley</p>
+            </div>
+            <section class="lp-card lp-card--wide">
+              <h3 class="lp-card__title"><span class="lp-card__num">01</span>Color</h3>
+              <p class="lp-card__sub">From Laya's logo, with each color's job on the site</p>
+              <div class="lp-color-row">
+                <ul class="lp-strips">
+                  <li><span class="lp-strip" style="background:#317C6E"></span><span class="lp-strips__hex">#317C6E</span></li>
+                  <li><span class="lp-strip" style="background:#923729"></span><span class="lp-strips__hex">#923729</span></li>
+                  <li><span class="lp-strip" style="background:#845436"></span><span class="lp-strips__hex">#845436</span></li>
+                  <li><span class="lp-strip" style="background:#3F1F15"></span><span class="lp-strips__hex">#3F1F15</span></li>
+                  <li><span class="lp-strip" style="background:#000000"></span><span class="lp-strips__hex">#000000</span></li>
+                  <li><span class="lp-strip" style="background:#F8F4EF"></span><span class="lp-strips__hex">#F8F4EF</span></li>
+                  <li><span class="lp-strip" style="background:#FFFFFF"></span><span class="lp-strips__hex">#FFFFFF</span></li>
+                </ul>
+                <img class="lp-preview" src="images/laya/pages-scroll-poster.webp" alt="The palette in use on Laya's live Home page" loading="lazy" width="1120" height="700">
+              </div>
+              <ul class="lp-uses">
+                <li><span class="lp-dot" style="background:#317C6E"></span><span><span class="lp-uses__name">Mandala Teal</span><span class="lp-uses__hex">#317C6E</span><span class="lp-uses__use">Primary buttons, links</span></span></li>
+                <li><span class="lp-dot" style="background:#923729"></span><span><span class="lp-uses__name">Brick Red</span><span class="lp-uses__hex">#923729</span><span class="lp-uses__use">Secondary buttons, highlights</span></span></li>
+                <li><span class="lp-dot" style="background:#845436"></span><span><span class="lp-uses__name">Copper</span><span class="lp-uses__hex">#845436</span><span class="lp-uses__use">Footer, dividers, icons</span></span></li>
+                <li><span class="lp-dot" style="background:#3F1F15"></span><span><span class="lp-uses__name">Deep Brown</span><span class="lp-uses__hex">#3F1F15</span><span class="lp-uses__use">Dark sections</span></span></li>
+                <li><span class="lp-dot" style="background:#000000"></span><span><span class="lp-uses__name">Black</span><span class="lp-uses__hex">#000000</span><span class="lp-uses__use">Headings, body text</span></span></li>
+                <li><span class="lp-dot" style="background:#F8F4EF"></span><span><span class="lp-uses__name">Off-white</span><span class="lp-uses__hex">#F8F4EF</span><span class="lp-uses__use">Page background</span></span></li>
+                <li><span class="lp-dot" style="background:#FFFFFF"></span><span><span class="lp-uses__name">White</span><span class="lp-uses__hex">#FFFFFF</span><span class="lp-uses__use">Cards, alternating sections</span></span></li>
+              </ul>
+            </section>
+            <section class="lp-card">
+              <h3 class="lp-card__title"><span class="lp-card__num">02</span>Type</h3>
+              <p class="lp-card__sub">Marcellus • Lato • Josefin Sans</p>
+              <ul class="lp-types">
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--h1">Heading 1</span>
+                  <span class="lp-type__spec"><strong>Marcellus</strong> 40 / 48</span>
+                  <span class="lp-type__use">Page titles</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--h2">Heading 2</span>
+                  <span class="lp-type__spec"><strong>Marcellus</strong> 28 / 36</span>
+                  <span class="lp-type__use">Section titles</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--sub">Subheading</span>
+                  <span class="lp-type__spec"><strong>Marcellus</strong> 20 / 28</span>
+                  <span class="lp-type__use">Taglines, card titles</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--label">Label</span>
+                  <span class="lp-type__spec"><strong>Lato</strong> 17 / 26, +20% tracking</span>
+                  <span class="lp-type__use">Section labels, stats</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--btn">Button</span>
+                  <span class="lp-type__spec"><strong>Josefin Sans</strong> 14 / 20, +15% tracking</span>
+                  <span class="lp-type__use">Buttons, nav</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--body">Body</span>
+                  <span class="lp-type__spec"><strong>Lato</strong> 17 / 26</span>
+                  <span class="lp-type__use">Paragraphs</span>
+                </li>
+                <li class="lp-type">
+                  <span class="lp-type__sample lp-type__sample--small">Small</span>
+                  <span class="lp-type__spec"><strong>Lato</strong> 14 / 20</span>
+                  <span class="lp-type__use">Captions, details</span>
+                </li>
+              </ul>
+            </section>
+            <section class="lp-card">
+              <h3 class="lp-card__title"><span class="lp-card__num">03</span>Motifs</h3>
+              <p class="lp-card__sub">Kolam • Mandala • Warli</p>
+              <ul class="lp-motifs">
+                <li>
+                  <div class="lp-motif lp-motif--kolam" role="img" aria-label="Brick red kolam border"></div>
+                  <p class="lp-motif__name">Kolam border</p>
+                  <p class="lp-motif__use">Divides sections</p>
+                </li>
+                <li>
+                  <div class="lp-motif lp-motif--mandala"><img src="images/laya/motif-mandala.webp" alt="Half mandala at low opacity" loading="lazy" width="589" height="1095"></div>
+                  <p class="lp-motif__name">Mandala</p>
+                  <p class="lp-motif__use">Low-opacity background art</p>
+                </li>
+                <li>
+                  <div class="lp-motif lp-motif--warli"><img src="images/laya/motif-warli.webp" alt="Warli-style band of musicians in white on copper" loading="lazy" width="1058" height="432"></div>
+                  <p class="lp-motif__name">Warli band</p>
+                  <p class="lp-motif__use">Runs along the footer</p>
+                </li>
+              </ul>
+            </section>
           </div>
         </section>
 
@@ -524,7 +583,7 @@
           <div class="cs-text">
             <p class="cs-label">09 Design system</p>
             <h2 class="cs-h2">A design system so next year's board can update the site without breaking it.</h2>
-            <p>Board members change every year, so I documented the site's visual language straight from the live code. Colors, type and motifs are in <a class="cs-link" href="#visual">Visual direction</a>; this section covers the components and what the audit found.</p>
+            <p>Board members change every year, so I documented the site's visual language straight from the live code. Colors, type and motifs are in <a class="cs-link" href="#visual">Visual direction</a>; this section covers the components.</p>
             <h3 class="cs-h3">Components</h3>
           </div>
           <div class="cs-wide cs-grid2">
@@ -549,21 +608,6 @@
             <img class="cs-zoom" src="images/laya-ds/ds-impact-cards.png" alt="Four brown impact cards with instrument illustrations: Artist Fees, Free Concerts, Venues and Lecture Demos" loading="lazy" width="2560" height="770">
             <figcaption>Impact cards: donors wanted proof their money turns into music and community (Insight 2).</figcaption>
           </figure>
-          <div class="cs-text">
-            <h3 class="cs-h3" id="audit">Audit</h3>
-            <p>Comparing my Figma style guide, this case study, and the live code surfaced 8 inconsistencies. The 3 most interesting:</p>
-            <ul class="cs-list">
-              <li>Sage was in the palette but missing from the code.</li>
-              <li>The footer color and page background differed between Figma and the code.</li>
-              <li>Teal small text on off-white was 4.47:1, just under the WCAG 4.5:1 minimum. <strong>Fixed:</strong> I darkened teal one step (#317d6e → #317c6e), which brings it to 4.52:1.</li>
-            </ul>
-            <h3 class="cs-h3">What I'd fix next</h3>
-            <ul class="cs-list">
-              <li>Tokenize spacing on an 8px scale.</li>
-              <li>Merge the two label styles into one.</li>
-              <li>Update the Figma style guide to match the code.</li>
-            </ul>
-          </div>
         </section>
 
         <!-- 10 Impact + reflection -->
@@ -577,13 +621,7 @@
             </div>
             <!-- TODO: add Vercel Analytics visits / sponsor inquiries -->
             <h3 class="cs-h3">Reflection</h3>
-            <p><strong>What worked:</strong> Talking to people from each audience before designing kept the site focused. Every page gives one group one clear next step, and scoping tightly is what let us launch in 2 days.</p>
-            <p><strong>What surprised me:</strong> I thought the Laya site was consistent, since I designed every page myself. But when I compared my Figma style guide, my case study, and the live code side by side, I found 8 places where they disagreed, from the footer color to which font my labels used. None of these were visible to visitors, but each one would have confused the next person to edit the site.</p>
-            <p><strong>What I'd do differently:</strong> Test before launch. A quick usability test with 3–5 people, one from each audience (find auditions, book a gig, find how to sponsor), plus an accessibility check would have caught issues before sponsors saw the site.</p>
-            <p>I'd also keep my style guide in sync. It was right at the start, but small decisions I made while prototyping and building, like the footer color and the eyebrow label style, never made it back into Figma. Next time I'd update the style guide whenever I change something during prototyping, so the design file and the live site stay one source of truth.</p>
-            <p><strong>What I'd build next:</strong> The features I pushed to later: an events calendar, member login and a newsletter. I'd also move the site to WordPress on OCF so non-designers on the board can edit content directly.</p>
-            <p><strong>What I learned:</strong> I started with a style guide, colors and fonts, before designing any pages. But a style guide only defines the ingredients; a design system explains how they're used and why. Tying each component to a research insight turned it into something a future board member could actually reason with. That matters for a club whose board changes every year.</p>
-            <p>Designing for a real club meant designing for the next board too: the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
+            <p>Talking to people from each audience before designing kept the site focused, and scoping tightly is what let us launch in 2 days. What surprised me was how easily my Figma style guide and the live site drifted apart, even though I designed every page myself. Next time I'd update the style guide whenever I change something, and run a quick usability test and accessibility check with 3–5 people before launch. From here, I'd build the features I pushed to later (an events calendar, member login and a newsletter) and move the site to WordPress on OCF so non-designers on the board can edit content directly. I also learned that a style guide only defines the ingredients; a design system explains how they're used and why. Designing for a real club meant designing for the next board too, so the best decision was often the one that keeps the site easy to maintain after I graduate.</p>
           </div>
         </section>
 
@@ -642,6 +680,16 @@
         }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
         els.forEach(function (el) { io.observe(el); });
       }
+
+      // Scroll-through video: play only while on screen; stay on the poster if reduced motion is on
+      document.querySelectorAll(".js-tour").forEach(function (v) {
+        v.muted = true;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { v.controls = true; return; }
+        new IntersectionObserver(function (entries) {
+          if (entries[entries.length - 1].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+          else v.pause();
+        }, { threshold: 0.25 }).observe(v);
+      });
 
       // Table of contents: highlight the section in view
       var links = {};
