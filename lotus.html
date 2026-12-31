@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lotus Foods — Sharini Rao</title>
-  <meta name="description" content="Case study: an EPR reporting tool that helps a food brand meet Oregon's new packaging law.">
+  <meta name="description" content="Product management case study: turning seven states' packaging laws into one reporting tool for Lotus Foods.">
   <link rel="icon" href="images/heart.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
     </nav>
   </header>
 
-  <main class="cs">
+  <main class="cs cs--lotus">
     <!-- Hero -->
     <section class="cs-hero">
       <div class="container">
@@ -35,9 +35,10 @@
         </div>
         <p class="reveal card__tag cs-hero__tag">Product Management · Consulting</p>
         <h1 class="reveal cs-hero__title">Lotus Foods</h1>
-        <p class="reveal cs-hero__lede">An EPR reporting tool that helps a food brand meet Oregon's new packaging law</p>
-        <div class="reveal cs-tldr cs-tldr--solo">
-          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Through FEED, Berkeley's consulting club, our team built a reporting tool for Lotus Foods. I scoped and built the Oregon reporting sheet, and my onboarding structure became the standard for the team's full tool. The client used it with no changes.</p>
+        <p class="reveal cs-hero__lede">Turning seven states' packaging laws into one reporting tool a busy food brand can actually use.</p>
+        <div class="reveal cs-tldr">
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>Seven states now have laws that charge brands for their packaging, each with its own rules. Through FEED, Berkeley's food consulting club, our team of 8 turned those rules into one spreadsheet tool for Lotus Foods. I turned the client's reporting problem into requirements, built the Oregon fee calculator, and set the onboarding structure the full tool uses. The client approved it with no revisions.</p>
+          <img class="cs-tldr__img cs-bordered cs-zoom" src="images/lotus/lotus-start-tab.png" alt="Instructions tab of the EPR reporting tool: a tab color key, a cell color key and numbered how-to-use steps" width="1967" height="1260">
         </div>
       </div>
     </section>
@@ -48,11 +49,11 @@
         <dl class="reveal cs-overview__grid">
           <div>
             <dt class="cs-label">Role</dt>
-            <dd>Consultant, product and data (FEED)</dd>
+            <dd>Associate consultant: requirements, Oregon fee analysis, spreadsheet build</dd>
           </div>
           <div>
             <dt class="cs-label">Timeline</dt>
-            <dd>Fall 2026</dd>
+            <dd>10 weeks, Fall 2026</dd>
           </div>
           <div>
             <dt class="cs-label">Tools</dt>
@@ -60,17 +61,17 @@
           </div>
           <div>
             <dt class="cs-label">Outcome</dt>
-            <dd>MVP the client used with no requested changes</dd>
+            <dd>One tool for 7 states, approved with no revisions</dd>
           </div>
         </dl>
         <dl class="reveal cs-overview__meta">
           <div>
             <dt class="cs-label">Team</dt>
-            <dd>FEED consulting team (co-built eco-modulation with Sophia)</dd>
+            <dd>8 people at FEED. I co-built the eco-modulation tab with Sofia.</dd>
           </div>
           <div>
             <dt class="cs-label">Constraint</dt>
-            <dd>Client data is confidential, so visuals use mock data</dd>
+            <dd>Client data is confidential, so visuals use mock data and product details are left out</dd>
           </div>
         </dl>
       </div>
@@ -80,55 +81,133 @@
       <!-- Sticky table of contents (desktop) -->
       <nav class="cs-toc" aria-label="On this page">
         <ol>
+          <li><a href="#final">Final product</a></li>
           <li><a href="#problem">Problem</a></li>
-          <li><a href="#users">Users</a></li>
-          <li><a href="#scope">Scope</a></li>
+          <li><a href="#discovery">Discovery</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#scope">Scope + roadmap</a></li>
           <li><a href="#decisions">Key decisions</a></li>
-          <li><a href="#client">Client work</a></li>
+          <li><a href="#prioritization">Prioritization</a></li>
           <li><a href="#impact">Impact</a></li>
-          <li><a href="#learned">What I learned</a></li>
         </ol>
       </nav>
 
       <div class="cs-body">
 
-        <section class="cs-section" id="problem">
+        <!-- 01 Final product -->
+        <section class="cs-section" id="final">
           <div class="cs-text">
-            <p class="cs-label">01 Problem</p>
-            <h2 class="cs-h2">A new law, and no simple way to report.</h2>
-            <p>Oregon now charges companies fees based on their packaging materials, with bonuses and penalties for sustainability. The rules are dense, and Lotus Foods' team aren't regulation experts.</p>
-          </div>
-        </section>
-
-        <section class="cs-section" id="users">
-          <div class="cs-text">
-            <p class="cs-label">02 Users</p>
-            <h2 class="cs-h2">Busy, not experts, need three answers.</h2>
-            <p>What do I enter? What does this term mean? What do we owe?</p>
-          </div>
-        </section>
-
-        <section class="cs-section" id="scope">
-          <div class="cs-text">
-            <p class="cs-label">03 Scope</p>
-            <h2 class="cs-h2">My Oregon sheet: five tabs, in the order a non-expert thinks.</h2>
-            <p>Start here → Data entry → Fee calculation → Eco-modulation → User manual</p>
+            <p class="cs-label">01 Final product</p>
+            <h2 class="cs-h2">One spreadsheet that turns seven state laws into one reporting process.</h2>
+            <p>The Lotus Foods team enters product, sales and packaging data once. The tool calculates each state's fees, applies sustainability bonuses, and rolls everything into two summaries.</p>
           </div>
           <figure class="cs-wide cs-fig">
-            <img class="cs-zoom cs-bordered" src="images/lotus/lotus-start-tab.png" alt="Instructions tab of the EPR reporting tool: a tab color key, a cell color key and numbered how-to-use steps" loading="lazy" width="1967" height="1260">
-            <figcaption>Start here: a color key, plus a map of the tool (mock data).</figcaption>
+            <div class="lf-flow">
+              <div class="lf-col lf-col--in"><p class="lf-col__title">1. Inputs</p><ul><li>Products</li><li>Sales</li><li>Packaging materials</li><li>Fee rates</li><li>Assumptions</li><li>Eco-modulation inputs</li></ul></div>
+              <div class="lf-col lf-col--calc"><p class="lf-col__title">2. Calculations</p><ul class="lf-states"><li>CA</li><li>CO</li><li>MN</li><li>ME</li><li>OR</li><li>MD</li><li>WA</li></ul><ul><li>Eco-modulation (bonuses)</li></ul></div>
+              <div class="lf-col lf-col--out"><p class="lf-col__title">3. Summary</p><ul><li>Fee summary</li><li>Packaging weight summary</li></ul></div>
+            </div>
+            <figcaption>How the tool works: enter data once, and every state tab reads from it.</figcaption>
           </figure>
+          <div class="cs-wide cs-pair">
+            <figure class="cs-fig">
+              <img class="cs-zoom cs-bordered" src="images/lotus/lotus-fee-tab.png" alt="Oregon tab: a yellow input cell, state rules, green key results and a table of pounds by reporting category" loading="lazy" width="2523" height="1269">
+              <figcaption>Oregon tab: state rules in, estimated fee out (mock data).</figcaption>
+            </figure>
+            <figure class="cs-fig">
+              <img class="cs-zoom cs-bordered" src="images/lotus/lotus-eco-tab.png" alt="Eco-Modulation Inputs tab: a table of Oregon bonus programs, their percentages and requirements" loading="lazy" width="2886" height="1293">
+              <figcaption>Eco-modulation: bonus rules applied to the base fee (mock data).</figcaption>
+            </figure>
+          </div>
         </section>
 
+        <!-- 02 Problem -->
+        <section class="cs-section" id="problem">
+          <div class="cs-text">
+            <p class="cs-label">02 Problem</p>
+            <h2 class="cs-h2">Seven new laws, seven sets of rules, and no simple way to report.</h2>
+            <p>Extended Producer Responsibility (EPR) laws work like a packaging tax: brands pay fees based on the weight and type of packaging they sell into a state. Companies have to register, report their tonnage and pay, or face penalties.</p>
+            <p>Every state sets its own categories, fees and deadlines. The rules are dense, and the people doing the reporting at Lotus Foods aren't regulation experts.</p>
+            <p class="cs-callout"><span class="cs-label">Problem statement</span>A busy, non-technical team needs to know what to report and what they owe in each state, without reading the regulations or entering the same data seven times.</p>
+          </div>
+        </section>
+
+        <!-- 03 Discovery -->
+        <section class="cs-section" id="discovery">
+          <div class="cs-text">
+            <p class="cs-label">03 Discovery</p>
+            <h2 class="cs-h2">The user had three questions. The law answered none of them simply.</h2>
+            <p>In the first three weeks, our team compared reporting criteria, fee structures and timelines across all seven states, and looked for exemptions and ways to lower fees. I went deep on Oregon.</p>
+            <p>Behind all that detail, a non-expert only needs three answers:</p>
+            <ol class="cs-hmw">
+              <li>What do I enter?</li>
+              <li>What does this term mean?</li>
+              <li>What do we owe?</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 04 Requirements -->
+        <section class="cs-section" id="requirements">
+          <div class="cs-text">
+            <p class="cs-label">04 Requirements</p>
+            <h2 class="cs-h2">Each question became a requirement.</h2>
+            <p>I used those questions to decide what the tool had to do, and what it could leave out.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>User question</th><th>Requirement</th><th>In the tool</th></tr></thead>
+              <tbody>
+                <tr><td>What do I enter?</td><td>Enter each piece of data once, in a clearly marked place</td><td>Yellow input tabs with dropdowns</td></tr>
+                <tr><td>What does this term mean?</td><td>Use the tool without reading the regulation</td><td>Start-here tab and a user guide</td></tr>
+                <tr><td>What do we owe?</td><td>See each state's fee, with bonuses applied</td><td>One tab per state, plus a fee summary</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 05 Scope + roadmap -->
+        <section class="cs-section" id="scope">
+          <div class="cs-text">
+            <p class="cs-label">05 Scope + roadmap</p>
+            <h2 class="cs-h2">Three phases in 10 weeks: understand, build, recommend.</h2>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Phase</th><th>Goal</th><th>Output</th></tr></thead>
+              <tbody>
+                <tr><td>Weeks 1–3</td><td>Understand the rules</td><td>Comparison of seven state programs</td></tr>
+                <tr><td>Weeks 4–8</td><td>Make reporting repeatable</td><td>Automated spreadsheet tool</td></tr>
+                <tr><td>Weeks 9–10</td><td>Help the client act on it</td><td>User guide and fee-reduction roadmap</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cs-text">
+            <p><strong>What we shipped, and what can wait.</strong> Some states are still writing their rules, so we built what was settled and left room for the rest.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>Now</th><th>Later</th></tr></thead>
+              <tbody>
+                <tr><td>Fee and packaging weight estimates for seven states</td><td>Direct action in Maine and Maryland, once their rules are final</td></tr>
+                <tr><td>Oregon's bonus program, fully built out</td><td>Other states' bonus programs</td></tr>
+                <tr><td>Instructions, user guide and regulation tracker</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 06 Key decisions -->
         <section class="cs-section" id="decisions">
           <div class="cs-text">
-            <h2 class="cs-label">04 Key decisions</h2>
+            <p class="cs-label">06 Key decisions</p>
+            <h2 class="cs-h2">Every decision made the tool harder to get wrong.</h2>
           </div>
           <div class="cs-wide cs-decisions cs-decisions--2">
             <article class="cs-decision">
               <p class="cs-decision__num">Decision 1</p>
               <h3 class="cs-decision__title">Definitions before data</h3>
-              <p class="cs-decision__text">Nobody should have to read the regulation to use the tool.</p>
+              <p class="cs-decision__text">The first tab explains the terms and the steps. Nobody should have to read the regulation to use the tool.</p>
             </article>
             <article class="cs-decision">
               <p class="cs-decision__num">Decision 2</p>
@@ -138,47 +217,49 @@
             <article class="cs-decision">
               <p class="cs-decision__num">Decision 3</p>
               <h3 class="cs-decision__title">One task per tab</h3>
-              <p class="cs-decision__text">A complex calculation becomes a few simple steps.</p>
+              <p class="cs-decision__text">A complex calculation becomes a few simple steps, in the order a non-expert thinks.</p>
             </article>
             <article class="cs-decision">
               <p class="cs-decision__num">Decision 4</p>
               <h3 class="cs-decision__title">Requirements before building</h3>
-              <p class="cs-decision__text">Sophia and I listed every required field first, which kept the eco-modulation tab complete.</p>
+              <p class="cs-decision__text">Sofia and I listed every required field first, which kept the eco-modulation tab complete.</p>
             </article>
           </div>
-          <div class="cs-wide cs-pair">
-          <figure class="cs-fig">
-            <img class="cs-zoom cs-bordered" src="images/lotus/lotus-fee-tab.png" alt="Oregon tab: a yellow input cell, state rules, green key results and a table of pounds by reporting category" loading="lazy" width="2523" height="1269">
-            <figcaption>Inputs vs. calculated cells (mock data).</figcaption>
-          </figure>
-          <figure class="cs-fig">
-            <img class="cs-zoom cs-bordered" src="images/lotus/lotus-eco-tab.png" alt="Eco-Modulation Inputs tab: a table of Oregon bonus programs, their percentages and requirements" loading="lazy" width="2886" height="1293">
-            <figcaption>Eco-modulation: bonus rules applied to the base fee (mock data).</figcaption>
-          </figure>
-          </div>
         </section>
 
-        <section class="cs-section" id="client">
+        <!-- 07 Prioritization -->
+        <section class="cs-section" id="prioritization">
           <div class="cs-text">
-            <p class="cs-label">05 Client work</p>
-            <h2 class="cs-h2">Answering the hard questions.</h2>
-            <p>At our midterm presentation, I fielded client questions on which products could move to monomaterial packaging, how that affects shelf life, and which products to test first.</p>
+            <p class="cs-label">07 Prioritization</p>
+            <h2 class="cs-h2">Knowing the fee isn't enough. The client needed to know what to change first.</h2>
+            <p>Our team scored six packaging options on five criteria: product compatibility, operational feasibility, impact, customer disruption and timing. That gave the client a sequence instead of a list:</p>
+            <ol class="cs-hmw">
+              <li><strong>Quick wins:</strong> use less of the packaging they already have.</li>
+              <li><strong>Material changes:</strong> switch to materials with lower fees.</li>
+              <li><strong>New models:</strong> move toward reuse and refill.</li>
+            </ol>
+            <p><strong>My part: Oregon.</strong> I found a packaging change that could cut the client's largest Oregon fee by more than 50%. The tradeoff is shelf life, so at our midterm presentation I walked the client through which products could switch, what it could mean for freshness, and which to test first.</p>
           </div>
         </section>
 
+        <!-- 08 Impact + reflection -->
         <section class="cs-section" id="impact">
           <div class="cs-text">
-            <p class="cs-label">06 Impact</p>
-            <h2 class="cs-h2">The client used the tool with no requested changes.</h2>
-            <p>My onboarding structure became the standard for the team's full EPR tool.</p>
-          </div>
-        </section>
-
-        <section class="cs-section" id="learned">
-          <div class="cs-text">
-            <h2 class="cs-label">07 What I learned</h2>
-            <p><strong>Scope for the user, not the regulation.</strong> The hard part was deciding what a busy team actually needs to see.</p>
-            <p><strong>Ask sharper questions.</strong> Client input came through our leads, so I confirmed requirements before building. Next time I'd talk to the users directly.</p>
+            <p class="cs-label">08 Impact + reflection</p>
+            <h2 class="cs-h2">From seven separate state processes to one tool.</h2>
+            <div class="cs-stat">
+              <p class="cs-stat__big">7 states, 1 tool</p>
+              <p class="cs-stat__sub">The client approved the tool with no revisions, and my onboarding structure became the standard for the full version.</p>
+            </div>
+            <h3 class="cs-h3">Reflection</h3>
+            <p><strong>What worked:</strong> Confirming requirements before building. Client input came through our project leads, so a clear list of fields kept us from guessing.</p>
+            <p><strong>What I'd do differently:</strong> Talk to the users directly, and watch someone on the client's team fill in the tool for the first time.</p>
+            <p><strong>What I'd build next:</strong></p>
+            <ul class="cs-list">
+              <li>Bonus programs for more states as their rules are finalized</li>
+              <li>A check on how long reporting takes with the tool, to measure the time it saves</li>
+            </ul>
+            <p><strong>What I learned:</strong> Scope for the user, not the regulation. The hard part wasn't the math, it was deciding what a busy team actually needs to see.</p>
           </div>
         </section>
 

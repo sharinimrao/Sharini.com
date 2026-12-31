@@ -1328,3 +1328,21 @@ figure { margin: 0; }
   .lp-preview--phones { gap: 10px; padding: 16px 16px 0; }
   .lp-preview--phones img { height: auto; aspect-ratio: 393 / 720; }
 }
+
+/* Lotus Foods: how the tool flows. Colors match the tool's own tab colors */
+.lf-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.lf-col { position: relative; padding: 20px; border-radius: 12px; }
+.lf-col--in { background: #fff2cc; }
+.lf-col--calc { background: #c9daf8; }
+.lf-col--out { background: #d9ead3; }
+.lf-col + .lf-col::before { content: "→"; position: absolute; top: 50%; left: -40px; width: 40px; font-size: 22px; line-height: 24px; text-align: center; transform: translateY(-50%); }
+.lf-col__title { margin-bottom: 12px; font-weight: 600; font-size: 18px; line-height: 26px; }
+.lf-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lf-col li { padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, .7); font-size: 15px; line-height: 22px; }
+.lf-col .lf-states { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 8px; }
+.lf-states li { padding: 8px 0; text-align: center; }
+@media (max-width: 760px) {
+  .lf-flow { grid-template-columns: minmax(0, 1fr); }
+  .lf-col + .lf-col::before { content: "↓"; top: -32px; left: 0; width: 100%; transform: none; }
+}
+.cs--lotus .cs-text + .cs-table-wrap, .cs--lotus .cs-table-wrap + .cs-text { margin-top: 28px; }
