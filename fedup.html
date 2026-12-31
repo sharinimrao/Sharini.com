@@ -43,7 +43,7 @@
           <a class="cs-link" href="https://github.com/sharinimrao/FedUp" target="_blank" rel="noopener">View the code</a>
         </div>
         <div class="reveal cs-tldr cs-tldr--solo">
-          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>I built FedUp over the summer so my friends and I could stop spending 20 minutes deciding where to eat. It worked, but it looked and felt clunky. In December I redesigned it end to end: a new look built from my hand-drawn logo, a group flow where everyone gets a say, and Claude explaining why each pick fits.</p>
+          <p class="cs-tldr__text"><span class="cs-label">TL;DR</span>I started FedUp in March 2026 so my friends and I could stop spending 20 minutes deciding where to eat. By August I had a working app, but it looked and felt clunky. In December I redesigned it end to end: a new look built from my hand-drawn logo, a group flow where everyone gets a say, and Claude explaining why each pick fits.</p>
         </div>
       </div>
     </section>
@@ -123,8 +123,6 @@
               <li>What makes it hard to agree? (diets, budget, distance, nobody wants to choose)</li>
               <li>What do you do when there are too many options to look through?</li>
             </ol>
-            <!-- [ADD: What I heard — 2–3 findings, each with a short quote] -->
-            <!-- [ADD: Survey — number of responses and 3 results] -->
             <h3 class="cs-h3">What people use today</h3>
           </div>
           <div class="cs-text cs-table-wrap">
@@ -158,7 +156,6 @@
           </div>
           <div class="cs-text">
             <p><strong>What I took from it:</strong> the swipe-and-match idea is already common, so swiping alone isn't a reason to choose FedUp. The gap is before and after the swipe: none of these listings mention asking each person what they want, explaining a pick, or handling a group that doesn't agree. That's where FedUp focuses.</p>
-            <!-- [ADD: Testing the old version — where 1–2 friends got stuck in v1] -->
             <h3 class="cs-h3">Synthesis: 3 themes</h3>
             <p>I grouped my notes into six clusters, then pulled out three themes.</p>
           </div>
@@ -387,13 +384,25 @@
 
         <section class="cs-section" id="v1">
           <div class="cs-text">
-            <p class="cs-label">06 Version 1: the summer build</p>
+            <p class="cs-label">06 Version 1</p>
             <h2 class="cs-h2">Two modes, built across 23 commits.</h2>
             <ul class="cs-list">
               <li><strong>Pick for me:</strong> tell it your craving, price and distance, and get a short list of real spots instead of endless scrolling.</li>
               <li><strong>Group pick:</strong> the host makes a room with a 4-letter code, everyone joins on their own phone and swipes, and when everyone says yes to the same place, the match pops up on every phone at once.</li>
             </ul>
-            <p>It worked, and it had real accounts, friends, and Been There and Wish List lists. Early on I used Claude to curate the picks, then swapped it for a simpler ranking based on rating and review count.</p>
+            <p>Early on I used Claude to curate the picks, then swapped it for a simpler ranking based on rating and review count.</p>
+            <h3 class="cs-h3">Testing v1</h3>
+            <p>After building v1, I had people test it. Three things came up.</p>
+          </div>
+          <div class="cs-text cs-table-wrap">
+            <table class="cs-table">
+              <thead><tr><th>What people said</th><th>How FedUp handles it</th></tr></thead>
+              <tbody>
+                <tr><td>Suggestions repeated restaurants they'd already been to (a lot of people said this)</td><td><strong>Been There:</strong> mark a place as visited and it stops showing up in your suggestions</td></tr>
+                <tr><td>They'd discover a place they liked, then lose it when the group voted for somewhere else</td><td><strong>Wish List:</strong> save any restaurant from its card, even if it isn't the match</td></tr>
+                <tr><td>Some wanted the option to make an account</td><td><strong>Accounts:</strong> your lists, diet needs and friends are saved to your profile</td></tr>
+              </tbody>
+            </table>
           </div>
           <div class="cs-wide cs-phones cs-phones--3">
             <figure class="cs-fig"><p class="cs-label">Home</p><img class="cs-zoom" src="images/fedup/v1-home.webp" alt="Version 1 home: two outlined cards, Pick for Me and Settle a Group Debate, on cream" loading="lazy" width="786" height="1704"></figure>
